@@ -35,6 +35,9 @@ header p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .preview .badge{display:inline-block}
 .style{margin:10px 0 2px;font-size:28px;font-weight:800;text-align:center;line-height:1.15}
 .lit{border:1px solid var(--amb);color:var(--amb2);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;margin:6px 0 4px}
+.crew{font-size:15px;text-align:center;margin:4px 0 2px}
+.crew[hidden]{display:none}
+.crew b{color:var(--amb2);font-size:20px;font-weight:800;margin-right:2px}
 .style.none{color:var(--mut)}
 .sdesc{color:var(--mut);font-size:15px;text-align:center;max-width:520px;margin:4px auto 0;min-height:1.5em}
 .hint{color:var(--amb2);font-size:14px;text-align:center;margin-top:6px}
@@ -173,6 +176,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 </svg>
 <div class="style" id="style">—</div>
 <div class="lit">Birra da 23 litri</div>
+<div class="crew" id="crew" hidden></div>
 <div class="sdesc" id="sdesc"></div>
 <div class="hint" id="hint"></div>
 </section>
@@ -534,7 +538,10 @@ function renderCta(){
  else if(left>0){b.disabled=M.coins<C_EXTRA||editing;b.textContent=M.coins<C_EXTRA?'Hai già fatto la tua modifica':`Un'altra modifica · ${C_EXTRA} coin`;n.textContent=`La prossima gratis tra ${dur(left)}`+(M.coins<C_EXTRA?', oppure invita un amico':'')}
  else{b.disabled=editing;b.textContent='Fai la tua modifica';n.textContent='Quella di oggi è gratis'}
 }
-function renderAll(){if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
+/* quanti sono entrati nella birra: si aggiorna in diretta */
+function renderCrew(){const n=STATE.mem.size,el=$('#crew');el.hidden=!n;
+ el.innerHTML=n===1?'<b>1</b> beerlover sta partecipando a questa birra':`<b>${n.toLocaleString('it-IT')}</b> beerlovers stanno partecipando a questa birra`}
+function renderAll(){renderCrew();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
 
 /* ===== editor della mossa ===== */
 let editing=false,ed={t:'malt',k:'crystal40',d:0,ht:'cascade',tm:10,hd:0,y:null};
