@@ -125,8 +125,21 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .key{word-break:break-all;background:var(--card2);border:1px dashed var(--amb);border-radius:12px;padding:12px;font:13px/1.4 ui-monospace,monospace;color:var(--amb2)}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .nos{color:#b79cff;font-size:12px;font-weight:700;margin-left:4px}
-.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#1a1108;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s;z-index:30;max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#1a1108;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;z-index:50;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.coin{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a6,#f2a93b 60%,#c97d12);color:#4a2a00;font-weight:900;font-size:.8em;box-shadow:inset 0 0 0 1.5px rgba(90,50,0,.35);vertical-align:.08em}
+.acc .bal{color:var(--amb2);font-weight:700;display:inline-flex;align-items:center;gap:5px}
+.wal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px;display:grid;gap:12px}
+.wal[hidden]{display:none}
+.wal .top{display:flex;align-items:center;gap:12px}
+.wal .top .coin{font-size:26px;flex:none}
+.wal .top b{display:block;font-size:20px;line-height:1.2}
+.wal p,.wal .top span.s{margin:0;color:var(--mut);font-size:14px}
+.wal .li{padding:8px 0;align-items:center;font-size:14px}
+.wal .li span{white-space:normal;text-align:right}
+.wal .li button{border:1px solid var(--line);background:var(--card2);border-radius:10px;padding:8px 12px;font-size:13px;white-space:nowrap}
+.price{display:flex;justify-content:space-between;gap:10px;background:var(--card2);border-radius:12px;padding:10px 12px;font-size:14px}
+.price span{color:var(--mut)}.price b{white-space:nowrap}
 @keyframes up{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-190px);opacity:0}}
 .bub{animation:up linear infinite}
 @media (prefers-reduced-motion:reduce){.bub{animation:none;opacity:0}}
@@ -175,11 +188,14 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <button class="cta" id="cta" disabled>Fai la tua modifica</button>
 <p class="ctaN" id="ctaN">Una modifica al giorno a testa</p>
 
+<section class="wal" id="wal" hidden></section>
+
 <section class="ed" id="ed" hidden>
  <h3>La tua modifica</h3>
- <p>Puoi cambiare <b>una sola cosa</b>: un malto, un luppolo oppure il lievito. Guarda l'anteprima sulla pinta e poi conferma.</p>
+ <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Oltre ±0,5 kg o ±30 g, o se cambi lievito, è una modifica incisiva e costa 2 coin.</p>
  <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button></div>
  <div id="edBody"></div>
+ <div class="price" id="price"></div>
  <div class="warn" id="warn" hidden></div>
  <input class="txt" id="nick" maxlength="24" placeholder="Il tuo nome (facoltativo)" autocomplete="nickname">
  <div class="two"><button class="btn s" id="cancel">Annulla</button><button class="btn p" id="confirm" disabled>Conferma la mia modifica</button></div>
@@ -192,8 +208,8 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div class="hist" id="hist"></div>
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
-<button class="btn p share" id="share">Invita gli amici a modificarla</button>
-<p class="note">Ogni persona può fare una modifica ogni 24 ore. Per evitare che qualcuno stravolga la birra, ogni mossa ha dei limiti (massimo ±0,5 kg di malto o ±30 g di luppolo) e vengono scartate le modifiche che la renderebbero imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. Le modifiche sono salvate su Nostr, una rete aperta: non servono account. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.</p>
+<button class="btn p share" id="share">Fai vedere la birra agli amici</button>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo). Con i beer coin puoi fare modifiche in più (1 coin, massimo 3 modifiche al giorno in tutto) o più incisive (2 coin: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 coin e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I beer coin sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. Modifiche e inviti sono salvati su Nostr, una rete aperta. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.</p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -266,10 +282,11 @@ const RELAYS=['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net','w
 const QS=new URLSearchParams(location.search);
 const TEST=QS.has('test');
 const KIND=8477,TAG=TEST?'birracondivisa-test':'birracondivisa-v1',SP=TEST?'bct_':'bc_';
-const COOLDOWN=20*3600;            // secondi tra due mosse della stessa persona (lato app 24h, regola 20h per tolleranza)
-const UI_COOLDOWN=24*3600;
+const COOLDOWN=20*3600;            // ogni quanto torna la modifica gratis
+const MAXDAY=3,WELCOME=1,REWARD=3,ROOTCOINS=10,WEEKMAX=5,C_EXTRA=1,C_BIG=2; // regole dei beer coin
+const ROOT='98a1f56ada47a3a971ef5064f0b6f0b360bb7b6d1fc1829950d6eb0a1997d617';   // chiave pubblica dell'invito del fondatore (vale una volta sola)
 const BASE={v:23,m:[['pale',4]],h:[['cascade',25,60]],y:'us'};
-const MAXKG=.5,MAXG=30,TIMES=[60,30,15,10,5,0];
+const MAXKG=.5,MAXG=30,BIGKG=1,BIGG=60,TIMES=[60,30,15,10,5,0];
 const DARK=['choc','roast','black'],SUGAR=['candi','candiDark','miele'];
 const clone=o=>JSON.parse(JSON.stringify(o));
 
@@ -303,10 +320,10 @@ const r2=n=>Math.round(n*100)/100;
    {o:'y',k}    lievito k                                   */
 function apply(R,op){
  const N=clone(R);
- if(op.o==='m'){if(!MALTS[op.k]||typeof op.d!=='number'||!op.d||Math.abs(op.d)>MAXKG+1e-9)return null;
+ if(op.o==='m'){if(!MALTS[op.k]||typeof op.d!=='number'||!op.d||Math.abs(op.d)>BIGKG+1e-9)return null;
   const i=N.m.findIndex(x=>x[0]===op.k),cur=i<0?0:N.m[i][1],nv=r2(cur+op.d);if(nv<-1e-9)return null;
   if(i<0){if(nv<=0)return null;N.m.push([op.k,nv])}else if(nv<=0)N.m.splice(i,1);else N.m[i][1]=nv}
- else if(op.o==='h'){if(!HOPS[op.k]||!TIMES.includes(op.t)||typeof op.d!=='number'||!op.d||Math.abs(op.d)>MAXG||op.d%5)return null;
+ else if(op.o==='h'){if(!HOPS[op.k]||!TIMES.includes(op.t)||typeof op.d!=='number'||!op.d||Math.abs(op.d)>BIGG||op.d%5)return null;
   const i=N.h.findIndex(x=>x[0]===op.k&&x[2]===op.t),cur=i<0?0:N.h[i][1],nv=cur+op.d;if(nv<0)return null;
   if(i<0){if(nv<=0)return null;N.h.push([op.k,nv,op.t])}else if(nv<=0)N.h.splice(i,1);else N.h[i][1]=nv}
  else if(op.o==='y'){if(!YEAST[op.k]||op.k===N.y)return null;N.y=op.k}
@@ -333,20 +350,42 @@ function describe(op){
  return `ha cambiato il lievito in ${YEAST[op.k][0]}`;
 }
 /* ricostruisce la birra dalle mosse di tutti */
-let EVENTS=new Map(),STATE={R:clone(BASE),hist:[],people:0};
+/* contenuto degli eventi:
+   {op}         una modifica, firmata da chi la fa
+   {inv:ipub}   un membro apre un invito (ipub = chiave pubblica usa e getta)
+   {join:pk,by} firmato con la chiave dell'invito: fa entrare pk, invitato da by */
+let EVENTS=new Map(),STATE={R:clone(BASE),hist:[],people:0,mem:new Map(),used:new Map()};
+const HEX=/^[0-9a-f]{64}$/;
+const isBig=op=>op.o==='y'||(op.o==='m'&&Math.abs(op.d)>MAXKG+1e-9)||(op.o==='h'&&Math.abs(op.d)>MAXG);
+/* quanto costa la mossa a questo membro in questo momento; null = limite del giorno raggiunto */
+function price(M,op,t){
+ if(M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)return null;
+ return (isBig(op)?C_BIG:0)+(t-M.free<COOLDOWN?C_EXTRA:0);
+}
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
- let R=clone(BASE);const last={},hist=[],people=new Set();
- for(const e of evs){let p;try{p=JSON.parse(e.content)}catch(x){continue}
-  if(!p||typeof p!=='object'||!p.op)continue;
-  if(last[e.pubkey]&&e.created_at-last[e.pubkey]<COOLDOWN)continue; // una al giorno
-  if(e.created_at>Date.now()/1000+600)continue;
+ let R=clone(BASE);const hist=[],people=new Set(),mem=new Map(),used=new Map(),inv=new Set(),now=Date.now()/1000;
+ const push=(e,op,n,c)=>{const st=matchStyle(calc(R),R).best;hist.push({e,op,cost:c,name:String(n||'').slice(0,24).trim()||'Anonimo',style:st?st[0]:'Nessuno stile'});people.add(e.pubkey)};
+ if(!TEST){const op={o:'m',k:'pale',d:-.5};R=apply(R,op);push({id:'prima',pubkey:'prima',created_at:Date.UTC(2026,11,17,12,51)/1000},op,'',0)} // l'unica modifica fatta prima degli inviti
+ const L=[];
+ for(const e of evs){if(e.created_at>now+600)continue;let p;try{p=JSON.parse(e.content)}catch(x){continue}
+  if(!p||typeof p!=='object')continue;
+  if(typeof p.inv==='string'&&HEX.test(p.inv))inv.add(e.pubkey+p.inv);else L.push([e,p])}
+ for(const [e,p] of L){const t=e.created_at;
+  if(p.join){const pk=p.join,ik=e.pubkey;
+   if(typeof pk!=='string'||!HEX.test(pk)||used.has(ik)||mem.has(pk))continue;
+   if(ik===ROOT){used.set(ik,pk);mem.set(pk,{coins:ROOTCOINS,by:null,at:t,free:0,times:[],rew:[],n:0});continue}
+   if(!mem.has(p.by)||!inv.has(p.by+ik))continue;
+   used.set(ik,pk);mem.set(pk,{coins:WELCOME,by:p.by,at:t,free:0,times:[],rew:[],n:0});continue}
+  if(!p.op||typeof p.op!=='object')continue;
+  const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
   const N=apply(R,p.op);if(!N||guard(N))continue;
-  R=N;last[e.pubkey]=e.created_at;people.add(e.pubkey);
-  const st=matchStyle(calc(R),R).best;
-  hist.push({e,op:p.op,name:String(p.n||'').slice(0,24).trim()||'Anonimo',style:st?st[0]:'Nessuno stile'});
+  const c=price(M,p.op,t);if(c===null||c>M.coins)continue;
+  R=N;M.coins-=c;if(t-M.free>=COOLDOWN)M.free=t;M.times.push(t);
+  if(!M.n++&&M.by){const I=mem.get(M.by);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=REWARD;M.paid=true}}
+  push(e,p.op,p.n,c);
  }
- STATE={R,hist,people:people.size};
+ STATE={R,hist,people:people.size,mem,used};
 }
 
 /* ===== chiave dell'utente ===== */
@@ -356,6 +395,8 @@ const PK=NOS.pubFromSec(SK);
 /* accesso Nostr: account creato qui, chiave nsec / seed phrase (NIP-06) o estensione (NIP-07) */
 let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('bc_auth'))}catch(e){}
 const ME=()=>AUTH&&AUTH.pk||PK;
+const MB=()=>STATE.mem.get(ME())||null;
+const coinT=n=>n+' beer coin',COIN='<span class="coin" aria-hidden="true">B</span>';
 const PROF={};try{Object.assign(PROF,JSON.parse(localStorage.getItem('bc_prof'))||{})}catch(e){}
 function setAuth(a,sk){AUTH=a;try{if(a)localStorage.setItem('bc_auth',JSON.stringify(a));else{localStorage.removeItem('bc_auth');localStorage.removeItem('bc_nsec')}if(sk)localStorage.setItem('bc_nsec',sk)}catch(e){}renderAcc();if(a)loadProfiles([a.pk]);if(typeof renderAll==='function'&&STATE)renderAll()}
 const mySec=()=>{try{return localStorage.getItem('bc_nsec')}catch(e){return null}};
@@ -364,33 +405,39 @@ function renderAcc(){const el=$('#acc');
  if(!AUTH){el.innerHTML='<button class="lg" id="accBtn">🔑 Accedi con Nostr</button>';$('#nick').hidden=false}
  else{const p=PROF[AUTH.pk]||{},nm=profName(AUTH.pk)||NOS.npubEncode(AUTH.pk).slice(0,14)+'…';
   const av=p.picture&&/^https:\/\//.test(p.picture)?`<img src="${esc(p.picture)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((nm[0]||'?').toUpperCase())}</span>`;
-  el.innerHTML=`<button id="accBtn">${av}<span>${esc(nm)}</span><small>· account</small></button>`;$('#nick').hidden=true}
+  el.innerHTML=`<button id="accBtn">${av}<span>${esc(nm)}</span>${MB()?`<span class="bal">${COIN}${MB().coins}</span>`:'<small>· account</small>'}</button>`;$('#nick').hidden=true}
  $('#accBtn').onclick=()=>AUTH?dlg('me'):dlg('start')}
 function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
- if(v==='start')B.innerHTML=`<h3>Accedi con Nostr</h3><p>Con un account Nostr le tue modifiche portano il tuo nome, e la regola "una al giorno" vale per il tuo account su qualsiasi telefono.</p>
-  <button class="btn p" data-go="new">Crea un account nuovo</button><button class="btn s" data-go="have">Ho già un account Nostr</button>${window.nostr?'<button class="btn s" data-go="ext">Usa l\'estensione Nostr</button>':''}<button class="btn s" data-x>Continua senza account</button>`;
+ if(v==='start')B.innerHTML=`<h3>Accedi con Nostr</h3><p>L'account tiene il tuo nome, i tuoi inviti e i tuoi beer coin, su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p>
+  <button class="btn p" data-go="new">Crea un account nuovo</button><button class="btn s" data-go="have">Ho già un account Nostr</button>${window.nostr?'<button class="btn s" data-go="ext">Usa l\'estensione Nostr</button>':''}<button class="btn s" data-x>Guarda soltanto</button>`;
  else if(v==='new')B.innerHTML=`<h3>Crea il tuo account</h3><p>Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="40" placeholder="Il tuo nome" autocomplete="nickname"><button class="btn p" data-go="create">Crea account</button><button class="btn s" data-go="start">Indietro</button>`;
  else if(v==='saved')B.innerHTML=`<h3>Account creato ✓</h3><p><b>Salva questa chiave</b> in un posto sicuro (per esempio nelle note o nel gestore password): è la tua password Nostr. Ti serve per entrare da un altro telefono o in altre app Nostr. Se la perdi, l'account non si recupera.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="copy">Copia la chiave</button><button class="btn s" data-x>Fatto</button>`;
  else if(v==='have')B.innerHTML=`<h3>Entra con il tuo account</h3><p>Incolla la tua chiave privata <b>nsec</b> oppure la tua <b>seed phrase</b> Nostr (12 o 24 parole).</p><textarea id="secIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="nsec1… oppure parola1 parola2 …"></textarea><p class="small">La chiave resta solo su questo telefono e serve a firmare le tue modifiche: E-BEER non la invia da nessuna parte.</p><button class="btn p" data-go="login">Entra</button><button class="btn s" data-go="start">Indietro</button>`;
+ else if(v==='invited')B.innerHTML=`<h3>${PEND&&NOS.pubFromSec(PEND.sec)===ROOT?'Benvenuto, fondatore 🍺':esc((PEND&&profName(PEND.by))||'Un amico')+' ti ha invitato 🍺'}</h3><p>Stiamo facendo una birra tutti insieme. Con questo invito puoi modificare la ricetta e ricevi subito dei beer coin.</p>${AUTH?'<button class="btn p" data-go="accept">Accetta l\'invito</button>':'<button class="btn p" data-go="new">Crea il tuo account</button><button class="btn s" data-go="have">Ho già un account Nostr</button>'+(window.nostr?'<button class="btn s" data-go="ext">Usa l\'estensione Nostr</button>':'')}<button class="btn s" data-x>Più tardi</button>`;
+ else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#i=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
+ else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando farà la sua prima modifica ricevi ${coinT(REWARD)}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='me'){const nm=profName(AUTH.pk)||'Il tuo account';B.innerHTML=`<h3>${esc(nm)}</h3><div class="key">${NOS.npubEncode(AUTH.pk)}</div><p class="small">Questo è il tuo indirizzo pubblico Nostr (npub): puoi condividerlo.</p>${mySec()?'<button class="btn s" data-go="show">Mostra la mia chiave privata</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`}
 }
 $('#dlgLogin').addEventListener('click',async e=>{
  if(e.target.id==='dlgLogin'||e.target.closest('[data-x]')){$('#dlgLogin').hidden=true;return}
  const g=e.target.closest('[data-go]');if(!g)return;const go=g.dataset.go;
  if(['start','new','have'].includes(go))return dlg(go);
- if(go==='ext'){try{const pk=await window.nostr.getPublicKey();if(!/^[0-9a-f]{64}$/.test(pk))throw 0;$('#dlgLogin').hidden=true;setAuth({m:'ext',pk});toast('Accesso fatto ✓')}catch(x){toast('L\'estensione non ha dato l\'accesso')}}
+ if(go==='accept'){g.disabled=true;g.textContent='Entro…';if(await accept())$('#dlgLogin').hidden=true;else dlg('invited');return}
+ if(go==='useinv'){if(!takeInvite($('#invIn').value)){toast('Questo link non è un invito valido');return}$('#dlgLogin').hidden=true;checkInvite();return}
+ if(go==='sendinv')return sendInvite($('#lgBox .key').textContent);
+ if(go==='ext'){try{const pk=await window.nostr.getPublicKey();if(!/^[0-9a-f]{64}$/.test(pk))throw 0;$('#dlgLogin').hidden=true;setAuth({m:'ext',pk});toast('Accesso fatto ✓');if(PEND)accept()}catch(x){toast('L\'estensione non ha dato l\'accesso')}}
  if(go==='create'){const name=$('#newName').value.trim().slice(0,40);if(!name){toast('Scrivi un nome');return}
   g.disabled=true;const sk=NOS.newKey(),pk=NOS.pubFromSec(sk);
   try{const ev=await NOS.finish({kind:0,created_at:Math.floor(Date.now()/1000),tags:[],content:JSON.stringify({name,display_name:name,about:'Ho fatto la mia parte nella birra della community su E-BEER 🍺'})},sk);NOS.publish(RELAYS,ev)}catch(x){}
   PROF[pk]={name,display_name:name,picture:''};try{localStorage.setItem('bc_prof',JSON.stringify(PROF))}catch(x){}
-  setAuth({m:'key',pk},sk);dlg('saved',NOS.nsecEncode(sk))}
+  setAuth({m:'key',pk},sk);dlg('saved',NOS.nsecEncode(sk));if(PEND)accept()}
  if(go==='copy'){const k=$('#lgBox .key').textContent;try{await navigator.clipboard.writeText(k);toast('Chiave copiata')}catch(x){prompt('Copia la chiave',k)}}
  if(go==='login'){const v=$('#secIn').value.trim();let sk=null;
   if(/^nsec1/i.test(v))sk=NOS.nsecDecode(v);
   else if(/^[0-9a-f]{64}$/i.test(v))sk=v.toLowerCase();
   else{const w=v.toLowerCase().split(/\s+/).filter(Boolean);if([12,15,18,21,24].includes(w.length)&&w.every(x=>/^[a-z]+$/.test(x))){g.disabled=true;g.textContent='Controllo…';sk=await NOS.seedToSec(w.join(' '))}}
   if(!sk){toast('Chiave non valida: incolla una nsec o 12/24 parole');g.disabled=false;g.textContent='Entra';return}
-  const pk=NOS.pubFromSec(sk);$('#dlgLogin').hidden=true;setAuth({m:'key',pk},sk);toast('Accesso fatto ✓')}
+  const pk=NOS.pubFromSec(sk);$('#dlgLogin').hidden=true;setAuth({m:'key',pk},sk);toast('Accesso fatto ✓');if(PEND)accept()}
  if(go==='show'){dlg('saved',NOS.nsecEncode(mySec()));$('#lgBox h3').textContent='La tua chiave privata'}
  if(go==='logout'){if(mySec()&&!confirm('Hai salvato la tua chiave privata? Senza, non potrai più rientrare in questo account.'))return;$('#dlgLogin').hidden=true;setAuth(null);toast('Sei uscito')}
 });
@@ -401,7 +448,52 @@ function loadProfiles(pks){pks=[...new Set(pks)].filter(k=>/^[0-9a-f]{64}$/.test
   onDone:()=>{try{localStorage.setItem('bc_prof',JSON.stringify(PROF))}catch(e){}renderAcc();if(typeof renderHist==='function')renderHist()}})}
 if(TEST)$('#testB').hidden=false;
 try{$('#nick').value=localStorage.getItem('bc_nick')||''}catch(e){}
-function myLast(){const mine=STATE.hist.filter(h=>h.e.pubkey===ME()).map(h=>h.e.created_at);let l=mine.length?Math.max(...mine):0;try{l=Math.max(l,+localStorage.getItem(SP+'last')||0)}catch(e){}return l}
+/* ===== inviti ===== */
+let PEND=null;try{PEND=JSON.parse(localStorage.getItem(SP+'pend'))}catch(e){}
+let MYINV=[];try{MYINV=JSON.parse(localStorage.getItem(SP+'inv'))||[]}catch(e){}
+const setPend=p=>{PEND=p;try{p?localStorage.setItem(SP+'pend',JSON.stringify(p)):localStorage.removeItem(SP+'pend')}catch(e){}};
+const b64=h=>btoa(String.fromCharCode(...NOS.unhex(h))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const linkOf=x=>location.origin+location.pathname+(TEST?'?test':'')+'#i='+b64(x.sec+x.by);
+function takeInvite(s){const m=String(s).match(/#i=([\w-]{80,90})/);if(!m)return false;
+ try{const h=NOS.hex(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));if(h.length!==128)return false;setPend({sec:h.slice(0,64),by:h.slice(64)});loadProfiles([PEND.by]);return true}catch(e){return false}}
+async function signMe(content){const base={kind:KIND,created_at:Math.floor(Date.now()/1000),tags:[['t',TAG]],content:JSON.stringify(content)};
+ if(AUTH&&AUTH.m==='ext'){const ev=await window.nostr.signEvent(base);if(!ev||ev.pubkey!==AUTH.pk)throw new Error('firma');return ev}
+ return NOS.finish(base,AUTH&&AUTH.m==='key'&&mySec()?mySec():SK)}
+async function put(ev){const r=await NOS.publish(RELAYS,ev);if(!(r.ok>0))return false;EVENTS.set(ev.id,ev);cacheSave();replay();return true}
+/* rilegge tutto dai relay: sul telefono il collegamento in diretta cade quando l'app va in secondo piano */
+const sync=()=>new Promise(res=>NOS.query(RELAYS,{kinds:[KIND],'#t':[TAG],limit:5000},{live:false,timeout:4000,onEvent:e=>{if(okEv(e))EVENTS.set(e.id,e)},onDone:()=>{replay();cacheSave();renderAll();res()}}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)sync()});
+function checkInvite(){if(!PEND||!ready)return;
+ if(MB()){setPend(null);toast('Sei già dentro: questo invito può usarlo un altro amico');return}
+ if(STATE.used.has(NOS.pubFromSec(PEND.sec))){setPend(null);toast('Questo invito è già stato usato: chiedine uno nuovo');return}
+ dlg('invited')}
+let joining=false;
+async function accept(){if(!PEND||!AUTH||joining)return false;joining=true;
+ try{if(!ready){for(let i=0;i<40&&!ready;i++)await new Promise(r=>setTimeout(r,250))}
+  await sync();
+  if(MB()){setPend(null);toast('Sei già dentro!');return true}
+  if(STATE.used.has(NOS.pubFromSec(PEND.sec))){setPend(null);toast('Questo invito è già stato usato: chiedine uno nuovo');return true}
+  const ev=await NOS.finish({kind:KIND,created_at:Math.floor(Date.now()/1000),tags:[['t',TAG]],content:JSON.stringify({join:AUTH.pk,by:PEND.by})},PEND.sec);
+  if(!await put(ev)){toast('Non riesco a collegarmi: riprova tra poco');return false}
+  if(!MB()){toast('Invito non riconosciuto: chiedi al tuo amico un link nuovo');setPend(null);renderAll();return true}
+  setPend(null);renderAll();toast('Sei dentro! Hai '+coinT(MB().coins)+' 🍺');return true
+ }catch(e){toast('Qualcosa è andato storto, riprova');return false}finally{joining=false}}
+async function newInvite(b){if(!MB())return;b.disabled=true;b.textContent='Preparo l\'invito…';
+ try{const x={sec:NOS.newKey(),by:ME(),at:Date.now()};const ok=await put(await signMe({inv:NOS.pubFromSec(x.sec)}));
+  if(ok){x.pub=NOS.pubFromSec(x.sec);MYINV.push(x);try{localStorage.setItem(SP+'inv',JSON.stringify(MYINV.slice(-50)))}catch(e){}dlg('link',linkOf(x))}else toast('Non riesco a creare l\'invito: controlla la connessione')
+ }catch(e){toast('Non riesco a creare l\'invito, riprova')}renderWal()}
+async function sendInvite(url){const text='Ti invito a modificare la birra che stiamo facendo tutti insieme su E-BEER. Il link vale solo per te:';
+ try{if(navigator.share){await navigator.share({title:'E-BEER',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(text+' '+url);toast('Invito copiato')}catch(e){prompt('Copia il link',url)}}
+function renderWal(){const w=$('#wal'),M=MB();w.hidden=!ready;if(!ready)return;
+ if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Si entra su invito</b><span class="s">Chi è già dentro può mandarti un link personale.</span></div></div><button class="btn ${PEND?'p':'s'}" data-w="${PEND?'open':'paste'}">${PEND?'Apri il tuo invito':'Ho un link d\'invito'}</button>`;return}
+ const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>x.by===ME()&&!STATE.used.has(x.pub)).slice(-5);
+ w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Servono per modifiche in più o più incisive.</span></div></div>
+  <button class="btn p" data-w="new">Invita un amico · +${REWARD} coin</button>
+  <p>Li ricevi quando il tuo amico fa la sua prima modifica.</p>`+
+  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${REWARD} coin ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.pub}">Rimanda</button></div>`).join('')+'</div>':'')}
+$('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
+ if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else{const x=MYINV.find(i=>i.pub===b.dataset.p);if(x)dlg('link',linkOf(x))}};
 
 /* ===== pinta ===== */
 const bub=$('#bubbles');
@@ -455,17 +547,21 @@ function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTim
 function renderHist(){
  const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?'modifica':'modifiche'} · ${STATE.people} ${STATE.people===1?'persona':'persone'}`:'';
  const list=showAll?H:H.slice(0,15);
- $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b>${PROF[h.e.pubkey]?'<span class="nos">✓ nostr</span>':''} ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}</div></div>`).join(''):'')+
+ $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b>${PROF[h.e.pubkey]?'<span class="nos">✓ nostr</span>':''} ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+h.cost+' coin':''}</div></div>`).join(''):'')+
   `<div class="h"><b>Si parte</b> da una Pale Ale semplice: 4 kg di malto Pale Ale, 25 g di Cascade, lievito americano.</div>`;
  $('#more').hidden=showAll||H.length<=15;
 }
+function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
 function renderCta(){
- const left=myLast()+UI_COOLDOWN-Date.now()/1000,b=$('#cta');
- if(!ready){b.disabled=true;b.textContent='Carico la birra…';$('#ctaN').textContent='';return}
- if(left>0){b.disabled=true;const tm=Math.ceil(left/60),h=Math.floor(tm/60),m=tm%60;b.textContent='Hai già fatto la tua modifica';$('#ctaN').textContent=`Potrai farne un'altra tra ${h?h+' h':''}${h&&m?' e ':''}${m?m+' min':''}`}
- else{b.disabled=!$('#ed').hidden;b.textContent='Fai la tua modifica';$('#ctaN').textContent='Una modifica al giorno a testa'}
+ const b=$('#cta'),n=$('#ctaN'),M=MB(),t=Date.now()/1000;renderWal();
+ if(!ready){b.disabled=true;b.textContent='Carico la birra…';n.textContent='';return}
+ if(!M){b.disabled=true;b.textContent='Per modificarla serve un invito';n.textContent='';return}
+ const rec=M.times.filter(x=>t-x<COOLDOWN),left=M.free+COOLDOWN-t;
+ if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
+ else if(left>0){b.disabled=M.coins<C_EXTRA||editing;b.textContent=M.coins<C_EXTRA?'Hai già fatto la tua modifica':`Un'altra modifica · ${C_EXTRA} coin`;n.textContent=`La prossima gratis tra ${dur(left)}`+(M.coins<C_EXTRA?', oppure invita un amico':'')}
+ else{b.disabled=editing;b.textContent='Fai la tua modifica';n.textContent='Quella di oggi è gratis'}
 }
-function renderAll(){if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderCta();if(editing)preview()}
+function renderAll(){if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
 
 /* ===== editor della mossa ===== */
 let editing=false,ed={t:'malt',k:'crystal40',d:0,ht:'cascade',tm:10,hd:0,y:null};
@@ -480,13 +576,13 @@ function renderEd(){
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===ed.t));
  const f=n=>String(r2(n)).replace('.',',');
  let h='';
- if(ed.t==='malt'){const cur=curKg(ed.k),min=-Math.min(cur,MAXKG);
+ if(ed.t==='malt'){const cur=curKg(ed.k),min=-Math.min(cur,BIGKG);
   h=`<select id="mk" aria-label="Malto">${Object.entries(MALTS).map(([k,m])=>`<option value="${k}"${k===ed.k?' selected':''}>${m[0]}${curKg(k)?' — ora '+f(curKg(k))+' kg':''}</option>`).join('')}</select>
-  <div class="delta"><button data-dd="-0.05" ${ed.d<=min+1e-9?'disabled':''} aria-label="Meno">−</button><div><b>${ed.d>0?'+':ed.d<0?'−':''}${f(Math.abs(ed.d))} kg</b><span>totale ${f(cur+ed.d)} kg${cur?' (ora '+f(cur)+')':''}</span></div><button data-dd="0.05" ${ed.d>=MAXKG-1e-9?'disabled':''} aria-label="Più">+</button></div>`}
- else if(ed.t==='hop'){const cur=curG(ed.ht,ed.tm),min=-Math.min(cur,MAXG);
+  <div class="delta"><button data-dd="-0.05" ${ed.d<=min+1e-9?'disabled':''} aria-label="Meno">−</button><div><b>${ed.d>0?'+':ed.d<0?'−':''}${f(Math.abs(ed.d))} kg</b><span>totale ${f(cur+ed.d)} kg${cur?' (ora '+f(cur)+')':''}</span></div><button data-dd="0.05" ${ed.d>=BIGKG-1e-9?'disabled':''} aria-label="Più">+</button></div>`}
+ else if(ed.t==='hop'){const cur=curG(ed.ht,ed.tm),min=-Math.min(cur,BIGG);
   h=`<select id="hk" aria-label="Luppolo">${Object.entries(HOPS).map(([k,x])=>`<option value="${k}"${k===ed.ht?' selected':''}>${x[0]} (${String(x[1]).replace('.',',')}% alfa)</option>`).join('')}</select>
   <div class="chips" id="tm">${TIMES.map(t=>`<button data-tm="${t}" class="${t===ed.tm?'on':''}">${t?t+' min':'dry hop'}${curG(ed.ht,t)?' · '+curG(ed.ht,t)+' g':''}</button>`).join('')}</div>
-  <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} aria-label="Meno">−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${Math.abs(ed.hd)} g</b><span>totale ${cur+ed.hd} g${cur?' (ora '+cur+')':''}</span></div><button data-hd="5" ${ed.hd>=MAXG?'disabled':''} aria-label="Più">+</button></div>
+  <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} aria-label="Meno">−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${Math.abs(ed.hd)} g</b><span>totale ${cur+ed.hd} g${cur?' (ora '+cur+')':''}</span></div><button data-hd="5" ${ed.hd>=BIGG?'disabled':''} aria-label="Più">+</button></div>
   <p>Più minuti di bollitura = più amaro. A 0 minuti (dry hop) dà solo profumo.</p>`}
  else{h=`<div class="yeast">${Object.entries(YEAST).map(([k,y])=>`<button data-y="${k}" class="${k===ed.y?'on':''}${k===STATE.R.y?' cur':''}" ${k===STATE.R.y?'disabled':''}><b>${y[0]}</b><span>${k===STATE.R.y?'quello attuale':y[3]}</span></button>`).join('')}</div>`}
  $('#edBody').innerHTML=h;preview();
@@ -494,6 +590,9 @@ function renderEd(){
 function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
  if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
+ const M=MB(),c=op&&M?price(M,op,Date.now()/1000):0;
+ if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa servono ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica o invita un amico.`}
+ $('#price').innerHTML=op&&c!==null?`<span>${c?[isBig(op)?'Modifica incisiva':'',c%C_BIG?(isBig(op)?'in più oggi':'Modifica in più oggi'):''].filter(Boolean).join(', '):'Modifica di oggi'}</span><b>${c?COIN+' '+c+' coin':'gratis'}</b>`:`<span>I tuoi beer coin</span><b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
  $('#confirm').disabled=!op||!N||!!msg;
  $('#hero').classList.toggle('preview',!!(op&&N&&!msg));
@@ -511,27 +610,24 @@ $('#ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.dataset.y){ed.y=b.dataset.y;renderEd()}});
 $('#confirm').onclick=async()=>{
  const op=opNow();if(!op)return;const N=apply(STATE.R,op);if(!N||guard(N))return;
- if(myLast()+UI_COOLDOWN>Date.now()/1000){toast('Hai già fatto la modifica di oggi');return}
+ const M=MB(),c=M?price(M,op,Date.now()/1000):null;if(c===null||c>M.coins){preview();return}
  const nick=$('#nick').value.trim().slice(0,24);try{localStorage.setItem('bc_nick',nick)}catch(e){}
  const b=$('#confirm');b.disabled=true;b.textContent='Invio…';
  try{
-  const base={kind:KIND,created_at:Math.floor(Date.now()/1000),tags:[['t',TAG]],content:JSON.stringify({op,n:AUTH?(profName(AUTH.pk)||nick):nick})};
-  let ev;
-  if(AUTH&&AUTH.m==='ext'){ev=await window.nostr.signEvent(base);if(!ev||ev.pubkey!==AUTH.pk)throw new Error('firma')}
-  else if(AUTH&&AUTH.m==='key'&&mySec())ev=await NOS.finish(base,mySec());
-  else ev=await NOS.finish(base,SK);
+  const ev=await signMe({op,n:AUTH?(profName(AUTH.pk)||nick):nick});
   await sendEvent(ev);
  }catch(e){toast('Errore durante l\'invio, riprova')}
  b.textContent='Conferma la mia modifica';preview();
 };
 async function sendEvent(ev){
- const r=await NOS.publish(RELAYS,ev);
- if(r.ok>0){EVENTS.set(ev.id,ev);try{localStorage.setItem(SP+'last',String(ev.created_at))}catch(e){}cacheSave();replay();closeEd();renderAll();toast('Fatto! La tua idea ora è nella birra 🍺');window.scrollTo({top:0,behavior:'smooth'})}
- else toast('Non riesco a inviarla: controlla la connessione e riprova');
+ if(!await put(ev)){toast('Non riesco a inviarla: controlla la connessione e riprova');return}
+ const ok=STATE.hist.some(h=>h.e.id===ev.id);closeEd();renderAll();
+ toast(ok?'Fatto! La tua idea ora è nella birra 🍺':'Qualcuno ha cambiato la birra un attimo prima: riprova');
+ if(ok)window.scrollTo({top:0,behavior:'smooth'});
 }
 $('#more').onclick=()=>{showAll=true;renderHist()};
 $('#share').onclick=async()=>{const url=location.origin+location.pathname+(TEST?'?test':'');const c=calc(STATE.R),st=matchStyle(c,STATE.R).best;
- const text=`Stiamo facendo una birra tutti insieme: oggi è ${st?st[0]:'senza stile'}, ${it(c.abv,1)}%. Aggiungi la tua idea:`;
+ const text=`Stiamo facendo una birra tutti insieme: oggi è ${st?st[0]:'senza stile'}, ${it(c.abv,1)}%. Guardala qui:`;
  try{if(navigator.share){await navigator.share({title:'E-BEER',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Link copiato')}catch(e){prompt('Copia il link',url)}};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -540,14 +636,16 @@ try{new IntersectionObserver(([en])=>$('#mini').classList.toggle('on',!en.isInte
 /* ===== caricamento ===== */
 function cacheSave(){try{localStorage.setItem(SP+'ev',JSON.stringify([...EVENTS.values()].slice(-3000)))}catch(e){}}
 if(!new URLSearchParams(location.search).has('nocache'))try{(JSON.parse(localStorage.getItem(SP+'ev'))||[]).forEach(e=>e&&e.id&&EVENTS.set(e.id,e))}catch(e){}
-let ready=false;replay();renderAcc();renderAll();
+let ready=false;replay();
+function hashInvite(){if(!/^#i=/.test(location.hash))return;const ok=takeInvite(location.hash);history.replaceState(null,'',location.pathname+location.search);if(!ok)toast('Questo link d\'invito non è completo');else checkInvite()}
+hashInvite();window.addEventListener('hashchange',hashInvite);renderAcc();renderAll();
 loadProfiles([...new Set(STATE.hist.map(h=>h.e.pubkey))].concat(AUTH?[AUTH.pk]:[]));
 const okEv=e=>e&&e.kind===KIND&&typeof e.content==='string'&&Array.isArray(e.tags)&&e.tags.some(t=>t[0]==='t'&&t[1]===TAG);
 let pend=null;const later=()=>{clearTimeout(pend);pend=setTimeout(()=>{replay();renderAll();cacheSave()},250)};
 let openRelays=0;
 NOS.query(RELAYS,{kinds:[KIND],'#t':[TAG],limit:5000},{
  onEvent:e=>{if(!okEv(e)||EVENTS.has(e.id))return;EVENTS.set(e.id,e);if(ready)later()},
- onDone:()=>{ready=true;replay();renderAll();cacheSave();loadProfiles(STATE.hist.map(h=>h.e.pubkey));const l=$('#live');l.classList.add('on');$('#liveT').textContent='Birra in diretta'}
+ onDone:()=>{ready=true;replay();renderAll();cacheSave();loadProfiles([...STATE.mem.keys()]);checkInvite();const l=$('#live');l.classList.add('on');$('#liveT').textContent='Birra in diretta'}
 });
 setInterval(renderCta,60000);
 window.addEventListener('online',()=>location.reload());
