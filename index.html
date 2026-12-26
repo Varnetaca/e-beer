@@ -114,8 +114,8 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .mini span{font-size:13px;color:var(--mut);white-space:nowrap}
 .acc{margin-top:8px;display:flex;justify-content:center}
 .acc button{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;font-size:14px}
-.acc button.lg{padding:8px 14px;border-color:#8e5cf7;color:#d7c4ff;font-weight:700}
-.acc img,.acc .av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#8e5cf7;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
+.acc button.lg{padding:8px 14px;border-color:var(--amb);color:var(--amb2);font-weight:700}
+.acc img,.acc .av{width:26px;height:26px;border-radius:50%;object-fit:cover;background:#8a4b12;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#fff}
 .acc small{color:var(--mut)}
 .dlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .dlg[hidden]{display:none}
@@ -124,7 +124,6 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .dlg textarea,.dlg input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;resize:vertical}
 .key{word-break:break-all;background:var(--card2);border:1px dashed var(--amb);border-radius:12px;padding:12px;font:13px/1.4 ui-monospace,monospace;color:var(--amb2)}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.nos{color:#b79cff;font-size:12px;font-weight:700;margin-left:4px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#1a1108;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;z-index:50;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .coin{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a6,#f2a93b 60%,#c97d12);color:#4a2a00;font-weight:900;font-size:.8em;box-shadow:inset 0 0 0 1.5px rgba(90,50,0,.35);vertical-align:.08em}
@@ -197,7 +196,6 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
  <div id="edBody"></div>
  <div class="price" id="price"></div>
  <div class="warn" id="warn" hidden></div>
- <input class="txt" id="nick" maxlength="24" placeholder="Il tuo nome (facoltativo)" autocomplete="nickname">
  <div class="two"><button class="btn s" id="cancel">Annulla</button><button class="btn p" id="confirm" disabled>Conferma la mia modifica</button></div>
 </section>
 
@@ -209,11 +207,10 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
 <button class="btn p share" id="share">Fai vedere la birra agli amici</button>
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo). Con i beer coin puoi fare modifiche in più (1 coin, massimo 3 modifiche al giorno in tutto) o più incisive (2 coin: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 coin e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I beer coin sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. Modifiche e inviti sono salvati su Nostr, una rete aperta. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.</p>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo). Con i beer coin puoi fare modifiche in più (1 coin, massimo 3 modifiche al giorno in tutto) o più incisive (2 coin: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 coin e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I beer coin sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="nostr.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -278,13 +275,13 @@ function colorName(s){return s<3?'paglierino':s<5?'dorato':s<8?'oro intenso':s<1
 
 
 /* ===== community ===== */
-const RELAYS=['wss://relay.damus.io','wss://nos.lol','wss://relay.primal.net','wss://relay.nostr.band'];
+let DB=null; // db.js: accesso con Google e database
 const QS=new URLSearchParams(location.search);
 const TEST=QS.has('test');
-const KIND=8477,TAG=TEST?'birracondivisa-test':'birracondivisa-v1',SP=TEST?'bct_':'bc_';
+const ROOM=TEST?'test':'v1',SP=TEST?'bg_t_':'bg_';
 const COOLDOWN=20*3600;            // ogni quanto torna la modifica gratis
 const MAXDAY=3,WELCOME=1,REWARD=3,ROOTCOINS=10,WEEKMAX=5,C_EXTRA=1,C_BIG=2; // regole dei beer coin
-const ROOT='98a1f56ada47a3a971ef5064f0b6f0b360bb7b6d1fc1829950d6eb0a1997d617';   // chiave pubblica dell'invito del fondatore (vale una volta sola)
+const FOUNDER='c50f94270705a7c07d0c71b9dfd340937f618c5e664d042dc8d617117d481d9c';   // impronta dell'email del fondatore: entra senza invito
 const BASE={v:23,m:[['pale',4]],h:[['cascade',25,60]],y:'us'};
 const MAXKG=.5,MAXG=30,BIGKG=1,BIGG=60,TIMES=[60,30,15,10,5,0];
 const DARK=['choc','roast','black'],SUGAR=['candi','candiDark','miele'];
@@ -350,12 +347,10 @@ function describe(op){
  return `ha cambiato il lievito in ${YEAST[op.k][0]}`;
 }
 /* ricostruisce la birra dalle mosse di tutti */
-/* contenuto degli eventi:
-   {op}         una modifica, firmata da chi la fa
-   {inv:ipub}   un membro apre un invito (ipub = chiave pubblica usa e getta)
-   {join:pk,by} firmato con la chiave dell'invito: fa entrare pk, invitato da by */
-let EVENTS=new Map(),STATE={R:clone(BASE),hist:[],people:0,mem:new Map(),used:new Map()};
-const HEX=/^[0-9a-f]{64}$/;
+/* eventi, con autore e orario garantiti dal server:
+   k:'join'  pubkey è entrato con l'invito di by (vuoto = fondatore)
+   k:'op'    una modifica */
+let EVENTS=new Map(),STATE={R:clone(BASE),hist:[],people:0,mem:new Map()};
 const isBig=op=>op.o==='y'||(op.o==='m'&&Math.abs(op.d)>MAXKG+1e-9)||(op.o==='h'&&Math.abs(op.d)>MAXG);
 /* quanto costa la mossa a questo membro in questo momento; null = limite del giorno raggiunto */
 function price(M,op,t){
@@ -364,136 +359,114 @@ function price(M,op,t){
 }
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
- let R=clone(BASE);const hist=[],people=new Set(),mem=new Map(),used=new Map(),inv=new Set(),now=Date.now()/1000;
+ let R=clone(BASE);const hist=[],people=new Set(),mem=new Map();
  const push=(e,op,n,c)=>{const st=matchStyle(calc(R),R).best;hist.push({e,op,cost:c,name:String(n||'').slice(0,24).trim()||'Anonimo',style:st?st[0]:'Nessuno stile'});people.add(e.pubkey)};
  if(!TEST){const op={o:'m',k:'pale',d:-.5};R=apply(R,op);push({id:'prima',pubkey:'prima',created_at:Date.UTC(2026,11,17,12,51)/1000},op,'',0)} // l'unica modifica fatta prima degli inviti
- const L=[];
- for(const e of evs){if(e.created_at>now+600)continue;let p;try{p=JSON.parse(e.content)}catch(x){continue}
-  if(!p||typeof p!=='object')continue;
-  if(typeof p.inv==='string'&&HEX.test(p.inv))inv.add(e.pubkey+p.inv);else L.push([e,p])}
- for(const [e,p] of L){const t=e.created_at;
-  if(p.join){const pk=p.join,ik=e.pubkey;
-   if(typeof pk!=='string'||!HEX.test(pk)||used.has(ik)||mem.has(pk))continue;
-   if(ik===ROOT){used.set(ik,pk);mem.set(pk,{coins:ROOTCOINS,by:null,at:t,free:0,times:[],rew:[],n:0});continue}
-   if(!mem.has(p.by)||!inv.has(p.by+ik))continue;
-   used.set(ik,pk);mem.set(pk,{coins:WELCOME,by:p.by,at:t,free:0,times:[],rew:[],n:0});continue}
+ for(const e of evs){const t=e.created_at,p=e;
+  if(e.k==='join'){if(mem.has(e.pubkey))continue;
+   const f=!e.by;if(!f&&!mem.has(e.by))continue;
+   mem.set(e.pubkey,{coins:f?ROOTCOINS:WELCOME,by:e.by||null,at:t,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
   if(!p.op||typeof p.op!=='object')continue;
   const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
+  NAMES[e.pubkey]=e.n;
   const N=apply(R,p.op);if(!N||guard(N))continue;
   const c=price(M,p.op,t);if(c===null||c>M.coins)continue;
   R=N;M.coins-=c;if(t-M.free>=COOLDOWN)M.free=t;M.times.push(t);
   if(!M.n++&&M.by){const I=mem.get(M.by);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=REWARD;M.paid=true}}
   push(e,p.op,p.n,c);
  }
- STATE={R,hist,people:people.size,mem,used};
+ STATE={R,hist,people:people.size,mem};
 }
 
-/* ===== chiave dell'utente ===== */
-let SK=null;try{SK=localStorage.getItem('bc_sk')}catch(e){}
-if(!SK||!/^[0-9a-f]{64}$/.test(SK)){SK=NOS.newKey();try{localStorage.setItem('bc_sk',SK)}catch(e){}}
-const PK=NOS.pubFromSec(SK);
-/* accesso Nostr: account creato qui, chiave nsec / seed phrase (NIP-06) o estensione (NIP-07) */
-let AUTH=null;try{AUTH=JSON.parse(localStorage.getItem('bc_auth'))}catch(e){}
-const ME=()=>AUTH&&AUTH.pk||PK;
-const MB=()=>STATE.mem.get(ME())||null;
+/* ===== account Google ===== */
+let USER=null,authKnown=false,isFounder=false;
+const NAMES={};
+const ls={get:k=>{try{return localStorage.getItem(SP+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(SP+k):localStorage.setItem(SP+k,v)}catch(e){}}};
+const ME=()=>USER?USER.uid:'';
+const MB=()=>USER&&STATE.mem.get(USER.uid)||null;
 const coinT=n=>n+' beer coin',COIN='<span class="coin" aria-hidden="true">B</span>';
-const PROF={};try{Object.assign(PROF,JSON.parse(localStorage.getItem('bc_prof'))||{})}catch(e){}
-function setAuth(a,sk){AUTH=a;try{if(a)localStorage.setItem('bc_auth',JSON.stringify(a));else{localStorage.removeItem('bc_auth');localStorage.removeItem('bc_nsec')}if(sk)localStorage.setItem('bc_nsec',sk)}catch(e){}renderAcc();if(a)loadProfiles([a.pk]);if(typeof renderAll==='function'&&STATE)renderAll()}
-const mySec=()=>{try{return localStorage.getItem('bc_nsec')}catch(e){return null}};
-function profName(pk){const p=PROF[pk];return p&&(p.display_name||p.name)||''}
+const profName=id=>NAMES[id]||'';
+const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,24);
+const myName=()=>cleanName(ls.get('name_'+ME()))||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
+/* Google blocca l'accesso dentro i browser interni di Instagram, Facebook e simili */
+const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
+async function onAuth(u){USER=u;authKnown=true;isFounder=false;
+ if(u)$('#dlgLogin').hidden=true;
+ if(stopInv){stopInv();stopInv=null}MYINV=[];
+ if(u&&u.email&&window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.email.toLowerCase()));isFounder=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===FOUNDER}
+ renderAll();afterAuth()}
+function watchInv(){if(!stopInv&&DB&&MB())stopInv=DB.myInvites(l=>{MYINV=l;renderWal()})}
+function afterAuth(){if(!ready||!authKnown)return;watchInv();if(PEND)checkInvite();else if(USER&&isFounder&&!MB())dlg('name')}
+async function login(b){
+ if(INAPP)return dlg('inapp');
+ if(!DB){toast('Mi sto ancora collegando: riprova tra un attimo');return}
+ b.disabled=true;
+ try{await DB.login();toast('Accesso fatto ✓')}
+ catch(e){const c=e&&e.code||'';b.disabled=false;
+  toast(/closed-by-user|cancelled/.test(c)?'Accesso annullato':/popup-blocked/.test(c)?'Il browser ha bloccato la finestra di Google: consentila e riprova':/network/.test(c)?'Sembra che manchi la connessione':'Accesso non riuscito, riprova')}}
 function renderAcc(){const el=$('#acc');
- if(!AUTH){el.innerHTML='<button class="lg" id="accBtn">🔑 Accedi con Nostr</button>';$('#nick').hidden=false}
- else{const p=PROF[AUTH.pk]||{},nm=profName(AUTH.pk)||NOS.npubEncode(AUTH.pk).slice(0,14)+'…';
-  const av=p.picture&&/^https:\/\//.test(p.picture)?`<img src="${esc(p.picture)}" alt="" referrerpolicy="no-referrer">`:`<span class="av">${esc((nm[0]||'?').toUpperCase())}</span>`;
-  el.innerHTML=`<button id="accBtn">${av}<span>${esc(nm)}</span>${MB()?`<span class="bal">${COIN}${MB().coins}</span>`:'<small>· account</small>'}</button>`;$('#nick').hidden=true}
- $('#accBtn').onclick=()=>AUTH?dlg('me'):dlg('start')}
+ if(!USER)el.innerHTML='<button class="lg" id="accBtn">Accedi con Google</button>';
+ else{const nm=myName();el.innerHTML=`<button id="accBtn"><span class="av">${esc((nm[0]||'?').toUpperCase())}</span><span>${esc(nm)}</span>${MB()?`<span class="bal">${COIN}${MB().coins}</span>`:'<small>· account</small>'}</button>`}
+ $('#accBtn').onclick=()=>USER?dlg('me'):dlg('start')}
+const PRIV='<p class="small">Gli altri vedono solo il nome che scegli e le tue modifiche, mai la tua email. <a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>';
 function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
- if(v==='start')B.innerHTML=`<h3>Accedi con Nostr</h3><p>L'account tiene il tuo nome, i tuoi inviti e i tuoi beer coin, su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p>
-  <button class="btn p" data-go="new">Crea un account nuovo</button><button class="btn s" data-go="have">Ho già un account Nostr</button>${window.nostr?'<button class="btn s" data-go="ext">Usa l\'estensione Nostr</button>':''}<button class="btn s" data-x>Guarda soltanto</button>`;
- else if(v==='new')B.innerHTML=`<h3>Crea il tuo account</h3><p>Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="40" placeholder="Il tuo nome" autocomplete="nickname"><button class="btn p" data-go="create">Crea account</button><button class="btn s" data-go="start">Indietro</button>`;
- else if(v==='saved')B.innerHTML=`<h3>Account creato ✓</h3><p><b>Salva questa chiave</b> in un posto sicuro (per esempio nelle note o nel gestore password): è la tua password Nostr. Ti serve per entrare da un altro telefono o in altre app Nostr. Se la perdi, l'account non si recupera.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="copy">Copia la chiave</button><button class="btn s" data-x>Fatto</button>`;
- else if(v==='have')B.innerHTML=`<h3>Entra con il tuo account</h3><p>Incolla la tua chiave privata <b>nsec</b> oppure la tua <b>seed phrase</b> Nostr (12 o 24 parole).</p><textarea id="secIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="nsec1… oppure parola1 parola2 …"></textarea><p class="small">La chiave resta solo su questo telefono e serve a firmare le tue modifiche: E-BEER non la invia da nessuna parte.</p><button class="btn p" data-go="login">Entra</button><button class="btn s" data-go="start">Indietro</button>`;
- else if(v==='invited')B.innerHTML=`<h3>${PEND&&NOS.pubFromSec(PEND.sec)===ROOT?'Benvenuto, fondatore 🍺':esc((PEND&&profName(PEND.by))||'Un amico')+' ti ha invitato 🍺'}</h3><p>Stiamo facendo una birra tutti insieme. Con questo invito puoi modificare la ricetta e ricevi subito dei beer coin.</p>${AUTH?'<button class="btn p" data-go="accept">Accetta l\'invito</button>':'<button class="btn p" data-go="new">Crea il tuo account</button><button class="btn s" data-go="have">Ho già un account Nostr</button>'+(window.nostr?'<button class="btn s" data-go="ext">Usa l\'estensione Nostr</button>':'')}<button class="btn s" data-x>Più tardi</button>`;
- else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#i=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
+ if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi beer coin su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
+ else if(v==='inapp')B.innerHTML=`<h3>Apri E-BEER nel browser</h3><p>Google non permette l'accesso da dentro questa app. Copia il link e aprilo in Chrome o Safari.</p><button class="btn p" data-go="copylink">Copia il link</button><button class="btn s" data-x>Chiudi</button>`;
+ else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||'Un amico')} ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Con questo invito puoi modificare la ricetta e ricevi subito ${coinT(WELCOME)}.</p>${USER?'<button class="btn p" data-go="name">Accetta l\'invito</button>':'<button class="btn p" data-go="login">Continua con Google</button>'+PRIV}<button class="btn s" data-x>Più tardi</button>`;
+ else if(v==='name'){const f=!PEND&&isFounder;B.innerHTML=`<h3>${f?'Benvenuto, fondatore 🍺':'Come ti chiami?'}</h3><p>${f?`Entri senza invito e parti con ${coinT(ROOTCOINS)}. `:''}Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
+ else if(v==='rename')B.innerHTML=`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="savename">Salva</button><button class="btn s" data-go="me">Indietro</button>`;
+ else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#v=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando farà la sua prima modifica ricevi ${coinT(REWARD)}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='me'){const nm=profName(AUTH.pk)||'Il tuo account';B.innerHTML=`<h3>${esc(nm)}</h3><div class="key">${NOS.npubEncode(AUTH.pk)}</div><p class="small">Questo è il tuo indirizzo pubblico Nostr (npub): puoi condividerlo.</p>${mySec()?'<button class="btn s" data-go="show">Mostra la mia chiave privata</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`}
-}
+ else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':isFounder?'<button class="btn p" data-go="name">Entra come fondatore</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`}
 $('#dlgLogin').addEventListener('click',async e=>{
  if(e.target.id==='dlgLogin'||e.target.closest('[data-x]')){$('#dlgLogin').hidden=true;return}
  const g=e.target.closest('[data-go]');if(!g)return;const go=g.dataset.go;
- if(['start','new','have'].includes(go))return dlg(go);
- if(go==='accept'){g.disabled=true;g.textContent='Entro…';if(await accept())$('#dlgLogin').hidden=true;else dlg('invited');return}
+ if(['name','rename','me'].includes(go))return dlg(go);
+ if(go==='login')return login(g);
+ if(go==='copylink'){const u=PEND?linkOf(PEND.code):location.href;try{await navigator.clipboard.writeText(u);toast('Link copiato')}catch(x){prompt('Copia il link',u)}return}
+ if(go==='accept'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}
+  g.disabled=true;g.textContent='Entro…';if(await accept(n))$('#dlgLogin').hidden=true;else{g.disabled=false;g.textContent='Entra'}return}
+ if(go==='savename'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}ls.set('name_'+ME(),n);$('#dlgLogin').hidden=true;renderAll();toast('Nome salvato');return}
  if(go==='useinv'){if(!takeInvite($('#invIn').value)){toast('Questo link non è un invito valido');return}$('#dlgLogin').hidden=true;checkInvite();return}
  if(go==='sendinv')return sendInvite($('#lgBox .key').textContent);
- if(go==='ext'){try{const pk=await window.nostr.getPublicKey();if(!/^[0-9a-f]{64}$/.test(pk))throw 0;$('#dlgLogin').hidden=true;setAuth({m:'ext',pk});toast('Accesso fatto ✓');if(PEND)accept()}catch(x){toast('L\'estensione non ha dato l\'accesso')}}
- if(go==='create'){const name=$('#newName').value.trim().slice(0,40);if(!name){toast('Scrivi un nome');return}
-  g.disabled=true;const sk=NOS.newKey(),pk=NOS.pubFromSec(sk);
-  try{const ev=await NOS.finish({kind:0,created_at:Math.floor(Date.now()/1000),tags:[],content:JSON.stringify({name,display_name:name,about:'Ho fatto la mia parte nella birra della community su E-BEER 🍺'})},sk);NOS.publish(RELAYS,ev)}catch(x){}
-  PROF[pk]={name,display_name:name,picture:''};try{localStorage.setItem('bc_prof',JSON.stringify(PROF))}catch(x){}
-  setAuth({m:'key',pk},sk);dlg('saved',NOS.nsecEncode(sk));if(PEND)accept()}
- if(go==='copy'){const k=$('#lgBox .key').textContent;try{await navigator.clipboard.writeText(k);toast('Chiave copiata')}catch(x){prompt('Copia la chiave',k)}}
- if(go==='login'){const v=$('#secIn').value.trim();let sk=null;
-  if(/^nsec1/i.test(v))sk=NOS.nsecDecode(v);
-  else if(/^[0-9a-f]{64}$/i.test(v))sk=v.toLowerCase();
-  else{const w=v.toLowerCase().split(/\s+/).filter(Boolean);if([12,15,18,21,24].includes(w.length)&&w.every(x=>/^[a-z]+$/.test(x))){g.disabled=true;g.textContent='Controllo…';sk=await NOS.seedToSec(w.join(' '))}}
-  if(!sk){toast('Chiave non valida: incolla una nsec o 12/24 parole');g.disabled=false;g.textContent='Entra';return}
-  const pk=NOS.pubFromSec(sk);$('#dlgLogin').hidden=true;setAuth({m:'key',pk},sk);toast('Accesso fatto ✓');if(PEND)accept()}
- if(go==='show'){dlg('saved',NOS.nsecEncode(mySec()));$('#lgBox h3').textContent='La tua chiave privata'}
- if(go==='logout'){if(mySec()&&!confirm('Hai salvato la tua chiave privata? Senza, non potrai più rientrare in questo account.'))return;$('#dlgLogin').hidden=true;setAuth(null);toast('Sei uscito')}
+ if(go==='logout'){$('#dlgLogin').hidden=true;await DB.logout();toast('Sei uscito')}
 });
-/* profili Nostr (nome e foto) */
-function loadProfiles(pks){pks=[...new Set(pks)].filter(k=>/^[0-9a-f]{64}$/.test(k));if(!pks.length)return;
- const best={};NOS.query(RELAYS,{kinds:[0],authors:pks.slice(0,300)},{live:false,timeout:5000,
-  onEvent:e=>{if(e.kind!==0||(best[e.pubkey]&&best[e.pubkey]>=e.created_at))return;try{const c=JSON.parse(e.content);best[e.pubkey]=e.created_at;PROF[e.pubkey]={name:String(c.name||'').slice(0,40),display_name:String(c.display_name||c.displayName||'').slice(0,40),picture:String(c.picture||'').slice(0,400)}}catch(x){}},
-  onDone:()=>{try{localStorage.setItem('bc_prof',JSON.stringify(PROF))}catch(e){}renderAcc();if(typeof renderHist==='function')renderHist()}})}
 if(TEST)$('#testB').hidden=false;
-try{$('#nick').value=localStorage.getItem('bc_nick')||''}catch(e){}
 /* ===== inviti ===== */
-let PEND=null;try{PEND=JSON.parse(localStorage.getItem(SP+'pend'))}catch(e){}
-let MYINV=[];try{MYINV=JSON.parse(localStorage.getItem(SP+'inv'))||[]}catch(e){}
-const setPend=p=>{PEND=p;try{p?localStorage.setItem(SP+'pend',JSON.stringify(p)):localStorage.removeItem(SP+'pend')}catch(e){}};
-const b64=h=>btoa(String.fromCharCode(...NOS.unhex(h))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
-const linkOf=x=>location.origin+location.pathname+(TEST?'?test':'')+'#i='+b64(x.sec+x.by);
-function takeInvite(s){const m=String(s).match(/#i=([\w-]{80,90})/);if(!m)return false;
- try{const h=NOS.hex(Uint8Array.from(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)));if(h.length!==128)return false;setPend({sec:h.slice(0,64),by:h.slice(64)});loadProfiles([PEND.by]);return true}catch(e){return false}}
-async function signMe(content){const base={kind:KIND,created_at:Math.floor(Date.now()/1000),tags:[['t',TAG]],content:JSON.stringify(content)};
- if(AUTH&&AUTH.m==='ext'){const ev=await window.nostr.signEvent(base);if(!ev||ev.pubkey!==AUTH.pk)throw new Error('firma');return ev}
- return NOS.finish(base,AUTH&&AUTH.m==='key'&&mySec()?mySec():SK)}
-async function put(ev){const r=await NOS.publish(RELAYS,ev);if(!(r.ok>0))return false;EVENTS.set(ev.id,ev);cacheSave();replay();return true}
-/* rilegge tutto dai relay: sul telefono il collegamento in diretta cade quando l'app va in secondo piano */
-const sync=()=>new Promise(res=>NOS.query(RELAYS,{kinds:[KIND],'#t':[TAG],limit:5000},{live:false,timeout:4000,onEvent:e=>{if(okEv(e))EVENTS.set(e.id,e)},onDone:()=>{replay();cacheSave();renderAll();res()}}));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready)sync()});
-function checkInvite(){if(!PEND||!ready)return;
- if(MB()){setPend(null);toast('Sei già dentro: questo invito può usarlo un altro amico');return}
- if(STATE.used.has(NOS.pubFromSec(PEND.sec))){setPend(null);toast('Questo invito è già stato usato: chiedine uno nuovo');return}
- dlg('invited')}
+let PEND=null;try{PEND=JSON.parse(ls.get('pend'))}catch(e){}
+let MYINV=[],stopInv=null;
+const setPend=p=>{PEND=p;ls.set('pend',p?JSON.stringify(p):null)};
+const linkOf=c=>location.origin+location.pathname+(TEST?'?test':'')+'#v='+c;
+function takeInvite(s){const m=String(s).match(/#v=([\w-]{20})(?![\w-])/);if(!m)return false;setPend({code:m[1]});return true}
+let checking=false;
+async function checkInvite(){if(!PEND||!ready||!authKnown||checking)return;
+ if(MB()){setPend(null);renderAll();toast('Sei già dentro: questo invito può usarlo un altro amico');return}
+ checking=true;
+ try{const i=await DB.getInvite(PEND.code);
+  if(!i||i.used){setPend(null);toast(i?'Questo invito è già stato usato: chiedine uno nuovo':'Invito non riconosciuto: chiedi al tuo amico un link nuovo')}
+  else{setPend({code:PEND.code,by:i.by});dlg(USER?'name':'invited')}
+ }catch(e){toast('Non riesco a controllare l\'invito: riprova tra poco')}
+ finally{checking=false}renderAll()}
 let joining=false;
-async function accept(){if(!PEND||!AUTH||joining)return false;joining=true;
- try{if(!ready){for(let i=0;i<40&&!ready;i++)await new Promise(r=>setTimeout(r,250))}
-  await sync();
-  if(MB()){setPend(null);toast('Sei già dentro!');return true}
-  if(STATE.used.has(NOS.pubFromSec(PEND.sec))){setPend(null);toast('Questo invito è già stato usato: chiedine uno nuovo');return true}
-  const ev=await NOS.finish({kind:KIND,created_at:Math.floor(Date.now()/1000),tags:[['t',TAG]],content:JSON.stringify({join:AUTH.pk,by:PEND.by})},PEND.sec);
-  if(!await put(ev)){toast('Non riesco a collegarmi: riprova tra poco');return false}
-  if(!MB()){toast('Invito non riconosciuto: chiedi al tuo amico un link nuovo');setPend(null);renderAll();return true}
-  setPend(null);renderAll();toast('Sei dentro! Hai '+coinT(MB().coins)+' 🍺');return true
- }catch(e){toast('Qualcosa è andato storto, riprova');return false}finally{joining=false}}
+async function accept(name){if(!USER||joining||!(PEND&&PEND.by||isFounder))return false;joining=true;
+ try{addEv(await(PEND?DB.join(name,PEND.code,PEND.by):DB.join(name,'','')));
+  setPend(null);ls.set('name_'+ME(),name);watchInv();renderAll();toast('Sei dentro! Hai '+coinT(MB()?MB().coins:WELCOME)+' 🍺');return true
+ }catch(e){toast(e&&e.code==='permission-denied'?'Questo invito non è più valido: chiedine uno nuovo':'Non riesco a collegarmi: riprova tra poco');return false}
+ finally{joining=false}}
 async function newInvite(b){if(!MB())return;b.disabled=true;b.textContent='Preparo l\'invito…';
- try{const x={sec:NOS.newKey(),by:ME(),at:Date.now()};const ok=await put(await signMe({inv:NOS.pubFromSec(x.sec)}));
-  if(ok){x.pub=NOS.pubFromSec(x.sec);MYINV.push(x);try{localStorage.setItem(SP+'inv',JSON.stringify(MYINV.slice(-50)))}catch(e){}dlg('link',linkOf(x))}else toast('Non riesco a creare l\'invito: controlla la connessione')
- }catch(e){toast('Non riesco a creare l\'invito, riprova')}renderWal()}
+ try{dlg('link',linkOf(await DB.invite()))}catch(e){toast('Non riesco a creare l\'invito: controlla la connessione')}renderWal()}
 async function sendInvite(url){const text='Ti invito a modificare la birra che stiamo facendo tutti insieme su E-BEER. Il link vale solo per te:';
  try{if(navigator.share){await navigator.share({title:'E-BEER',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Invito copiato')}catch(e){prompt('Copia il link',url)}}
 function renderWal(){const w=$('#wal'),M=MB();w.hidden=!ready;if(!ready)return;
  if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Si entra su invito</b><span class="s">Chi è già dentro può mandarti un link personale.</span></div></div><button class="btn ${PEND?'p':'s'}" data-w="${PEND?'open':'paste'}">${PEND?'Apri il tuo invito':'Ho un link d\'invito'}</button>`;return}
- const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>x.by===ME()&&!STATE.used.has(x.pub)).slice(-5);
+ const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
  w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Servono per modifiche in più o più incisive.</span></div></div>
   <button class="btn p" data-w="new">Invita un amico · +${REWARD} coin</button>
   <p>Li ricevi quando il tuo amico fa la sua prima modifica.</p>`+
-  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${REWARD} coin ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.pub}">Rimanda</button></div>`).join('')+'</div>':'')}
+  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${REWARD} coin ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
- if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else{const x=MYINV.find(i=>i.pub===b.dataset.p);if(x)dlg('link',linkOf(x))}};
+ if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
 
 /* ===== pinta ===== */
 const bub=$('#bubbles');
@@ -547,7 +520,7 @@ function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTim
 function renderHist(){
  const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?'modifica':'modifiche'} · ${STATE.people} ${STATE.people===1?'persona':'persone'}`:'';
  const list=showAll?H:H.slice(0,15);
- $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b>${PROF[h.e.pubkey]?'<span class="nos">✓ nostr</span>':''} ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+h.cost+' coin':''}</div></div>`).join(''):'')+
+ $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+h.cost+' coin':''}</div></div>`).join(''):'')+
   `<div class="h"><b>Si parte</b> da una Pale Ale semplice: 4 kg di malto Pale Ale, 25 g di Cascade, lievito americano.</div>`;
  $('#more').hidden=showAll||H.length<=15;
 }
@@ -611,20 +584,14 @@ $('#ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 $('#confirm').onclick=async()=>{
  const op=opNow();if(!op)return;const N=apply(STATE.R,op);if(!N||guard(N))return;
  const M=MB(),c=M?price(M,op,Date.now()/1000):null;if(c===null||c>M.coins){preview();return}
- const nick=$('#nick').value.trim().slice(0,24);try{localStorage.setItem('bc_nick',nick)}catch(e){}
  const b=$('#confirm');b.disabled=true;b.textContent='Invio…';
- try{
-  const ev=await signMe({op,n:AUTH?(profName(AUTH.pk)||nick):nick});
-  await sendEvent(ev);
- }catch(e){toast('Errore durante l\'invio, riprova')}
- b.textContent='Conferma la mia modifica';preview();
+ try{const ev=await DB.move(op,myName());addEv(ev);
+  const ok=STATE.hist.some(h=>h.e.id===ev.id);closeEd();renderAll();
+  toast(ok?'Fatto! La tua idea ora è nella birra 🍺':'Qualcuno ha cambiato la birra un attimo prima: riprova');
+  if(ok)window.scrollTo({top:0,behavior:'smooth'});
+ }catch(e){toast(e&&e.code==='permission-denied'?'Per oggi hai finito le modifiche':'Non riesco a inviarla: controlla la connessione e riprova')}
+ b.textContent='Conferma la mia modifica';if(editing)preview();
 };
-async function sendEvent(ev){
- if(!await put(ev)){toast('Non riesco a inviarla: controlla la connessione e riprova');return}
- const ok=STATE.hist.some(h=>h.e.id===ev.id);closeEd();renderAll();
- toast(ok?'Fatto! La tua idea ora è nella birra 🍺':'Qualcuno ha cambiato la birra un attimo prima: riprova');
- if(ok)window.scrollTo({top:0,behavior:'smooth'});
-}
 $('#more').onclick=()=>{showAll=true;renderHist()};
 $('#share').onclick=async()=>{const url=location.origin+location.pathname+(TEST?'?test':'');const c=calc(STATE.R),st=matchStyle(c,STATE.R).best;
  const text=`Stiamo facendo una birra tutti insieme: oggi è ${st?st[0]:'senza stile'}, ${it(c.abv,1)}%. Guardala qui:`;
@@ -634,21 +601,25 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 try{new IntersectionObserver(([en])=>$('#mini').classList.toggle('on',!en.isIntersecting),{threshold:0}).observe($('#pint'))}catch(e){}
 
 /* ===== caricamento ===== */
-function cacheSave(){try{localStorage.setItem(SP+'ev',JSON.stringify([...EVENTS.values()].slice(-3000)))}catch(e){}}
-if(!new URLSearchParams(location.search).has('nocache'))try{(JSON.parse(localStorage.getItem(SP+'ev'))||[]).forEach(e=>e&&e.id&&EVENTS.set(e.id,e))}catch(e){}
-let ready=false;replay();
-function hashInvite(){if(!/^#i=/.test(location.hash))return;const ok=takeInvite(location.hash);history.replaceState(null,'',location.pathname+location.search);if(!ok)toast('Questo link d\'invito non è completo');else checkInvite()}
-hashInvite();window.addEventListener('hashchange',hashInvite);renderAcc();renderAll();
-loadProfiles([...new Set(STATE.hist.map(h=>h.e.pubkey))].concat(AUTH?[AUTH.pk]:[]));
-const okEv=e=>e&&e.kind===KIND&&typeof e.content==='string'&&Array.isArray(e.tags)&&e.tags.some(t=>t[0]==='t'&&t[1]===TAG);
-let pend=null;const later=()=>{clearTimeout(pend);pend=setTimeout(()=>{replay();renderAll();cacheSave()},250)};
-let openRelays=0;
-NOS.query(RELAYS,{kinds:[KIND],'#t':[TAG],limit:5000},{
- onEvent:e=>{if(!okEv(e)||EVENTS.has(e.id))return;EVENTS.set(e.id,e);if(ready)later()},
- onDone:()=>{ready=true;replay();renderAll();cacheSave();loadProfiles([...STATE.mem.keys()]);checkInvite();const l=$('#live');l.classList.add('on');$('#liveT').textContent='Birra in diretta'}
-});
+let since=0,full=0; // copia sul telefono: si rilegge tutto una volta al giorno, poi solo le novità
+function cacheSave(){ls.set('ev',JSON.stringify({full,ev:[...EVENTS.values()].slice(-3000)}))}
+if(!QS.has('nocache'))try{const c=JSON.parse(ls.get('ev'));if(c&&Date.now()-c.full<864e5){full=c.full;c.ev.forEach(e=>{EVENTS.set(e.id,e);since=Math.max(since,e.created_at-600)})}}catch(e){}
+if(!full)full=Date.now();
+let ready=false;
+function addEv(e){if(e&&e.id&&e.created_at){EVENTS.set(e.id,e);replay();cacheSave()}}
+function hashInvite(){const h=location.hash;if(!/^#[iv]=/.test(h))return;const ok=takeInvite(h);history.replaceState(null,'',location.pathname+location.search);
+ if(!ok)toast('Questo invito è di una versione vecchia: chiedine uno nuovo');else checkInvite()}
+replay();hashInvite();window.addEventListener('hashchange',hashInvite);renderAll();
+const live=(on,t)=>{$('#live').classList.toggle('on',on);$('#liveT').textContent=t};
+import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
+ DB.listen(since,(l,cached)=>{l.forEach(e=>EVENTS.set(e.id,e));replay();
+  if(!cached){cacheSave();live(true,'Birra in diretta')}
+  const first=!ready&&!cached;if(first)ready=true;renderAll();if(first)afterAuth()},
+ ()=>live(false,'Non riesco a collegarmi: ricarica la pagina'));
+}).catch(()=>{live(false,'Senza connessione');window.addEventListener('online',()=>location.reload())});
+/* pulizia dei dati della vecchia versione */
+try{Object.keys(localStorage).filter(k=>/^bct?_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
 setInterval(renderCta,60000);
-window.addEventListener('online',()=>location.reload());
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /rooms/{room} {
+      function p(c, id) { return /databases/$(db)/documents/rooms/$(room)/$(c)/$(id); }
+      function ok() { return room in ['v1', 'test'] && request.auth != null; }
+      function me() { return request.auth.uid; }
+      function founder() { return request.auth.token.email == 'EMAIL_DEL_FONDATORE' && request.auth.token.email_verified == true; }
+      function str(s, n) { return s is string && s.size() > 0 && s.size() <= n; }
+
+      // storia pubblica della birra: si aggiunge e basta
+      match /events/{id} {
+        allow read: if room in ['v1', 'test'];
+        allow create: if ok()
+          && request.resource.data.u == me()
+          && request.resource.data.at == request.time
+          && str(request.resource.data.n, 24)
+          && (isJoin(id) || isMove(id));
+        function isJoin(id) {
+          return id == 'j_' + me()
+            && request.resource.data.keys().hasOnly(['k', 'u', 'at', 'n', 'by'])
+            && request.resource.data.k == 'join'
+            && !exists(p('u', me()))
+            && getAfter(p('u', me())).data.by == request.resource.data.by;
+        }
+        function isMove(id) {
+          let op = request.resource.data.op;
+          return request.resource.data.keys().hasOnly(['k', 'u', 'at', 'n', 'op'])
+            && request.resource.data.k == 'op'
+            && op is map && op.keys().hasOnly(['o', 'k', 't', 'd'])
+            && op.o in ['m', 'h', 'y'] && str(op.k, 12)
+            && (!('t' in op) || op.t is number) && (!('d' in op) || op.d is number)
+            && exists(p('u', me()))
+            && getAfter(p('u', me())).data.last == id;
+        }
+      }
+
+      // scheda privata del socio
+      match /u/{uid} {
+        allow get: if ok() && uid == me();
+        allow create: if ok() && uid == me()
+          && request.resource.data.keys().hasOnly(['at', 'by', 'inv', 'a', 'b', 'c', 'last'])
+          && request.resource.data.at == request.time
+          && request.resource.data.a == timestamp.value(0)
+          && request.resource.data.b == timestamp.value(0)
+          && request.resource.data.c == timestamp.value(0)
+          && request.resource.data.last == ''
+          && existsAfter(p('events', 'j_' + me()))
+          && ((founder() && request.resource.data.by == '' && request.resource.data.inv == '')
+            || (str(request.resource.data.inv, 40)
+              && get(p('inv', request.resource.data.inv)).data.used == null
+              && get(p('inv', request.resource.data.inv)).data.by == request.resource.data.by
+              && getAfter(p('inv', request.resource.data.inv)).data.used == me()));
+        // al massimo 3 modifiche ogni 20 ore
+        allow update: if ok() && uid == me()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['a', 'b', 'c', 'last'])
+          && request.resource.data.a == resource.data.b
+          && request.resource.data.b == resource.data.c
+          && request.resource.data.c == request.time
+          && request.time > resource.data.a + duration.value(20, 'h')
+          && request.resource.data.last != resource.data.last
+          && !exists(p('events', request.resource.data.last))
+          && existsAfter(p('events', request.resource.data.last));
+      }
+
+      // inviti: il codice segreto è il nome del documento
+      match /inv/{code} {
+        allow get: if room in ['v1', 'test'];
+        allow list: if ok() && resource.data.by == me();
+        allow create: if ok() && code.size() == 20
+          && request.resource.data.keys().hasOnly(['by', 'at', 'used'])
+          && request.resource.data.by == me()
+          && request.resource.data.at == request.time
+          && request.resource.data.used == null
+          && exists(p('u', me()));
+        allow update: if ok() && resource.data.used == null
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['used'])
+          && request.resource.data.used == me()
+          && !exists(p('u', me()))
+          && getAfter(p('u', me())).data.inv == code;
+      }
+    }
+  }
+}
