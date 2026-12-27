@@ -21,7 +21,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{cursor:default}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
-header{padding:calc(14px + env(safe-area-inset-top)) 0 6px;text-align:center}
+header{position:relative;padding:calc(14px + env(safe-area-inset-top)) 0 6px;text-align:center}
 header h1{margin:0;font-size:20px;letter-spacing:.06em;font-weight:800}
 header h1 span{color:var(--amb)}
 header p{margin:2px 0 0;color:var(--mut);font-size:14px}
@@ -133,6 +133,11 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .key{word-break:break-all;background:var(--card2);border:1px dashed var(--amb);border-radius:12px;padding:12px;font:13px/1.4 ui-monospace,monospace;color:var(--amb2)}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 [hidden]{display:none!important}
+#menuBtn{position:absolute;right:12px;top:calc(3px + env(safe-area-inset-top));width:44px;height:41px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--amb2);padding:0;z-index:31}
+#topMenu{position:absolute;right:12px;top:calc(50px + env(safe-area-inset-top));z-index:31;min-width:190px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.6);text-align:left}
+#topMenu a{display:block;padding:13px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+#topMenu a:active,#topMenu a:hover{background:var(--line)}
+.info h2{font-size:24px;margin:8px 0 12px}.info h3{font-size:17px;color:var(--amb2);margin:24px 0 6px}.info p,.info li{color:var(--ink);line-height:1.6}.info p{margin:0 0 12px}.info ul{margin:0;padding-left:20px}.info li{margin:6px 0}
 .back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--amb2);font-weight:700;padding:10px 10px 10px 0;margin-top:6px;min-height:44px}
 .bname{margin:0;text-align:center;font-size:18px;font-weight:700}.bname+p{margin:0;text-align:center;color:var(--mut);font-size:13px}
 .beers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -172,7 +177,7 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 <body>
 <div class="mini" id="mini" aria-hidden="true"><svg viewBox="0 0 120 160"><path d="M14 18 H106 L96 150 H24 Z" fill="#fff" opacity=".12"/><path id="miniBeer" d="M17 40 H103 L95 147 H25 Z"/><path d="M15 22 H105 L103 42 H17 Z" fill="#fff8ea"/></svg><b id="miniStyle">—</b><span id="miniAbv"></span></div>
 
-<header class="wrap"><h1>E-<span>BEER</span></h1><div id="testB" hidden style="color:#ff8a6b;font-size:12px;font-weight:700">MODALITÀ DI PROVA</div><p>La birra della community: ognuno aggiunge la sua idea</p><div class="live" id="live"><i></i><span id="liveT">Mi collego…</span></div>
+<header class="wrap"><button id="menuBtn" type="button" aria-label="Menù" aria-haspopup="true" aria-expanded="false" aria-controls="topMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="topMenu" hidden><a href="#chi-siamo">Chi siamo</a><a href="#mission">Mission</a><a href="#regolamento">Regolamento</a><a href="privacy.html">Privacy</a></nav><h1>E-<span>BEER</span></h1><div id="testB" hidden style="color:#ff8a6b;font-size:12px;font-weight:700">MODALITÀ DI PROVA</div><p>La birra della community: ognuno aggiunge la sua idea</p><div class="live" id="live"><i></i><span id="liveT">Mi collego…</span></div>
 <div class="acc" id="acc"></div></header>
 <div class="dlg" id="dlgLogin" hidden><div class="box" id="lgBox"></div></div>
 
@@ -225,10 +230,11 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 </div>
 <div class="bars" id="bars" hidden></div>
 
-<button class="cta" id="cta" disabled>Fai la tua modifica</button>
-<p class="ctaN" id="ctaN"></p>
 
 <div id="walBeer"><section class="wal" id="wal" hidden></section></div>
+
+<button class="cta" id="cta" disabled>Modifica la ricetta</button>
+<p class="ctaN" id="ctaN"></p>
 
 <section class="ed" id="ed" hidden>
  <h3>La tua modifica</h3>
@@ -254,7 +260,10 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
 </div>
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Più la modifica è grande, più tappi costa: 1 tappo ogni 100 g di malto base, 50 g di malti caramellati, biscuit o zuccheri, 25 g di malti tostati, 5 g di luppolo; cambiare lievito costa 10 tappi (quantità su 23 litri). Per il procedimento, 1 tappo vale 1 °C o 5 minuti di ammostamento, 10 minuti di bollitura, 1 °C o 2 giorni di fermentazione, 3 °C o 3 giorni di maturazione, 0,1 volumi di CO₂. Il massimo per volta è ±1 kg di malto o ±60 g di luppolo, con 3 modifiche al giorno in tutto. Creare una birra nuova costa 30 tappi: scegli tu tutta la ricetta di partenza, poi resta in archivio e la modificano tutti. Ogni giorno ricevi 1 tappo in regalo, finché ne hai meno di 15. Se inviti un amico ricevi 8 tappi quando lui ne ha usati 5, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
+<div id="vInfo" hidden>
+<button class="back" id="infoBack">‹ Indietro</button>
+<div id="infoB" class="info"></div>
+</div>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -650,7 +659,7 @@ function renderCta(){
  const rec=M.times.filter(x=>t-x<COOLDOWN);
  if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
  else if(M.coins<1){b.disabled=true;b.textContent='Hai finito i tappi';n.textContent=`Il prossimo arriva tra ${dur(M.next-t)}, oppure invita un amico e ne ricevi ${REWARD}`}
- else{b.disabled=editing;b.textContent='Fai una modifica';n.textContent=`Hai ${coinT(M.coins)}: decidi tu quanti usarne`}
+ else{b.disabled=editing;b.textContent='Modifica la ricetta';n.textContent=`Hai ${coinT(M.coins)}: decidi tu quanti usarne`}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
 const pintSvg=hex=>`<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M3 2H25L22.500 33Q22.300 35 20 35H8Q5.700 35 5.500 33Z" fill="${hex}"/><path d="M3 2H25L24.400 9H3.600Z" fill="#fff6e6"/></svg>`;
@@ -663,17 +672,35 @@ function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.las
  $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU</span><span>${howMany(b.hist.length)}</span>${b.by?`<span>di ${esc(profName(b.by)||b.byName)}</span>`:''}</div></button>`}).join('');
  const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=`Crea una nuova birra · ${coinT(NEWBEER)}`;
  b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una serve prima un invito':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu tutta la ricetta, poi la modificano tutti'}
+/* ===== menù: chi siamo, mission, regolamento ===== */
+const INFO={
+'#chi-siamo':`<h2>Chi siamo</h2><p>Siamo <b>BEERHUB</b>, un podcast italiano sulla birra artigianale.</p><p>Raccontiamo la birra da tre stagioni. Ora abbiamo lanciato un progetto nuovo: <b>E-BEER</b>. Qui la birra non si ascolta soltanto, si costruisce insieme.</p><p>Homebrewer, birrai o semplici appassionati: se ami la birra, qui c'è posto per la tua idea.</p>`,
+'#mission':`<h2>Mission</h2><p><b>Creare una birra della community.</b></p><p>Una ricetta che non è di uno solo, ma il risultato delle idee di tutti: ognuno aggiunge, toglie o corregge qualcosa, e la birra cambia sotto gli occhi di chi partecipa.</p><p>Più partecipi e più amici porti, più la tua voce conta.</p>`,
+'#regolamento':`<h2>Regolamento</h2>
+<h3>Come si partecipa</h3><ul><li>Guardare le birre è libero.</li><li>Per modificarle serve l'invito di un amico. Ogni invito vale per una persona.</li><li>Si possono fare al massimo ${MAXDAY} modifiche al giorno in tutto.</li></ul>
+<h3>Come ricevi i tappi</h3><ul><li><b>Iscrizione:</b> ${WELCOME} tappi.</li><li><b>Regalo:</b> 1 tappo al giorno, finché ne hai meno di ${GIFTCAP}.</li><li><b>Amico invitato:</b> ${REWARD} tappi quando lui ne ha usati ${NEED}, per un massimo di ${WEEKMAX} amici premiati a settimana.</li></ul>
+<h3>Quanto costa una modifica</h3><p>Più è grande, più tappi costa. Le quantità sono su 23 litri. Con 1 tappo cambi:</p><ul><li>100 g di malto base</li><li>50 g di malti caramellati, biscuit o zuccheri</li><li>25 g di malti tostati</li><li>5 g di luppolo</li><li>1 °C o 5 minuti di ammostamento</li><li>10 minuti di bollitura</li><li>1 °C o 2 giorni di fermentazione</li><li>3 °C o 3 giorni di maturazione</li><li>0,1 volumi di CO₂</li></ul><p style="margin-top:12px">Cambiare lievito costa ${C_YEAST} tappi. Il massimo per volta è 1 kg di malto o 60 g di luppolo, in più o in meno.</p>
+<h3>Creare una birra nuova</h3><p>Costa ${NEWBEER} tappi. Scegli tu tutta la ricetta di partenza, poi resta in archivio e la modificano tutti.</p>
+<h3>Cosa non si può fare</h3><p>Sono bloccate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, più di 1 kg di malti tostati su 23 litri e simili.</p>
+<h3>23 o 1000 litri</h3><p>La ricetta è una sola, salvata su 23 litri. Scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.</p>
+<h3>Da sapere</h3><ul><li>I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.</li><li>I valori sono stime da homebrewing, con resa del 72%. Gli stili seguono a grandi linee le linee guida BJCP.</li></ul>`};
+const topM=o=>{$('#topMenu').hidden=!o;$('#menuBtn').setAttribute('aria-expanded',o)};
+$('#menuBtn').onclick=()=>topM($('#topMenu').hidden);
+document.addEventListener('click',e=>{if(!e.target.closest('#menuBtn')&&(!e.target.closest('#topMenu')||e.target.closest('a')))topM(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')topM(false)});
+let moved=false;$('#infoBack').onclick=()=>moved?history.back():go('');
 /* ===== pagine: elenco, birra, birra nuova ===== */
 let VIEW='home',pintOn=true;
 const go=h=>{if(location.hash===h||(!h&&!location.hash))route();else if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}};
 const mini=()=>$('#mini').classList.toggle('on',VIEW==='beer'&&!pintOn);
 function route(){const m=location.hash.match(/^#b=(\w{1,40})$/),was=VIEW+CUR;
  if(editing)closeEd();
- if(location.hash==='#nuova'&&MB())VIEW='new';
+ if(Object.hasOwn(INFO,location.hash)){VIEW='info'+location.hash;$('#infoB').innerHTML=INFO[location.hash]}
+ else if(location.hash==='#nuova'&&MB())VIEW='new';
  else if(m&&(STATE.beers.has(m[1])||!ready)){VIEW='beer';CUR=m[1]}
  else VIEW='home';
  if(VIEW!=='beer')CUR=FIRST;
- pick();showAll=false;$('#vHome').hidden=VIEW!=='home';$('#vBeer').hidden=VIEW!=='beer';$('#vNew').hidden=VIEW!=='new';
+ pick();showAll=false;$('#vHome').hidden=VIEW!=='home';$('#vBeer').hidden=VIEW!=='beer';$('#vNew').hidden=VIEW!=='new';$('#vInfo').hidden=!VIEW.startsWith('info');
  $(VIEW==='beer'?'#walBeer':'#walHome').append($('#wal'));mini();if(VIEW==='new')renderNew();renderAll();if(was!==VIEW+CUR)window.scrollTo(0,0)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))go('')});
 $('#beers').onclick=e=>{const b=e.target.closest('[data-b]');if(b)go('#b='+b.dataset.b)};
@@ -807,7 +834,7 @@ let ready=false;
 function addEv(e){if(e&&e.id&&e.created_at){EVENTS.set(e.id,e);replay();cacheSave()}}
 function hashInvite(){const h=location.hash;if(!/^#[iv]=/.test(h))return;const ok=takeInvite(h);history.replaceState(null,'',location.pathname+location.search);
  if(!ok)toast('Questo invito è di una versione vecchia: chiedine uno nuovo');else checkInvite()}
-replay();hashInvite();window.addEventListener('hashchange',()=>{hashInvite();route()});window.addEventListener('popstate',route);route();
+replay();hashInvite();window.addEventListener('hashchange',()=>{moved=true;hashInvite();route()});window.addEventListener('popstate',route);route();
 const live=(on,t)=>{$('#live').classList.toggle('on',on);$('#liveT').textContent=t};
 import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
  DB.listen(since,(l,cached)=>{l.forEach(e=>EVENTS.set(e.id,e));replay();
