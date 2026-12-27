@@ -34,7 +34,12 @@ header p{margin:2px 0 0;color:var(--mut);font-size:14px}
 .badge{display:none;background:var(--amb);color:#2a1700;font-weight:800;font-size:12px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:6px}
 .preview .badge{display:inline-block}
 .style{margin:10px 0 2px;font-size:28px;font-weight:800;text-align:center;line-height:1.15}
-.lit{border:1px solid var(--amb);color:var(--amb2);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;margin:6px 0 4px}
+.vol{display:inline-flex;border:1px solid var(--amb);border-radius:999px;padding:3px;margin:8px 0 6px}
+.vol button{border:0;background:none;color:var(--amb2);font:inherit;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px;min-height:38px}
+.vol button.on{background:var(--amb);color:#2a1700}
+.vol.big{display:flex;border-radius:16px;margin:0 0 10px;border-color:var(--line);background:var(--card)}
+.vol.big button{flex:1;border-radius:12px;font-size:16px}.vol small{display:block;font-weight:400;font-size:12px;opacity:.85}
+.volN{margin:8px 2px 0;color:var(--mut);font-size:13px;line-height:1.45}
 .crew{font-size:15px;text-align:center;margin:4px 0 2px}
 .crew[hidden]{display:none}
 .crew b{color:var(--amb2);font-size:20px;font-weight:800;margin-right:2px}
@@ -83,7 +88,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .delta button:disabled{opacity:.35}
 .delta div{text-align:center}
 .delta b{display:block;font-size:24px}
-.delta span{font-size:13px;color:var(--mut)}
+.delta span{display:block;font-size:13px;color:var(--mut)}
 .yeast{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
 .yeast button{background:var(--card2);border:1.5px solid var(--line);border-radius:14px;padding:10px;text-align:left}
 .yeast button b{display:block;font-size:15px}
@@ -175,7 +180,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
  <path d="M36 30 H204 L186 300 Q185 306 179 306 H61 Q55 306 54 300 Z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/>
 </svg>
 <div class="style" id="style">—</div>
-<div class="lit">Birra da 23 litri</div>
+<div class="vol" role="group" aria-label="Quantità della cotta"><button data-v="23">23 litri</button><button data-v="1000">1000 litri</button></div>
 <div class="crew" id="crew" hidden></div>
 <div class="sdesc" id="sdesc"></div>
 <div class="hint" id="hint"></div>
@@ -196,7 +201,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 
 <section class="ed" id="ed" hidden>
  <h3>La tua modifica</h3>
- <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Oltre ±0,5 kg o ±30 g, o se cambi lievito, è una modifica incisiva e costa 2 tappi.</p>
+ <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Oltre <span id="edLim">±0,5 kg di malto o ±30 g di luppolo</span>, o se cambi lievito, è una modifica incisiva e costa 2 tappi.</p>
  <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button></div>
  <div id="edBody"></div>
  <div class="price" id="price"></div>
@@ -204,14 +209,16 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
  <div class="two"><button class="btn s" id="cancel">Annulla</button><button class="btn p" id="confirm" disabled>Conferma la mia modifica</button></div>
 </section>
 
-<h2>La ricetta di oggi <small>per 23 litri</small></h2>
+<h2>La ricetta di oggi <small class="volT">per 23 litri</small></h2>
+<div class="vol big" role="group" aria-label="Quantità della cotta"><button data-v="23">23 litri<small>homebrewer</small></button><button data-v="1000">1000 litri<small>birrificio</small></button></div>
 <div class="list" id="recipe"></div>
+<p class="volN" id="volN"></p>
 
 <h2>Come è nata <small id="histN"></small></h2>
 <div class="hist" id="hist"></div>
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo). Con i tappi puoi fare modifiche in più (1 tappo, massimo 3 modifiche al giorno in tutto) o più incisive (2 tappi: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 tappo e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo su 23 litri). Con i tappi puoi fare modifiche in più (1 tappo, massimo 3 modifiche al giorno in tutto) o più incisive (2 tappi: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 tappo e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -338,16 +345,15 @@ function guard(R){
  if(c.abv>12)return 'Troppo forte: supererebbe il 12% di alcol.';
  if(c.og>1.110)return 'Troppo densa: il lievito non ce la farebbe.';
  if(c.ibu>110)return 'Troppo amara: supererebbe i 110 IBU.';
- if(kg(DARK)>1.0)return 'Troppi malti tostati: oltre 1 kg diventa bruciata.';
- if(kg(SUGAR)>1.5)return 'Troppi zuccheri: oltre 1,5 kg la birra diventa vuota.';
+ if(kg(DARK)>1.0)return 'Troppi malti tostati: oltre 1 kg su 23 litri diventa bruciata.';
+ if(kg(SUGAR)>1.5)return 'Troppi zuccheri: oltre 1,5 kg su 23 litri la birra diventa vuota.';
  if(R.m.length>10||R.h.length>10)return 'Troppi ingredienti diversi: massimo 10 malti e 10 luppoli.';
- if(R.h.reduce((s,x)=>s+x[1],0)>400)return 'Troppo luppolo in totale: massimo 400 g.';
+ if(R.h.reduce((s,x)=>s+x[1],0)>400)return 'Troppo luppolo in totale: massimo 400 g su 23 litri.';
  return null;
 }
 function describe(op){
- const f=n=>String(Math.abs(n)).replace('.',',');
- if(op.o==='m')return `${op.d>0?'ha aggiunto':'ha tolto'} ${f(op.d)} kg di ${MALTS[op.k][0]}`;
- if(op.o==='h')return `${op.d>0?'ha aggiunto':'ha tolto'} ${f(op.d)} g di ${HOPS[op.k][0]} ${op.t?'a '+op.t+' min':'in dry hop'}`;
+ if(op.o==='m')return `${op.d>0?'ha aggiunto':'ha tolto'} ${qKg(Math.abs(op.d))} di ${MALTS[op.k][0]}`;
+ if(op.o==='h')return `${op.d>0?'ha aggiunto':'ha tolto'} ${qG(Math.abs(op.d))} di ${HOPS[op.k][0]} ${op.t?'a '+op.t+' min':'in dry hop'}`;
  return `ha cambiato il lievito in ${YEAST[op.k][0]}`;
 }
 /* ricostruisce la birra dalle mosse di tutti */
@@ -386,6 +392,12 @@ function replay(){
 let USER=null,authKnown=false,isFounder=false;
 const NAMES={};
 const ls={get:k=>{try{return localStorage.getItem(SP+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(SP+k):localStorage.setItem(SP+k,v)}catch(e){}}};
+/* la ricetta salvata è sempre su 23 litri: qui si cambia solo la scala con cui la si guarda */
+let VOL=ls.get('vol')==='1000'?1000:BASE.v;
+const num=(n,d)=>String(+n.toFixed(d)).replace('.',','),K=()=>VOL/BASE.v;
+const qKg=kg=>VOL===BASE.v?num(kg,2)+' kg':num(kg*K(),1)+' kg';
+const qG=g=>{const x=g*K();return x>=1000?num(x/1000,2)+' kg':num(x,VOL===BASE.v?1:0)+' g'};
+const yeastG=y=>(YEAST[y][2]==='lager'?1:.5)*BASE.v; // lievito secco: 0,5 g/l per le ale, 1 g/l per le lager
 const ME=()=>USER?USER.uid:'';
 const MB=()=>USER&&STATE.mem.get(USER.uid)||null;
 const coinT=n=>n+(n===1?' tappo':' tappi'),COIN='<span class="coin" aria-hidden="true"></span>';
@@ -512,10 +524,9 @@ function show(R,baseC){
   return `<div class="bar"><span>${LBL[k]}</span><div class="trk"><div class="rng" style="left:${p(a)}%;width:${p(z)-p(a)}%"></div><div class="dot${out?' out':''}" style="left:${p(v)}%"></div></div><em>${shown}</em></div>`}).join('');
 }
 function renderRecipe(R){
- const f=n=>String(n).replace('.',',');
- $('#recipe').innerHTML=R.m.slice().sort((a,b)=>b[1]-a[1]).map(([k,kg])=>`<div class="li">${esc(MALTS[k][0])}<span>${f(kg)} kg</span></div>`).join('')+
-  R.h.slice().sort((a,b)=>b[2]-a[2]).map(([k,g,t])=>`<div class="li">${esc(HOPS[k][0])}<span>${g} g · ${t?t+' min':'dry hop'}</span></div>`).join('')+
-  `<div class="li">Lievito ${esc(YEAST[R.y][0])}<span>${esc(YEAST[R.y][3])}</span></div>`;
+ $('#recipe').innerHTML=R.m.slice().sort((a,b)=>b[1]-a[1]).map(([k,kg])=>`<div class="li">${esc(MALTS[k][0])}<span>${qKg(kg)}</span></div>`).join('')+
+  R.h.slice().sort((a,b)=>b[2]-a[2]).map(([k,g,t])=>`<div class="li">${esc(HOPS[k][0])}<span>${qG(g)} · ${t?t+' min':'dry hop'}</span></div>`).join('')+
+  `<div class="li">Lievito ${esc(YEAST[R.y][0])}<span>${qG(yeastG(R.y))} secco</span></div>`;
 }
 let showAll=false;
 function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
@@ -525,7 +536,7 @@ function renderHist(){
  const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?'modifica':'modifiche'} · ${STATE.people} ${STATE.people===1?'persona':'persone'}`:'';
  const list=showAll?H:H.slice(0,15);
  $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+coinT(h.cost):''}</div></div>`).join(''):'')+
-  `<div class="h"><b>Si parte</b> da una Pale Ale semplice: 4 kg di malto Pale Ale, 25 g di Cascade, lievito americano.</div>`;
+  `<div class="h"><b>Si parte</b> da una Pale Ale semplice: ${qKg(4)} di malto Pale Ale, ${qG(25)} di Cascade, lievito americano.</div>`;
  $('#more').hidden=showAll||H.length<=15;
 }
 function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
@@ -541,7 +552,12 @@ function renderCta(){
 /* quanti sono entrati nella birra: si aggiorna in diretta */
 function renderCrew(){const n=STATE.mem.size,el=$('#crew');el.hidden=!n;
  el.innerHTML=n===1?'<b>1</b> beerlover sta partecipando a questa birra':`<b>${n.toLocaleString('it-IT')}</b> beerlovers stanno partecipando a questa birra`}
-function renderAll(){renderCrew();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
+function renderVol(){document.querySelectorAll('.vol button').forEach(b=>{const on=+b.dataset.v===VOL;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ $('.volT').textContent=`per ${VOL} litri`;
+ $('#volN').textContent=VOL===BASE.v?'':'Quantità in proporzione alla ricetta da 23 litri, con resa del 72%. In birrificio resa ed estrazione del luppolo sono spesso più alte: adatta malti e luppoli al tuo impianto.'}
+document.querySelectorAll('.vol').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||+b.dataset.v===VOL)return;
+ VOL=+b.dataset.v;ls.set('vol',VOL);renderVol();renderRecipe(STATE.R);renderHist();if(editing)renderEd()});
+function renderAll(){renderVol();renderCrew();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
 
 /* ===== editor della mossa ===== */
 let editing=false,ed={t:'malt',k:'crystal40',d:0,ht:'cascade',tm:10,hd:0,y:null};
@@ -554,15 +570,16 @@ function opNow(){
 }
 function renderEd(){
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===ed.t));
- const f=n=>String(r2(n)).replace('.',',');
+ $('#edLim').textContent=`±${qKg(MAXKG)} di malto o ±${qG(MAXG)} di luppolo`;
+ const eq=t=>VOL===BASE.v?'':`<span>${t} su 23 litri</span>`;
  let h='';
  if(ed.t==='malt'){const cur=curKg(ed.k),min=-Math.min(cur,BIGKG);
-  h=`<select id="mk" aria-label="Malto">${Object.entries(MALTS).map(([k,m])=>`<option value="${k}"${k===ed.k?' selected':''}>${m[0]}${curKg(k)?' — ora '+f(curKg(k))+' kg':''}</option>`).join('')}</select>
-  <div class="delta"><button data-dd="-0.05" ${ed.d<=min+1e-9?'disabled':''} aria-label="Meno">−</button><div><b>${ed.d>0?'+':ed.d<0?'−':''}${f(Math.abs(ed.d))} kg</b><span>totale ${f(cur+ed.d)} kg${cur?' (ora '+f(cur)+')':''}</span></div><button data-dd="0.05" ${ed.d>=BIGKG-1e-9?'disabled':''} aria-label="Più">+</button></div>`}
+  h=`<select id="mk" aria-label="Malto">${Object.entries(MALTS).map(([k,m])=>`<option value="${k}"${k===ed.k?' selected':''}>${m[0]}${curKg(k)?' — ora '+qKg(curKg(k)):''}</option>`).join('')}</select>
+  <div class="delta"><button data-dd="-0.05" ${ed.d<=min+1e-9?'disabled':''} aria-label="Meno">−</button><div><b>${ed.d>0?'+':ed.d<0?'−':''}${qKg(Math.abs(ed.d))}</b><span>totale ${qKg(cur+ed.d)}${cur?' (ora '+qKg(cur)+')':''}</span>${eq(num(Math.abs(ed.d),2)+' kg')}</div><button data-dd="0.05" ${ed.d>=BIGKG-1e-9?'disabled':''} aria-label="Più">+</button></div>`}
  else if(ed.t==='hop'){const cur=curG(ed.ht,ed.tm),min=-Math.min(cur,BIGG);
   h=`<select id="hk" aria-label="Luppolo">${Object.entries(HOPS).map(([k,x])=>`<option value="${k}"${k===ed.ht?' selected':''}>${x[0]} (${String(x[1]).replace('.',',')}% alfa)</option>`).join('')}</select>
-  <div class="chips" id="tm">${TIMES.map(t=>`<button data-tm="${t}" class="${t===ed.tm?'on':''}">${t?t+' min':'dry hop'}${curG(ed.ht,t)?' · '+curG(ed.ht,t)+' g':''}</button>`).join('')}</div>
-  <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} aria-label="Meno">−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${Math.abs(ed.hd)} g</b><span>totale ${cur+ed.hd} g${cur?' (ora '+cur+')':''}</span></div><button data-hd="5" ${ed.hd>=BIGG?'disabled':''} aria-label="Più">+</button></div>
+  <div class="chips" id="tm">${TIMES.map(t=>`<button data-tm="${t}" class="${t===ed.tm?'on':''}">${t?t+' min':'dry hop'}${curG(ed.ht,t)?' · '+qG(curG(ed.ht,t)):''}</button>`).join('')}</div>
+  <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} aria-label="Meno">−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${qG(Math.abs(ed.hd))}</b><span>totale ${qG(cur+ed.hd)}${cur?' (ora '+qG(cur)+')':''}</span>${eq(Math.abs(ed.hd)+' g')}</div><button data-hd="5" ${ed.hd>=BIGG?'disabled':''} aria-label="Più">+</button></div>
   <p>Più minuti di bollitura = più amaro. A 0 minuti (dry hop) dà solo profumo.</p>`}
  else{h=`<div class="yeast">${Object.entries(YEAST).map(([k,y])=>`<button data-y="${k}" class="${k===ed.y?'on':''}${k===STATE.R.y?' cur':''}" ${k===STATE.R.y?'disabled':''}><b>${y[0]}</b><span>${k===STATE.R.y?'quello attuale':y[3]}</span></button>`).join('')}</div>`}
  $('#edBody').innerHTML=h;preview();
