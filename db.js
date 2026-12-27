@@ -7,7 +7,7 @@ const auth=U.getAuth(app),db=F.getFirestore(app);
 auth.languageCode='it';
 let room='v1';
 const col=n=>F.collection(db,'rooms',room,n),ref=(n,id)=>F.doc(db,'rooms',room,n,id);
-const norm=d=>{const x=d.data();return {id:d.id,pubkey:x.u,created_at:x.at?x.at.toMillis()/1000:0,k:x.k,op:x.op||null,by:x.by||'',n:x.n||''}};
+const norm=d=>{const x=d.data();return {id:d.id,pubkey:x.u,created_at:x.at?x.at.toMillis()/1000:0,k:x.k,op:x.op||null,by:x.by||'',n:x.n||'',...(x.k==='new'?{name:x.name||'',r:x.r||''}:{})}};
 const fresh=async r=>norm(await F.getDocFromServer(r));
 const uid=()=>auth.currentUser.uid;
 export const setRoom=r=>{room=r};
@@ -31,9 +31,12 @@ export async function join(name,code,by){
  if(code)b.update(ref('inv',code),{used:me});
  await b.commit();return fresh(ev)}
 /* modifica: a,b,c sono gli orari delle ultime tre, così il server fa rispettare il massimo giornaliero */
-export async function move(op,name){
+async function post(data,name){
  const me=uid(),ev=F.doc(col('events')),ur=ref('u',me);
  await F.runTransaction(db,async t=>{const x=(await t.get(ur)).data();
   t.update(ur,{a:x.b,b:x.c,c:F.serverTimestamp(),last:ev.id});
-  t.set(ev,{k:'op',u:me,at:F.serverTimestamp(),n:name,op})});
+  t.set(ev,{...data,u:me,at:F.serverTimestamp(),n:name})});
  return fresh(ev)}
+export const move=(op,name)=>post({k:'op',op},name);
+/* birra nuova: conta anche lei nel massimo giornaliero */
+export const create=(beer,r,name)=>post({k:'new',name:beer,r},name);

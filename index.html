@@ -75,8 +75,8 @@ h2 small{font-weight:400;color:var(--mut);font-size:13px}
 .ed[hidden]{display:none}
 .ed h3{margin:0;font-size:17px}
 .ed p{margin:0;color:var(--mut);font-size:14px}
-.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card2);padding:4px;border-radius:12px}
-.seg button{border:0;background:transparent;padding:10px 4px;border-radius:9px;font-weight:700;color:var(--mut)}
+.seg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;background:var(--card2);padding:4px;border-radius:12px}
+.seg button{font-size:14px;min-width:0;border:0;background:transparent;padding:10px 4px;border-radius:9px;font-weight:700;color:var(--mut)}
 .seg button.on{background:var(--amb);color:#2a1700}
 select,.txt{width:100%;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 10px}
 select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%;background-size:5px 5px;background-repeat:no-repeat;padding-right:26px}
@@ -132,6 +132,24 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .dlg textarea,.dlg input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;resize:vertical}
 .key{word-break:break-all;background:var(--card2);border:1px dashed var(--amb);border-radius:12px;padding:12px;font:13px/1.4 ui-monospace,monospace;color:var(--amb2)}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+[hidden]{display:none!important}
+.back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--amb2);font-weight:700;padding:10px 10px 10px 0;margin-top:6px;min-height:44px}
+.bname{margin:0;text-align:center;font-size:18px;font-weight:700}.bname+p{margin:0;text-align:center;color:var(--mut);font-size:13px}
+.beers{display:grid;gap:10px}
+.beer{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.beer svg{width:38px;height:50px;flex:none}.beer div{flex:1;min-width:0}
+.beer b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.beer span{display:block;color:var(--mut);font-size:13px}.beer span.s{color:var(--amb2);font-size:14px}
+.beer i{font-style:normal;color:var(--mut);font-size:22px}
+.nf{display:grid;gap:8px}.nf label{font-size:14px;color:var(--mut)}
+.nr{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:6px;align-items:center}.nr.hop{grid-template-columns:minmax(0,1fr) 88px 78px 36px}
+.nr.p{grid-template-columns:minmax(0,1fr) 84px 84px;font-size:15px}
+.nr input,.nf>input{width:100%;min-width:0;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:12px 8px;font-size:16px}
+.nr .u{position:relative}.nr .u input{padding-right:32px;-moz-appearance:textfield}.nr input::-webkit-inner-spin-button{display:none}.nr.hop .u input{padding-right:18px}.nr .u em{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--mut);pointer-events:none}
+.nr button{height:44px;border:0;background:none;color:var(--mut);font-size:20px}
+.nadd{border:1px dashed var(--line);background:none;border-radius:12px;padding:12px;color:var(--amb2);font-weight:700}
+.nsum{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);margin:18px -16px 0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:grid;gap:8px;z-index:10}
+.nsum .t{display:flex;gap:12px;align-items:center}.nsum svg{width:30px;height:40px;flex:none}.nsum .t b{display:block;font-size:16px}.nsum .t span{font-size:13px;color:var(--mut)}
+details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#1a1108;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;z-index:50;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 .coin{display:inline-block;flex:none;width:1.65em;height:1.65em;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath fill=%22%23f5b041%22 stroke=%22%23f5b041%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22 d=%22M49.61 1.60L50.39 1.60Q56.02 10.05 63.90 3.64L64.64 3.87Q67.53 13.60 76.94 9.79L77.58 10.23Q77.48 20.38 87.60 19.52L88.08 20.13Q84.99 29.80 94.91 31.96L95.19 32.68Q89.39 41.01 98.23 46.00L98.29 46.77Q90.29 53.02 97.27 60.39L97.10 61.15Q87.61 64.76 92.11 73.86L91.72 74.53Q81.59 75.19 83.20 85.22L82.64 85.74Q72.76 83.38 71.35 93.44L70.65 93.77Q61.91 88.61 57.60 97.80L56.83 97.92Q50.00 90.40 43.17 97.92L42.40 97.80Q38.09 88.61 29.35 93.77L28.65 93.44Q27.24 83.38 17.36 85.74L16.80 85.22Q18.41 75.19 8.28 74.53L7.89 73.86Q12.39 64.76 2.90 61.15L2.73 60.39Q9.71 53.02 1.71 46.77L1.77 46.00Q10.61 41.01 4.81 32.68L5.09 31.96Q15.01 29.80 11.92 20.13L12.40 19.52Q22.52 20.38 22.42 10.23L23.06 9.79Q32.47 13.60 35.36 3.87L36.10 3.64Q43.98 10.05 49.61 1.60Z%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2239%22 fill=%22none%22 stroke=%22%232a1804%22 stroke-width=%221.5%22/%3E%3Cpath transform=%22translate(50 50) scale(1.04 1.04) translate(-51.500 -50)%22 fill=%22%232a1804%22 fill-rule=%22evenodd%22 d=%22M34 27H53C63 27 68 32 68 39C68 44 65.500 47.500 61 49C67 50.500 70 54.500 70 60C70 68.500 64 73 54 73H34ZM44 35.500V45.500H52C56 45.500 58 43.700 58 40.500C58 37.200 56 35.500 52 35.500ZM44 53.500V64.500H53C57.500 64.500 59.700 62.700 59.700 59C59.700 55.400 57.500 53.500 53 53.500Z%22/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.42em}
@@ -160,6 +178,21 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div class="dlg" id="dlgLogin" hidden><div class="box" id="lgBox"></div></div>
 
 <main class="wrap">
+<div id="vHome">
+<h2>Le birre <small id="homeN"></small></h2>
+<div class="beers" id="beers"></div>
+<button class="cta" id="newBtn" disabled>Crea una nuova birra</button>
+<p class="ctaN" id="newBtnN"></p>
+<div id="walHome"></div>
+</div>
+<div id="vNew" hidden>
+<button class="back" data-home>‹ Tutte le birre</button>
+<div id="nForm"></div>
+<div class="nsum" id="nSum"></div>
+</div>
+<div id="vBeer" hidden>
+<button class="back" data-home>‹ Tutte le birre</button>
+<h2 class="bname" id="bname" style="display:block"></h2><p id="bby"></p>
 <section class="hero" id="hero" aria-live="polite">
 <span class="badge">ANTEPRIMA DELLA TUA MODIFICA</span>
 <svg id="pint" viewBox="0 0 240 320" role="img" aria-label="Pinta di birra">
@@ -196,12 +229,12 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <button class="cta" id="cta" disabled>Fai la tua modifica</button>
 <p class="ctaN" id="ctaN"></p>
 
-<section class="wal" id="wal" hidden></section>
+<div id="walBeer"><section class="wal" id="wal" hidden></section></div>
 
 <section class="ed" id="ed" hidden>
  <h3>La tua modifica</h3>
- <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Più è grande, più tappi costa: <span id="edLim"></span>.</p>
- <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button></div>
+ <p>Cambia <b>una cosa alla volta</b>: un ingrediente o un passaggio. Più è grande, più tappi costa: <span id="edLim"></span>.</p>
+ <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button><button data-t="mash">Ammostamento</button><button data-t="ferm">Fermentazione</button><button data-t="co2">Carbonazione</button></div>
  <div id="edBody"></div>
  <div class="price" id="price"></div>
  <div class="warn" id="warn" hidden></div>
@@ -213,11 +246,16 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div class="list" id="recipe"></div>
 <p class="volN" id="volN"></p>
 
+<h2>Il procedimento</h2>
+<div class="list" id="proc"></div>
+<p class="volN" id="procN"></p>
+
 <h2>Come è nata <small id="histN"></small></h2>
 <div class="hist" id="hist"></div>
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Più la modifica è grande, più tappi costa: 1 tappo ogni 100 g di malto base, 50 g di malti caramellati, biscuit o zuccheri, 25 g di malti tostati, 5 g di luppolo; cambiare lievito costa 10 tappi (quantità su 23 litri). Il massimo per volta è ±1 kg di malto o ±60 g di luppolo, con 3 modifiche al giorno. Ogni giorno ricevi 1 tappo in regalo, finché ne hai meno di 15. Se inviti un amico ricevi 8 tappi quando lui ne ha usati 5, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
+</div>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Più la modifica è grande, più tappi costa: 1 tappo ogni 100 g di malto base, 50 g di malti caramellati, biscuit o zuccheri, 25 g di malti tostati, 5 g di luppolo; cambiare lievito costa 10 tappi (quantità su 23 litri). Per il procedimento, 1 tappo vale 1 °C o 5 minuti di ammostamento, 10 minuti di bollitura, 1 °C o 2 giorni di fermentazione, 3 °C o 3 giorni di maturazione, 0,1 volumi di CO₂. Il massimo per volta è ±1 kg di malto o ±60 g di luppolo, con 3 modifiche al giorno in tutto. Creare una birra nuova costa 30 tappi: scegli tu tutta la ricetta di partenza, poi resta in archivio e la modificano tutti. Ogni giorno ricevi 1 tappo in regalo, finché ne hai meno di 15. Se inviti un amico ricevi 8 tappi quando lui ne ha usati 5, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -293,12 +331,30 @@ const COOLDOWN=20*3600;            // finestra del limite giornaliero
 const MAXDAY=3,WELCOME=15,REWARD=8,NEED=5,WEEKMAX=5,GIFTCAP=15,DAY=86400,C_YEAST=10; // regole dei tappi
 /* tappi per ogni etto di malto: i malti che cambiano di più la birra costano di più */
 const mRate=k=>DARK.includes(k)?4:['crystal40','crystal120','biscuit',...SUGAR].includes(k)?2:1,HOPSTEP=5;
-const costOf=op=>op.o==='y'?C_YEAST:op.o==='m'?Math.max(1,Math.ceil(Math.abs(op.d)*10*mRate(op.k)-1e-6)):Math.max(1,Math.ceil(Math.abs(op.d)/HOPSTEP));
+const costOf=(op,R)=>op.o==='p'?Math.max(1,Math.ceil((isRest(op.k)&&!R.x[op.k][1]?0:Math.abs(op.t||0)/PROC[op.k][8])+Math.abs(op.d||0)/PROC[op.k][9]-1e-6)):op.o==='y'?C_YEAST:op.o==='m'?Math.max(1,Math.ceil(Math.abs(op.d)*10*mRate(op.k)-1e-6)):Math.max(1,Math.ceil(Math.abs(op.d)/HOPSTEP));
 /* prima di NEWT valevano altri prezzi: la storia va riletta con quelli, sennò le vecchie modifiche sparirebbero dalla ricetta */
 const NEWT=1798331021,OLD={welcome:1,reward:3,root:10,extra:1,big:2,rate:5};
 const BALT=1798367261,MID={base:5,big:10,reward:5}; // da qui i prezzi sono proporzionali
 const FOUNDER='c50f94270705a7c07d0c71b9dfd340937f618c5e664d042dc8d617117d481d9c';   // impronta dell'email del fondatore: entra senza invito
-const BASE={v:23,m:[['pale',4]],h:[['cascade',25,60]],y:'us'};
+/* procedimento. nome, temperatura di partenza/min/max, durata min/max/passo, unità, quanto vale 1 tappo (gradi, durata), a cosa serve */
+const PROC={
+ prot:['Sosta proteica',52,45,55,0,90,5,'min',1,5,'Aiuta schiuma e limpidezza quando c\'è tanto frumento o avena.'],
+ beta:['Beta-amilasi',64,60,65,0,90,5,'min',1,5,'Più zuccheri fermentabili: birra più secca e un po\' più alcolica.'],
+ sac:['Infusione singola',67,66,69,0,90,5,'min',1,5,'La sosta unica classica: equilibrio tra corpo e alcol.'],
+ alfa:['Alfa-amilasi',72,70,74,0,90,5,'min',1,5,'Meno zuccheri fermentabili: birra più piena e morbida.'],
+ out:['Mash-out',78,75,78,0,20,5,'min',1,5,'Ferma gli enzimi e rende più facile filtrare.'],
+ boil:['Bollitura',0,0,0,60,120,10,'min',1,10,'Più lunga con tanto malto Pils, per togliere il sapore di mais cotto.'],
+ ferm:['Fermentazione',0,0,0,4,30,1,'giorni',1,2,'Più caldo dà più profumi del lievito, più freddo una birra più pulita.'],
+ mat:['Maturazione',0,0,22,0,60,1,'giorni',3,3,'Il tempo di riposo arrotonda la birra. Le lager stanno al freddo.'],
+ co2:['Carbonazione',0,0,0,1.5,3.5,.1,'vol',1,.1,'Volumi di CO₂: circa 2 per le inglesi, 2,4 per le americane, 3 e oltre per weizen e belghe.']},PK=Object.keys(PROC);
+// lievito: temperatura e giorni di partenza, minimo e massimo; maturazione tipica
+const YP={us:[19,10,15,23,18,14],en:[19,8,16,22,16,14],lager:[11,14,7,15,2,28],weizen:[19,8,16,24,16,10],belga:[21,10,17,28,18,21],saison:[24,14,18,32,18,14]};
+const X0=y=>{const p=YP[y],x={};PK.forEach(k=>x[k]=[PROC[k][1],0]);x.sac[1]=60;x.out[1]=10;x.boil[1]=60;x.co2[1]=2.4;x.ferm=[p[0],p[1]];x.mat=[p[4],p[5]];return x};
+const tRange=(k,y)=>k==='ferm'?[YP[y][2],YP[y][3]]:[PROC[k][2],PROC[k][3]];
+const isRest=k=>['prot','beta','sac','alfa','out'].includes(k),hasT=k=>k!=='boil'&&k!=='co2';
+const okP=(k,v,y)=>{const q=PROC[k],[a,b]=tRange(k,y),n=v[1]/q[6];return v.every(Number.isFinite)&&v[1]>=q[4]-1e-6&&v[1]<=q[5]+1e-6&&Math.abs(n-Math.round(n))<1e-6&&(!hasT(k)?v[0]===0:Number.isInteger(v[0])&&v[0]>=a&&v[0]<=b)};
+const NEWBEER=30;
+const BASE={v:23,m:[['pale',4]],h:[['cascade',25,60]],y:'us',x:X0('us')};
 const MAXKG=.5,MAXG=30,BIGKG=1,BIGG=60,TIMES=[60,30,15,10,5,0];
 const DARK=['choc','roast','black'],SUGAR=['candi','candiDark','miele'];
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -309,7 +365,9 @@ function calc(R){
  const gal=R.v/3.785;let pts=0,mcu=0;
  R.m.forEach(([k,kg])=>{const m=MALTS[k];if(!m||!(kg>0))return;const lb=kg*2.20462;pts+=lb*m[2]*(m[3]?1:EFF);mcu+=lb*m[1]});
  const og=1+pts/gal/1000;
- const y=YEAST[R.y];const fg=1+(og-1)*(1-y[1]);
+ /* ammostamento: più è caldo, meno zuccheri fermentabili (circa 1,2% di attenuazione per grado; 67 °C = valore del lievito) */
+ const sw=['beta','sac','alfa'].map(k=>R.x[k]),sm=sw.reduce((s,v)=>s+v[1],0),te=sm?sw.reduce((s,v)=>s+v[0]*v[1],0)/sm:67;
+ const fg=1+(og-1)*(1-Math.max(.55,Math.min(.95,YEAST[R.y][1]+(67-te)*.012)));
  const abv=(og-fg)*131.25;
  let ibu=0;R.h.forEach(([k,g,t])=>{const h=HOPS[k];if(!h||!(g>0)||!(t>0))return;
   const u=1.65*Math.pow(0.000125,og-1)*(1-Math.exp(-0.04*t))/4.15;ibu+=u*(h[1]/100*g*1000/R.v)});
@@ -330,7 +388,9 @@ const r2=n=>Math.round(n*100)/100;
 /* ===== le mosse =====
    {o:'m',k,d}  malto k, variazione d kg
    {o:'h',k,t,d} luppolo k a t minuti, variazione d grammi
-   {o:'y',k}    lievito k                                   */
+   {o:'y',k}    lievito k (riporta fermentazione e maturazione ai valori tipici)
+   {o:'p',k,t,d} passaggio k, variazione di temperatura e durata
+   b = birra (assente: la prima)                              */
 function apply(R,op){
  const N=clone(R);
  if(op.o==='m'){if(!MALTS[op.k]||typeof op.d!=='number'||!op.d||Math.abs(op.d)>BIGKG+1e-9)return null;
@@ -339,7 +399,10 @@ function apply(R,op){
  else if(op.o==='h'){if(!HOPS[op.k]||!TIMES.includes(op.t)||typeof op.d!=='number'||!op.d||Math.abs(op.d)>BIGG||op.d%5)return null;
   const i=N.h.findIndex(x=>x[0]===op.k&&x[2]===op.t),cur=i<0?0:N.h[i][1],nv=cur+op.d;if(nv<0)return null;
   if(i<0){if(nv<=0)return null;N.h.push([op.k,nv,op.t])}else if(nv<=0)N.h.splice(i,1);else N.h[i][1]=nv}
- else if(op.o==='y'){if(!YEAST[op.k]||op.k===N.y)return null;N.y=op.k}
+ else if(op.o==='y'){if(!YEAST[op.k]||op.k===N.y)return null;N.y=op.k;const x=X0(op.k);N.x.ferm=x.ferm;N.x.mat=x.mat}
+ else if(op.o==='p'){if(!Object.hasOwn(PROC,op.k))return null;const c=N.x[op.k],v=[c[0]+(op.t||0),r2(c[1]+(op.d||0))];
+  if(isRest(op.k)&&v[1]===0)v[0]=PROC[op.k][1];
+  if(!okP(op.k,v,N.y)||(v[0]===c[0]&&v[1]===c[1]))return null;N.x[op.k]=v}
  else return null;
  return N;
 }
@@ -354,50 +417,71 @@ function guard(R){
  if(kg(SUGAR)>1.5)return 'Troppi zuccheri: oltre 1,5 kg su 23 litri la birra diventa vuota.';
  if(R.m.length>10||R.h.length>10)return 'Troppi ingredienti diversi: massimo 10 malti e 10 luppoli.';
  if(R.h.reduce((s,x)=>s+x[1],0)>400)return 'Troppo luppolo in totale: massimo 400 g su 23 litri.';
+ const mm=R.x.beta[1]+R.x.sac[1]+R.x.alfa[1];
+ if(mm<30)return 'Ammostamento troppo corto: servono almeno 30 minuti tra 60 e 74 °C per trasformare l\'amido.';
+ if(mm+R.x.prot[1]+R.x.out[1]>180)return 'Ammostamento troppo lungo: massimo 3 ore in tutto.';
  return null;
 }
-function describe(op){
+const pTxt=(k,v)=>k==='co2'?num(v[1],1)+' volumi di CO₂':hasT(k)?`${v[0]} °C · ${v[1]} ${PROC[k][7]}`:v[1]+' '+PROC[k][7];
+function describe(op,v){
+ if(op.o==='p')return isRest(op.k)&&!v[1]?`ha tolto ${PROC[op.k][0].toLowerCase()}`:`ha portato ${PROC[op.k][0].toLowerCase()} a ${pTxt(op.k,v)}`;
  if(op.o==='m')return `${op.d>0?'ha aggiunto':'ha tolto'} ${qKg(Math.abs(op.d))} di ${MALTS[op.k][0]}`;
  if(op.o==='h')return `${op.d>0?'ha aggiunto':'ha tolto'} ${qG(Math.abs(op.d))} di ${HOPS[op.k][0]} ${op.t?'a '+op.t+' min':'in dry hop'}`;
  return `ha cambiato il lievito in ${YEAST[op.k][0]}`;
 }
-/* ricostruisce la birra dalle mosse di tutti */
+/* ricetta di partenza di una birra nuova, scritta compatta; quella che arriva dal server si ricontrolla tutta */
+const packR=R=>JSON.stringify([R.m,R.h,R.y,PK.map(k=>R.x[k])]);
+function readR(s){try{const [m,h,y,x]=JSON.parse(s),has=Object.hasOwn;
+ if(!has(YEAST,y)||x.length!==PK.length)return null;
+ const R={v:BASE.v,m:m.map(a=>[a[0],a[1]]),h:h.map(a=>[a[0],a[1],a[2]]),y,x:{}};PK.forEach((k,i)=>R.x[k]=[x[i][0],x[i][1]]);
+ if(!R.m.every(a=>has(MALTS,a[0])&&typeof a[1]==='number'&&a[1]>0&&r2(a[1])===a[1])||new Set(R.m.map(a=>a[0])).size!==R.m.length)return null;
+ if(!R.h.every(a=>has(HOPS,a[0])&&TIMES.includes(a[2])&&Number.isInteger(a[1])&&a[1]>0&&a[1]%5===0)||new Set(R.h.map(a=>a[0]+a[2])).size!==R.h.length)return null;
+ return PK.every(k=>okP(k,R.x[k],y))&&!guard(R)?R:null}catch(e){return null}}
+/* ricostruisce le birre dalle mosse di tutti */
 /* eventi, con autore e orario garantiti dal server:
    k:'join'  pubkey è entrato con l'invito di by (vuoto = fondatore)
-   k:'op'    una modifica */
-let EVENTS=new Map(),STATE={R:clone(BASE),hist:[],people:0,mem:new Map()};
+   k:'op'    una modifica
+   k:'new'   una birra nuova: name e ricetta r; il suo id è quello dell'evento */
+const FIRST='1';let CUR=FIRST; // birra aperta
+let EVENTS=new Map(),STATE={R:clone(BASE),hist:[],people:0,mem:new Map(),beers:new Map()};
+const styleOf=R=>{const s=matchStyle(calc(R),R).best;return s?s[0]:'Nessuno stile'};
+function pick(){const b=STATE.beers.get(CUR)||STATE.beers.get(FIRST);STATE.R=b.R;STATE.hist=b.hist;STATE.people=b.people.size;STATE.beer=b}
 const isBig=op=>op.o==='y'||(op.o==='m'&&Math.abs(op.d)>MAXKG+1e-9)||(op.o==='h'&&Math.abs(op.d)>MAXG);
 /* quanto costa la mossa a questo membro in questo momento; null = limite del giorno raggiunto */
-function price(M,op,t){
+function price(M,op,t,R){
  if(M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)return null;
- return t<NEWT?(isBig(op)?OLD.big:0)+(t-M.free<COOLDOWN?OLD.extra:0):t<BALT?(isBig(op)?MID.big:MID.base):costOf(op);
+ return t<NEWT?(isBig(op)?OLD.big:0)+(t-M.free<COOLDOWN?OLD.extra:0):t<BALT?(isBig(op)?MID.big:MID.base):costOf(op,R);
 }
 /* 1 tappo al giorno, finché se ne hanno meno di GIFTCAP: così stando fermi non si accumulano */
 function gift(m,t){while(m.next<=t){if(m.coins<GIFTCAP)m.coins++;m.next+=DAY}}
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
- let R=clone(BASE);const hist=[],people=new Set(),mem=new Map();
- const push=(e,op,n,c)=>{const st=matchStyle(calc(R),R).best;hist.push({e,op,cost:c,name:String(n||'').slice(0,24).trim()||'Anonimo',style:st?st[0]:'Nessuno stile'});people.add(e.pubkey)};
- if(!TEST){const op={o:'m',k:'pale',d:-.5};R=apply(R,op);push({id:'prima',pubkey:'prima',created_at:Date.UTC(2026,11,17,12,51)/1000},op,'',0)} // l'unica modifica fatta prima degli inviti
+ const mem=new Map(),beers=new Map([[FIRST,{id:FIRST,name:'Birra N. 1',by:'',at:0,last:0,R0:clone(BASE),R:clone(BASE),hist:[],people:new Set()}]]);
+ const push=(b,e,op,n,c)=>{b.hist.push({e,op,cost:c,v:op.o==='p'?b.R.x[op.k]:null,name:String(n||'').slice(0,24).trim()||'Anonimo',style:styleOf(b.R)});b.people.add(e.pubkey);b.last=e.created_at};
+ if(!TEST){const b=beers.get(FIRST),op={o:'m',k:'pale',d:-.5};b.R=apply(b.R,op);push(b,{id:'prima',pubkey:'prima',created_at:Date.UTC(2026,11,17,12,51)/1000},op,'',0)} // l'unica modifica fatta prima degli inviti
+ const spend=(M,t,c)=>{M.coins-=c;if(t-M.free>=COOLDOWN)M.free=t;M.times.push(t);
+  const first=!M.n++;M.sp+=c;
+  if(M.by&&!M.paid&&(t<BALT?first:M.sp>=NEED)){const I=mem.get(M.by);gift(I,t);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=t<NEWT?OLD.reward:t<BALT?MID.reward:REWARD;M.paid=true}}};
  // passaggio alle regole nuove: ogni vecchio tappo ne vale 5, e nessuno parte con meno del regalo di benvenuto
  let conv=false;const convert=()=>{conv=true;mem.forEach(m=>{m.coins=Math.max(m.coins*OLD.rate,WELCOME)})};
  for(const e of evs){const t=e.created_at,p=e;if(!conv&&t>=NEWT)convert();
   if(e.k==='join'){if(mem.has(e.pubkey))continue;
    const f=!e.by;if(!f&&!mem.has(e.by))continue;
    mem.set(e.pubkey,{coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,BALT)+DAY,sp:0,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
-  if(!p.op||typeof p.op!=='object')continue;
   const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
+  if(e.k==='new'){const R=readR(e.r),name=cleanBeer(e.name);if(!R||!name)continue;
+   gift(M,t);if(M.coins<NEWBEER||M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)continue;
+   NAMES[e.pubkey]=e.n;spend(M,t,NEWBEER);beers.set(e.id,{id:e.id,name,by:e.pubkey,byName:e.n,at:t,last:t,R0:R,R,hist:[],people:new Set([e.pubkey])});continue}
+  if(!p.op||typeof p.op!=='object')continue;
+  const B=beers.get(p.op.b||FIRST);if(!B)continue;
   NAMES[e.pubkey]=e.n;
-  const N=apply(R,p.op);if(!N||guard(N))continue;
-  gift(M,t);const c=price(M,p.op,t);if(c===null||c>M.coins)continue;
-  R=N;M.coins-=c;if(t-M.free>=COOLDOWN)M.free=t;M.times.push(t);
-  const first=!M.n++;M.sp+=c;
-  if(M.by&&!M.paid&&(t<BALT?first:M.sp>=NEED)){const I=mem.get(M.by);gift(I,t);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=t<NEWT?OLD.reward:t<BALT?MID.reward:REWARD;M.paid=true}}
-  push(e,p.op,p.n,c);
+  const N=apply(B.R,p.op);if(!N||guard(N))continue;
+  gift(M,t);const c=price(M,p.op,t,B.R);if(c===null||c>M.coins)continue;
+  B.R=N;spend(M,t,c);push(B,e,p.op,p.n,c);
  }
  if(!conv&&Date.now()/1000>=NEWT)convert();
  mem.forEach(m=>gift(m,Date.now()/1000));
- STATE={R,hist,people:people.size,mem};
+ STATE={mem,beers};pick();
 }
 
 /* ===== account Google ===== */
@@ -414,6 +498,7 @@ const ME=()=>USER?USER.uid:'';
 const MB=()=>USER&&STATE.mem.get(USER.uid)||null;
 const coinT=n=>n+(n===1?' tappo':' tappi'),COIN='<span class="coin" aria-hidden="true"></span>';
 const profName=id=>NAMES[id]||'';
+const cleanBeer=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,30);
 const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,24);
 const myName=()=>cleanName(ls.get('name_'+ME()))||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
 /* Google blocca l'accesso dentro i browser interni di Instagram, Facebook e simili */
@@ -422,7 +507,7 @@ async function onAuth(u){USER=u;authKnown=true;isFounder=false;
  if(u)$('#dlgLogin').hidden=true;
  if(stopInv){stopInv();stopInv=null}MYINV=[];
  if(u&&u.email&&window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.email.toLowerCase()));isFounder=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===FOUNDER}
- renderAll();afterAuth()}
+ if(location.hash==='#nuova')route();else renderAll();afterAuth()}
 function watchInv(){if(!stopInv&&DB&&MB())stopInv=DB.myInvites(l=>{MYINV=l;renderWal()})}
 function afterAuth(){if(!ready||!authKnown)return;watchInv();if(PEND)checkInvite();else if(USER&&isFounder&&!MB())dlg('name')}
 async function login(b){
@@ -499,13 +584,14 @@ $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=
 
 /* ===== pinta ===== */
 const bub=$('#bubbles');
-for(let i=0;i<14;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',70+Math.random()*100);c.setAttribute('cy',300-Math.random()*20);c.setAttribute('r',1.2+Math.random()*2);c.setAttribute('fill','#fff');c.setAttribute('opacity','.5');c.setAttribute('class','bub');c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.animationDelay=(-Math.random()*5)+'s';bub.appendChild(c)}
+for(let i=0;i<26;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',70+Math.random()*100);c.setAttribute('cy',300-Math.random()*20);c.setAttribute('r',1.2+Math.random()*2);c.setAttribute('fill','#fff');c.setAttribute('opacity','.5');c.setAttribute('class','bub');c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.animationDelay=(-Math.random()*5)+'s';bub.appendChild(c)}
 function drawPint(c,R){
  const hex=srmHex(c.srm||1);
  $('#bg0').setAttribute('stop-color',shade(hex,.78));$('#bg1').setAttribute('stop-color',shade(hex,1.12));$('#bg2').setAttribute('stop-color',shade(hex,.7));
  $('#miniBeer').setAttribute('fill',hex);
  let prot=0,tot=0;R.m.forEach(([k,kg])=>{tot+=kg;if(['frumento','avena','carapils'].includes(k))prot+=kg});
- const fh=Math.max(14,Math.min(46,20+(tot?prot/tot*60:0)+(R.y==='weizen'?12:0)-Math.max(0,c.abv-7)*2));
+ const fh=Math.max(14,Math.min(46,20+(tot?prot/tot*60:0)+(R.y==='weizen'?12:0)-Math.max(0,c.abv-7)*2+(R.x.co2[1]-2.4)*9));
+ const nb=Math.round(4+(R.x.co2[1]-1.5)*11);[...bub.children].forEach((b,i)=>b.style.display=i<nb?'':'none');
  const top=30+fh;$('#beer').setAttribute('y',top-4);$('#haze').setAttribute('y',top-4);
  $('#haze').setAttribute('opacity',(R.y==='weizen'||(tot&&prot/tot>.3))?.16:0);
  const y0=22,y1=top+4;let d=`M20 ${y1} `;for(let x=20;x<=220;x+=20){d+=`Q${x+10} ${y1+(x%40?5:-3)} ${x+20} ${y1} `}
@@ -540,7 +626,12 @@ function renderRecipe(R){
  $('#recipe').innerHTML=R.m.slice().sort((a,b)=>b[1]-a[1]).map(([k,kg])=>`<div class="li">${esc(MALTS[k][0])}<span>${qKg(kg)}</span></div>`).join('')+
   R.h.slice().sort((a,b)=>b[2]-a[2]).map(([k,g,t])=>`<div class="li">${esc(HOPS[k][0])}<span>${qG(g)} · ${t?t+' min':'dry hop'}</span></div>`).join('')+
   `<div class="li">Lievito ${esc(YEAST[R.y][0])}<span>${qG(yeastG(R.y))} secco</span></div>`;
+ const X=R.x;$('#proc').innerHTML=PK.filter(k=>X[k][1]>0).map(k=>`<div class="li">${PROC[k][0]}<span>${pTxt(k,X[k])}</span></div>`).join('')+
+  `<div class="li">Zucchero per rifermentare<span>${qG(sugarG(R))}</span></div>`;
+ $('#procN').textContent='Lo zucchero è una stima per la rifermentazione in bottiglia: imbottiglia solo a fermentazione finita.'+(X.co2[1]>3?' Oltre 3 volumi servono bottiglie spesse, adatte alla pressione: quelle leggere possono scoppiare.':'');
 }
+/* zucchero da cucina: CO₂ da aggiungere oltre a quella rimasta nella birra alla temperatura di fermentazione */
+function sugarG(R){const F=R.x.ferm[0]*1.8+32,res=3.0378-.050062*F+.00026555*F*F;return Math.max(0,Math.round((R.x.co2[1]-res)*3.84*BASE.v))}
 let showAll=false;
 function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
  if(d.toDateString()===now.toDateString())return 'oggi alle '+t;const y=new Date(now-864e5);if(d.toDateString()===y.toDateString())return 'ieri alle '+t;
@@ -548,8 +639,8 @@ function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTim
 function renderHist(){
  const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?'modifica':'modifiche'} · ${STATE.people} ${STATE.people===1?'persona':'persone'}`:'';
  const list=showAll?H:H.slice(0,15);
- $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+coinT(h.cost):''}</div></div>`).join(''):'')+
-  `<div class="h"><b>Si parte</b> da una Pale Ale semplice: ${qKg(4)} di malto Pale Ale, ${qG(25)} di Cascade, lievito americano.</div>`;
+ $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op,h.v))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+coinT(h.cost):''}</div></div>`).join(''):'')+
+  (STATE.beer.by?`<div class="h"><b>Si parte</b> dalla ricetta di ${esc(profName(STATE.beer.by)||STATE.beer.byName)}: ${STATE.beer.R0.m.map(a=>qKg(a[1])+' di '+esc(MALTS[a[0]][0])).concat(STATE.beer.R0.h.map(a=>qG(a[1])+' di '+esc(HOPS[a[0]][0]))).join(', ')}, lievito ${esc(YEAST[STATE.beer.R0.y][0].toLowerCase())}.<div>${when(STATE.beer.at)}</div></div>`:`<div class="h"><b>Si parte</b> da una Pale Ale semplice: ${qKg(4)} di malto Pale Ale, ${qG(25)} di Cascade, lievito americano.</div>`);
  $('#more').hidden=showAll||H.length<=15;
 }
 function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
@@ -563,27 +654,95 @@ function renderCta(){
  else{b.disabled=editing;b.textContent='Fai una modifica';n.textContent=`Hai ${coinT(M.coins)}: decidi tu quanti usarne`}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
-function renderCrew(){const n=STATE.mem.size,el=$('#crew');el.hidden=!n;
- el.innerHTML=n===1?'<b>1</b> beerlover sta partecipando a questa birra':`<b>${n.toLocaleString('it-IT')}</b> beerlovers stanno partecipando a questa birra`}
+const pintSvg=hex=>`<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M3 2H25L22.500 33Q22.300 35 20 35H8Q5.700 35 5.500 33Z" fill="${hex}"/><path d="M3 2H25L24.400 9H3.600Z" fill="#fff6e6"/></svg>`;
+const howMany=n=>n+(n===1?' modifica':' modifiche');
+function renderCrew(){const n=STATE.people,el=$('#crew');el.hidden=!n;
+ el.innerHTML=`<b>${n.toLocaleString('it-IT')}</b> ${n===1?'beerlover ha messo mano':'beerlovers hanno messo mano'} a questa birra`;
+ const b=STATE.beer;$('#bname').textContent=b.name;$('#bby').textContent=b.by?`creata da ${profName(b.by)||b.byName}`:''}
+function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.last),n=STATE.mem.size;
+ $('#homeN').textContent=ready&&n?`${n.toLocaleString('it-IT')} ${n===1?'beerlover':'beerlovers'}`:'';
+ $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU · ${howMany(b.hist.length)}${b.by?' · di '+esc(profName(b.by)||b.byName):''}</span></div><i>›</i></button>`}).join('');
+ const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=`Crea una nuova birra · ${coinT(NEWBEER)}`;
+ b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una serve prima un invito':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu tutta la ricetta, poi la modificano tutti'}
+/* ===== pagine: elenco, birra, birra nuova ===== */
+let VIEW='home',pintOn=true;
+const go=h=>{if(location.hash===h||(!h&&!location.hash))route();else if(h)location.hash=h;else{history.pushState(null,'',location.pathname+location.search);route()}};
+const mini=()=>$('#mini').classList.toggle('on',VIEW==='beer'&&!pintOn);
+function route(){const m=location.hash.match(/^#b=(\w{1,40})$/),was=VIEW+CUR;
+ if(editing)closeEd();
+ if(location.hash==='#nuova'&&MB())VIEW='new';
+ else if(m&&(STATE.beers.has(m[1])||!ready)){VIEW='beer';CUR=m[1]}
+ else VIEW='home';
+ if(VIEW!=='beer')CUR=FIRST;
+ pick();showAll=false;$('#vHome').hidden=VIEW!=='home';$('#vBeer').hidden=VIEW!=='beer';$('#vNew').hidden=VIEW!=='new';
+ $(VIEW==='beer'?'#walBeer':'#walHome').append($('#wal'));mini();if(VIEW==='new')renderNew();renderAll();if(was!==VIEW+CUR)window.scrollTo(0,0)}
+document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))go('')});
+$('#beers').onclick=e=>{const b=e.target.closest('[data-b]');if(b)go('#b='+b.dataset.b)};
+$('#newBtn').onclick=()=>go('#nuova');
+/* ===== birra nuova ===== */
+let DR=null,sending=false;
+const newDraft=()=>({name:'',m:[['pale',4.5]],h:[['cascade',25,60]],y:'us',x:X0('us')});
+function draft(){if(!DR){try{const d=JSON.parse(ls.get('draft'));if(d&&d.x&&PK.every(k=>d.x[k])&&YEAST[d.y])DR=d}catch(e){}DR=DR||newDraft()}return DR}
+const opts=(o,s,f)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===s?' selected':''}>${f(v)}</option>`).join('');
+const nIn=(a,v,u,st,mn,mx,l)=>`<div class="u"><input type="number" inputmode="decimal" ${a} value="${v}" step="${st}" min="${mn}" max="${mx}" aria-label="${l}"><em>${u}</em></div>`;
+function renderNew(){const D=draft();
+ $('#nForm').innerHTML=`<div class="nf"><h2 style="margin-top:4px">La tua nuova birra</h2><label for="nName">Nome della birra</label><input id="nName" maxlength="30" value="${esc(D.name)}" placeholder="Es. Tramonto sullo Ionio"></div>
+ <div class="nf"><h2>Malti <small>per 23 litri</small></h2>${D.m.map((a,i)=>`<div class="nr"><select data-n="m.${i}.0" aria-label="Malto">${opts(MALTS,a[0],v=>v[0])}</select>${nIn(`data-n="m.${i}.1"`,a[1],'kg',.05,.05,15,'Chili')}<button data-del="m.${i}" aria-label="Togli">✕</button></div>`).join('')}${D.m.length<10?'<button class="nadd" data-add="m">+ Aggiungi un malto</button>':''}</div>
+ <div class="nf"><h2>Luppoli <small>per 23 litri</small></h2>${D.h.map((a,i)=>`<div class="nr hop"><select data-n="h.${i}.0" aria-label="Luppolo">${opts(HOPS,a[0],v=>v[0])}</select><select data-n="h.${i}.2" aria-label="Quando">${TIMES.map(t=>`<option value="${t}"${t===a[2]?' selected':''}>${t?t+"'":'dry'}</option>`).join('')}</select>${nIn(`data-n="h.${i}.1"`,a[1],'g',5,5,400,'Grammi')}<button data-del="h.${i}" aria-label="Togli">✕</button></div>`).join('')}${D.h.length<10?'<button class="nadd" data-add="h">+ Aggiungi un luppolo</button>':''}</div>
+ <div class="nf"><h2>Lievito</h2><select data-n="y" aria-label="Lievito">${opts(YEAST,D.y,v=>v[0]+' — '+v[3])}</select></div>
+ <div class="nf"><h2>Procedimento <small>0 minuti = passaggio saltato</small></h2>${PK.map(k=>{const q=PROC[k],[a,b]=tRange(k,D.y);return `<div class="nr p"><span>${q[0]}</span>${hasT(k)?nIn(`data-n="x.${k}.0"`,D.x[k][0],'°C',1,a,b,q[0]+', gradi'):'<i></i>'}${nIn(`data-n="x.${k}.1"`,D.x[k][1],q[7]==='giorni'?'gg':q[7],q[6],q[4],q[5],q[0]+', '+q[7])}</div>`}).join('')}</div>`;
+ newSum()}
+/* controlla la bozza: ricetta valida oppure il motivo per cui non lo è */
+function checkDraft(){const D=draft(),R={v:BASE.v,m:D.m,h:D.h,y:D.y,x:D.x};
+ if(new Set(D.m.map(a=>a[0])).size!==D.m.length)return [R,'C\'è due volte lo stesso malto: uniscili in una riga.'];
+ if(new Set(D.h.map(a=>a[0]+a[2])).size!==D.h.length)return [R,'C\'è due volte lo stesso luppolo allo stesso minuto: uniscili.'];
+ if(D.m.some(a=>!(a[1]>0)))return [R,'Scrivi i chili di ogni malto.'];
+ if(D.h.some(a=>!(a[1]>0)||a[1]%5))return [R,'I grammi di luppolo vanno a passi di 5.'];
+ const k=PK.find(k=>!okP(k,D.x[k],D.y));if(k){const q=PROC[k],[a,b]=tRange(k,D.y);return [R,`${q[0]}: ${hasT(k)?`tra ${a} e ${b} °C, `:''}da ${num(q[4],1)} a ${num(q[5],1)} ${q[7]}${q[6]>1?` a passi di ${q[6]}`:''}.`]}
+ return [R,guard(R)||'']}
+function newSum(){const [R,err]=checkDraft(),c=calc(R),M=MB(),D=draft(),full=M&&M.times.filter(x=>Date.now()/1000-x<COOLDOWN).length>=MAXDAY;
+ const msg=err||(!M?'Per creare una birra serve un invito.':M.coins<NEWBEER?`Servono ${coinT(NEWBEER)}, tu ne hai ${M.coins}.`:full?'Per oggi hai finito le modifiche: potrai pubblicarla domani. La bozza resta salvata.':!cleanBeer(D.name)?'Dai un nome alla birra.':'');
+ $('#nSum').innerHTML=`<div class="t">${pintSvg(srmHex(c.srm||1))}<div><b>${esc(styleOf(R))}</b><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU · ${Math.round(c.ebc)} EBC · ${it(c.og,3)}</span></div></div>${msg?`<div class="warn">${esc(msg)}</div>`:''}<button class="btn p" id="nGo" ${msg||sending?'disabled':''}>${sending?'Pubblico…':`Pubblica la birra · ${coinT(NEWBEER)}`}</button>`}
+$('#vNew').addEventListener('input',e=>{const D=draft();
+ if(e.target.id==='nName')D.name=e.target.value;
+ else if(e.target.dataset.n){const [a,i,j]=e.target.dataset.n.split('.'),raw=e.target.value;
+  if(a==='y'){D.y=raw;const x=X0(raw);D.x.ferm=x.ferm;D.x.mat=x.mat;ls.set('draft',JSON.stringify(D));return renderNew()}
+  D[a][i][j]=e.target.tagName==='SELECT'&&a!=='x'&&j==='0'?raw:r2(+raw)}
+ ls.set('draft',JSON.stringify(D));newSum()});
+$('#vNew').addEventListener('click',async e=>{const D=draft(),a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+ if(a){const K=a.dataset.add,o=K==='m'?MALTS:HOPS,u=new Set(D[K].map(x=>x[0])),k=Object.keys(o).find(k=>!u.has(k));D[K].push(K==='m'?[k,.5]:[k,20,10])}
+ else if(d){const [K,i]=d.dataset.del.split('.');D[K].splice(+i,1)}
+ else if(e.target.id==='nGo'&&!sending){const [R,err]=checkDraft(),name=cleanBeer(D.name);if(err||!name)return;
+  if(!confirm(`Pubblico "${name}" spendendo ${coinT(NEWBEER)}? Poi la ricetta la potranno modificare tutti.`))return;
+  sending=true;newSum();
+  try{const ev=await DB.create(name,packR(R),myName());addEv(ev);
+   if(STATE.beers.has(ev.id)){DR=null;ls.set('draft',null);sending=false;history.replaceState(null,'','#b='+ev.id);route();toast('La tua birra è in archivio 🍺')}
+   else toast('La birra non è stata accettata: controlla i tappi')}
+  catch(x){toast(x&&x.code==='permission-denied'?'Per oggi hai finito le modifiche':'Non riesco a pubblicarla: controlla la connessione e riprova')}
+  sending=false;if(VIEW==='new')newSum();return}
+ else return;
+ ls.set('draft',JSON.stringify(D));renderNew()});
 function renderVol(){document.querySelectorAll('.vol button').forEach(b=>{const on=+b.dataset.v===VOL;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  $('.volT').textContent=`per ${VOL} litri`;
  $('#volN').textContent=VOL===BASE.v?'':'Quantità in proporzione alla ricetta da 23 litri, con resa del 72%. In birrificio resa ed estrazione del luppolo sono spesso più alte: adatta malti e luppoli al tuo impianto.'}
 document.querySelectorAll('.vol').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||+b.dataset.v===VOL)return;
  VOL=+b.dataset.v;ls.set('vol',VOL);renderVol();renderRecipe(STATE.R);renderHist();if(editing)renderEd()});
-function renderAll(){renderVol();renderCrew();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
+function renderAll(){renderVol();renderCrew();renderHome();if(VIEW==='new')newSum();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
 
 /* ===== editor della mossa ===== */
-let editing=false,ed={t:'malt',k:'crystal40',d:0,ht:'cascade',tm:10,hd:0,y:null};
+let editing=false,ed={t:'malt',k:'crystal40',d:0,ht:'cascade',tm:10,hd:0,y:null,pk:'sac',pt:0,pd:0};
+const PTAB={mash:['prot','beta','sac','alfa','out','boil'],ferm:['ferm','mat'],co2:['co2']};
 function curKg(k){const x=STATE.R.m.find(m=>m[0]===k);return x?x[1]:0}
 function curG(k,t){const x=STATE.R.h.find(h=>h[0]===k&&h[2]===t);return x?x[1]:0}
 function opNow(){
  if(ed.t==='malt')return ed.d?{o:'m',k:ed.k,d:r2(ed.d)}:null;
  if(ed.t==='hop')return ed.hd?{o:'h',k:ed.ht,t:ed.tm,d:ed.hd}:null;
+ if(PTAB[ed.t]){if(!ed.pt&&!ed.pd)return null;const o={o:'p',k:ed.pk,d:ed.pd};if(ed.pt)o.t=ed.pt;return o}
  return ed.y&&ed.y!==STATE.R.y?{o:'y',k:ed.y}:null;
 }
 function renderEd(){
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===ed.t));
- $('#edLim').textContent=ed.t==='malt'?`per ${MALTS[ed.k][0]} 1 tappo ogni ${VOL===BASE.v?100/mRate(ed.k)+' g':qKg(.1/mRate(ed.k))}`:ed.t==='hop'?`per i luppoli 1 tappo ogni ${qG(HOPSTEP)}`:`cambiare lievito costa ${coinT(C_YEAST)}`;
+ $('#edLim').textContent=ed.t==='malt'?`per ${MALTS[ed.k][0]} 1 tappo ogni ${VOL===BASE.v?100/mRate(ed.k)+' g':qKg(.1/mRate(ed.k))}`:ed.t==='hop'?`per i luppoli 1 tappo ogni ${qG(HOPSTEP)}`:PTAB[ed.t]?`1 tappo ogni ${ed.pk==='co2'?'0,1 volumi':(hasT(ed.pk)?PROC[ed.pk][8]+' °C o ':'')+PROC[ed.pk][9]+' '+PROC[ed.pk][7]}`:`cambiare lievito costa ${coinT(C_YEAST)}`;
  const eq=t=>VOL===BASE.v?'':`<span>${t} su 23 litri</span>`;
  let h='';
  if(ed.t==='malt'){const cur=curKg(ed.k),min=-Math.min(cur,BIGKG);
@@ -594,13 +753,17 @@ function renderEd(){
   <div class="chips" id="tm">${TIMES.map(t=>`<button data-tm="${t}" class="${t===ed.tm?'on':''}">${t?t+' min':'dry hop'}${curG(ed.ht,t)?' · '+qG(curG(ed.ht,t)):''}</button>`).join('')}</div>
   <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} aria-label="Meno">−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${qG(Math.abs(ed.hd))}</b><span>totale ${qG(cur+ed.hd)}${cur?' (ora '+qG(cur)+')':''}</span>${eq(Math.abs(ed.hd)+' g')}</div><button data-hd="5" ${ed.hd>=BIGG?'disabled':''} aria-label="Più">+</button></div>
   <p>Più minuti di bollitura = più amaro. A 0 minuti (dry hop) dà solo profumo.</p>`}
+ else if(PTAB[ed.t]){const k=ed.pk,q=PROC[k],c=STATE.R.x[k],[a,b]=tRange(k,STATE.R.y),T=c[0]+ed.pt,D=r2(c[1]+ed.pd),off=isRest(k)&&!D;
+  const row=(w,v,now,ch,lo,hi,s)=>`<div class="delta"><button data-${w}="${-s}" ${v<=lo+1e-6?'disabled':''} aria-label="Meno">−</button><div><b>${v}</b><span>${ch?'ora '+now:'come adesso'}</span></div><button data-${w}="${s}" ${v>=hi-1e-6?'disabled':''} aria-label="Più">+</button></div>`.replace(`<b>${v}</b>`,`<b>${num(v,1)} ${w==='pt'?'°C':q[7]==='vol'?'vol CO₂':q[7]}</b>`);
+  h=(PTAB[ed.t].length>1?`<div class="chips">${PTAB[ed.t].map(x=>`<button data-pk="${x}" class="${x===k?'on':''}">${PROC[x][0]}${isRest(x)&&!STATE.R.x[x][1]?'':' ·'+(hasT(x)?' '+STATE.R.x[x][0]+'°':' '+STATE.R.x[x][1]+"'")}</button>`).join('')}</div>`:'')+
+  row('pd',D,num(c[1],1),ed.pd,q[4],q[5],q[6])+(hasT(k)&&!off?row('pt',T,c[0]+' °C',ed.pt,a,b,1):'')+`<p>${q[10]}</p>`+(k==='co2'&&D>3?'<p>⚠️ Oltre 3 volumi servono bottiglie spesse, adatte alla pressione.</p>':'')}
  else{h=`<div class="yeast">${Object.entries(YEAST).map(([k,y])=>`<button data-y="${k}" class="${k===ed.y?'on':''}${k===STATE.R.y?' cur':''}" ${k===STATE.R.y?'disabled':''}><b>${y[0]}</b><span>${k===STATE.R.y?'quello attuale':y[3]}</span></button>`).join('')}</div>`}
  $('#edBody').innerHTML=h;preview();
 }
 function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
  if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
- const M=MB(),c=op&&M?price(M,op,Date.now()/1000):op?costOf(op):0;
+ const M=MB(),c=op&&M?price(M,op,Date.now()/1000,STATE.R):op?costOf(op,STATE.R):0;
  if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica o invita un amico.`}
  $('#price').innerHTML=op&&c!==null?`<span>${c<=3?'Ritocco':c<=8?'Modifica media':'Modifica incisiva'}</span><b>${COIN} ${coinT(c)}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
@@ -608,21 +771,24 @@ function preview(){
  $('#hero').classList.toggle('preview',!!(op&&N&&!msg));
  show(op&&N&&!msg?N:STATE.R,op&&N&&!msg?calc(STATE.R):null);
 }
-function openEd(){editing=true;ed.d=0;ed.hd=0;ed.y=null;$('#ed').hidden=false;renderEd();renderCta();$('#ed').scrollIntoView({behavior:'smooth',block:'start'})}
+function openEd(){editing=true;ed.d=0;ed.hd=0;ed.pt=0;ed.pd=0;ed.y=null;$('#ed').hidden=false;renderEd();renderCta();$('#ed').scrollIntoView({behavior:'smooth',block:'start'})}
 function closeEd(){editing=false;$('#ed').hidden=true;$('#hero').classList.remove('preview');show(STATE.R);renderCta()}
 $('#cta').onclick=openEd;$('#cancel').onclick=closeEd;
-$('#seg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;ed.t=b.dataset.t;ed.d=0;ed.hd=0;ed.y=null;renderEd()};
+$('#seg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;ed.t=b.dataset.t;ed.d=0;ed.hd=0;ed.y=null;ed.pt=0;ed.pd=0;if(PTAB[ed.t]&&!PTAB[ed.t].includes(ed.pk))ed.pk=ed.t==='mash'?'sac':PTAB[ed.t][0];renderEd()};
 $('#ed').addEventListener('change',e=>{if(e.target.id==='mk'){ed.k=e.target.value;ed.d=0;renderEd()}if(e.target.id==='hk'){ed.ht=e.target.value;ed.hd=0;renderEd()}});
 $('#ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
  if(b.dataset.dd){ed.d=r2(ed.d+(+b.dataset.dd));renderEd()}
  else if(b.dataset.hd){ed.hd+=+b.dataset.hd;renderEd()}
  else if(b.dataset.tm){ed.tm=+b.dataset.tm;ed.hd=0;renderEd()}
+ else if(b.dataset.pk){ed.pk=b.dataset.pk;ed.pt=0;ed.pd=0;renderEd()}
+ else if(b.dataset.pt){ed.pt+=+b.dataset.pt;renderEd()}
+ else if(b.dataset.pd){ed.pd=r2(ed.pd+(+b.dataset.pd));if(isRest(ed.pk)&&!r2(STATE.R.x[ed.pk][1]+ed.pd))ed.pt=0;renderEd()}
  else if(b.dataset.y){ed.y=b.dataset.y;renderEd()}});
 $('#confirm').onclick=async()=>{
  const op=opNow();if(!op)return;const N=apply(STATE.R,op);if(!N||guard(N))return;
- const M=MB(),c=M?price(M,op,Date.now()/1000):null;if(c===null||c>M.coins){preview();return}
+ const M=MB(),c=M?price(M,op,Date.now()/1000,STATE.R):null;if(c===null||c>M.coins){preview();return}
  const b=$('#confirm');b.disabled=true;b.textContent='Invio…';
- try{const ev=await DB.move(op,myName());addEv(ev);
+ try{const ev=await DB.move(CUR===FIRST?op:{...op,b:CUR},myName());addEv(ev);
   const ok=STATE.hist.some(h=>h.e.id===ev.id);closeEd();renderAll();
   toast(ok?'Fatto! La tua idea ora è nella birra 🍺':'Qualcuno ha cambiato la birra un attimo prima: riprova');
   if(ok)window.scrollTo({top:0,behavior:'smooth'});
@@ -631,7 +797,7 @@ $('#confirm').onclick=async()=>{
 };
 $('#more').onclick=()=>{showAll=true;renderHist()};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
-try{new IntersectionObserver(([en])=>$('#mini').classList.toggle('on',!en.isIntersecting),{threshold:0}).observe($('#pint'))}catch(e){}
+try{new IntersectionObserver(([en])=>{pintOn=en.isIntersecting;mini()},{threshold:0}).observe($('#pint'))}catch(e){}
 
 /* ===== caricamento ===== */
 let since=0,full=0; // copia sul telefono: si rilegge tutto una volta al giorno, poi solo le novità
@@ -642,17 +808,17 @@ let ready=false;
 function addEv(e){if(e&&e.id&&e.created_at){EVENTS.set(e.id,e);replay();cacheSave()}}
 function hashInvite(){const h=location.hash;if(!/^#[iv]=/.test(h))return;const ok=takeInvite(h);history.replaceState(null,'',location.pathname+location.search);
  if(!ok)toast('Questo invito è di una versione vecchia: chiedine uno nuovo');else checkInvite()}
-replay();hashInvite();window.addEventListener('hashchange',hashInvite);renderAll();
+replay();hashInvite();window.addEventListener('hashchange',()=>{hashInvite();route()});window.addEventListener('popstate',route);route();
 const live=(on,t)=>{$('#live').classList.toggle('on',on);$('#liveT').textContent=t};
 import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
  DB.listen(since,(l,cached)=>{l.forEach(e=>EVENTS.set(e.id,e));replay();
   if(!cached){cacheSave();live(true,'Birra in diretta')}
-  const first=!ready&&!cached;if(first)ready=true;renderAll();if(first)afterAuth()},
+  const first=!ready&&!cached;if(first){ready=true;route()}else renderAll();if(first)afterAuth()},
  ()=>live(false,'Non riesco a collegarmi: ricarica la pagina'));
 }).catch(()=>{live(false,'Senza connessione');window.addEventListener('online',()=>location.reload())});
 /* pulizia dei dati della vecchia versione */
 try{Object.keys(localStorage).filter(k=>/^bct?_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
-setInterval(()=>{replay();renderCta()},60000);
+setInterval(()=>{replay();renderCta();renderHome()},60000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>

@@ -1,4 +1,4 @@
-const V='bc-v19',SHELL=['./','index.html','db.js','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png'];
+const V='bc-v20',SHELL=['./','index.html','db.js','privacy.html','manifest.webmanifest','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('bc-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 // solo i file dell'app: Google e il database passano sempre dalla rete

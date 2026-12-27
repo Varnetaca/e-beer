@@ -15,7 +15,7 @@ service cloud.firestore {
           && request.resource.data.u == me()
           && request.resource.data.at == request.time
           && str(request.resource.data.n, 24)
-          && (isJoin(id) || isMove(id));
+          && (isJoin(id) || isMove(id) || isNew(id));
         function isJoin(id) {
           return id == 'j_' + me()
             && request.resource.data.keys().hasOnly(['k', 'u', 'at', 'n', 'by'])
@@ -27,9 +27,18 @@ service cloud.firestore {
           let op = request.resource.data.op;
           return request.resource.data.keys().hasOnly(['k', 'u', 'at', 'n', 'op'])
             && request.resource.data.k == 'op'
-            && op is map && op.keys().hasOnly(['o', 'k', 't', 'd'])
-            && op.o in ['m', 'h', 'y'] && str(op.k, 12)
+            && op is map && op.keys().hasOnly(['o', 'k', 't', 'd', 'b'])
+            && op.o in ['m', 'h', 'y', 'p'] && str(op.k, 12)
+            && (!('b' in op) || str(op.b, 40))
             && (!('t' in op) || op.t is number) && (!('d' in op) || op.d is number)
+            && exists(p('u', me()))
+            && getAfter(p('u', me())).data.last == id;
+        }
+        // birra nuova: nome e ricetta di partenza
+        function isNew(id) {
+          return request.resource.data.keys().hasOnly(['k', 'u', 'at', 'n', 'name', 'r'])
+            && request.resource.data.k == 'new'
+            && str(request.resource.data.name, 30) && str(request.resource.data.r, 1200)
             && exists(p('u', me()))
             && getAfter(p('u', me())).data.last == id;
         }
