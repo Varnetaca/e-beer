@@ -1,6 +1,6 @@
 # E-BEER
 
-La birra della community: si entra su invito con l'account Google, ognuno fa una modifica al giorno (di più con i tappi) e la ricetta diventa il mix delle idee di tutti.
+La birra della community: si entra su invito con l'account Google, ogni modifica costa dei tappi, che si guadagnano invitando amici, e la ricetta diventa il mix delle idee di tutti.
 
 App: https://varnetaca.github.io/e-beer/
 
