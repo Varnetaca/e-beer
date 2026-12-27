@@ -129,12 +129,12 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,150%);background:var(--ink);color:#1a1108;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .25s,opacity .25s;opacity:0;pointer-events:none;z-index:50;max-width:92vw;text-align:center}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-.coin{display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe2a6,#f2a93b 60%,#c97d12);color:#4a2a00;font-weight:900;font-size:.8em;box-shadow:inset 0 0 0 1.5px rgba(90,50,0,.35);vertical-align:.08em}
+.coin{display:inline-block;flex:none;width:1.45em;height:1.45em;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3CradialGradient id=%22a%22 cx=%22.35%22 cy=%22.28%22 r=%22.85%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffdf9a%22/%3E%3Cstop offset=%22.55%22 stop-color=%22%23eda02f%22/%3E%3Cstop offset=%221%22 stop-color=%22%23a9630c%22/%3E%3C/radialGradient%3E%3CradialGradient id=%22b%22 cx=%22.38%22 cy=%22.3%22 r=%22.8%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffedc4%22/%3E%3Cstop offset=%221%22 stop-color=%22%23f3ab3c%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath d=%22M50.0 0.8L51.2 1.2L52.4 2.5L53.4 4.1L54.4 5.8L55.4 7.1L56.4 7.7L57.5 7.4L58.8 6.5L60.2 5.2L61.7 3.9L63.2 3.1L64.5 3.0L65.5 3.8L66.3 5.3L66.8 7.2L67.2 9.1L67.8 10.6L68.6 11.4L69.7 11.5L71.2 11.0L73.0 10.2L74.8 9.4L76.5 9.0L77.7 9.3L78.5 10.4L78.7 12.1L78.7 14.0L78.5 16.0L78.6 17.6L79.1 18.6L80.2 19.1L81.8 19.0L83.7 18.7L85.7 18.5L87.4 18.7L88.5 19.3L88.9 20.6L88.6 22.2L88.0 24.1L87.3 25.9L86.9 27.5L87.1 28.6L88.0 29.3L89.5 29.7L91.4 30.0L93.4 30.4L94.9 31.1L95.8 32.0L95.8 33.3L95.1 34.8L94.0 36.4L92.7 38.0L91.9 39.3L91.7 40.5L92.4 41.4L93.7 42.3L95.5 43.1L97.2 44.1L98.5 45.1L99.1 46.3L98.7 47.6L97.6 48.8L96.0 50.0L94.4 51.1L93.2 52.2L92.7 53.2L93.0 54.3L94.1 55.5L95.5 56.9L96.9 58.3L97.8 59.7L98.0 60.9L97.3 62.0L95.8 62.9L94.0 63.6L92.1 64.1L90.6 64.8L89.8 65.6L89.8 66.8L90.5 68.3L91.4 70.0L92.4 71.7L92.8 73.3L92.6 74.6L91.6 75.4L90.0 75.8L88.0 75.9L86.1 75.9L84.5 76.1L83.5 76.7L83.1 77.8L83.3 79.4L83.7 81.3L84.1 83.2L84.1 84.9L83.5 86.1L82.3 86.6L80.6 86.5L78.7 86.0L76.8 85.4L75.2 85.1L74.1 85.4L73.5 86.3L73.2 87.9L73.0 89.8L72.8 91.8L72.2 93.4L71.3 94.3L70.1 94.5L68.5 93.9L66.8 92.8L65.2 91.7L63.8 91.0L62.6 90.9L61.7 91.6L61.0 93.0L60.2 94.8L59.4 96.7L58.5 98.0L57.3 98.7L56.1 98.4L54.7 97.4L53.4 95.9L52.2 94.3L51.1 93.2L50.0 92.8L48.9 93.2L47.8 94.3L46.6 95.9L45.3 97.4L43.9 98.4L42.7 98.7L41.5 98.0L40.6 96.7L39.8 94.8L39.0 93.0L38.3 91.6L37.4 90.9L36.2 91.0L34.8 91.7L33.2 92.8L31.5 93.9L29.9 94.5L28.7 94.3L27.8 93.4L27.2 91.8L27.0 89.8L26.8 87.9L26.5 86.3L25.9 85.4L24.8 85.1L23.2 85.4L21.3 86.0L19.4 86.5L17.7 86.6L16.5 86.1L15.9 84.9L15.9 83.2L16.3 81.3L16.7 79.4L16.9 77.8L16.5 76.7L15.5 76.1L13.9 75.9L12.0 75.9L10.0 75.8L8.4 75.4L7.4 74.6L7.2 73.3L7.6 71.7L8.6 70.0L9.5 68.3L10.2 66.8L10.2 65.6L9.4 64.8L7.9 64.1L6.0 63.6L4.2 62.9L2.7 62.0L2.0 60.9L2.2 59.7L3.1 58.3L4.5 56.9L5.9 55.5L7.0 54.3L7.3 53.2L6.8 52.2L5.6 51.1L4.0 50.0L2.4 48.8L1.3 47.6L0.9 46.3L1.5 45.1L2.8 44.1L4.5 43.1L6.3 42.3L7.6 41.4L8.3 40.5L8.1 39.3L7.3 38.0L6.0 36.4L4.9 34.8L4.2 33.3L4.2 32.0L5.1 31.1L6.6 30.4L8.6 30.0L10.5 29.7L12.0 29.3L12.9 28.6L13.1 27.5L12.7 25.9L12.0 24.1L11.4 22.2L11.1 20.6L11.5 19.3L12.6 18.7L14.3 18.5L16.3 18.7L18.2 19.0L19.8 19.1L20.9 18.6L21.4 17.6L21.5 16.0L21.3 14.0L21.3 12.1L21.5 10.4L22.3 9.3L23.5 9.0L25.2 9.4L27.0 10.2L28.8 11.0L30.3 11.5L31.4 11.4L32.2 10.6L32.8 9.1L33.2 7.2L33.7 5.3L34.5 3.8L35.5 3.0L36.8 3.1L38.3 3.9L39.8 5.2L41.2 6.5L42.5 7.4L43.6 7.7L44.6 7.1L45.6 5.8L46.6 4.1L47.6 2.5L48.8 1.2Z%22 fill=%22url(%23a)%22 stroke=%22%236b3c05%22 stroke-width=%221.5%22/%3E%3Cpath d=%22M55.5 13.4L56.1 9.5M66.1 16.7L67.8 13.1M75.2 22.9L77.9 19.9M82.0 31.5L85.5 29.5M86.1 41.8L90.0 40.9M86.9 52.8L90.9 53.1M84.4 63.5L88.2 65.0M78.9 73.1L82.1 75.6M70.8 80.6L73.1 83.9M60.9 85.4L62.1 89.2M50.0 87.0L50.0 91.0M39.1 85.4L37.9 89.2M29.2 80.6L26.9 83.9M21.1 73.1L17.9 75.6M15.6 63.5L11.8 65.0M13.1 52.8L9.1 53.1M13.9 41.8L10.0 40.9M18.0 31.5L14.5 29.5M24.8 22.9L22.1 19.9M33.9 16.7L32.2 13.1M44.5 13.4L43.9 9.5%22 stroke=%22%237a4506%22 stroke-opacity=%22.55%22 stroke-width=%222.4%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2235%22 fill=%22url(%23b)%22 stroke=%22%238a4f08%22 stroke-width=%222%22/%3E%3Cpath fill=%22%234a2a00%22 fill-rule=%22evenodd%22 d=%22M34 27H53C63 27 68 32 68 39C68 44 65.500 47.500 61 49C67 50.500 70 54.500 70 60C70 68.500 64 73 54 73H34ZM44 35.500V45.500H52C56 45.500 58 43.700 58 40.500C58 37.200 56 35.500 52 35.500ZM44 53.500V64.500H53C57.500 64.500 59.700 62.700 59.700 59C59.700 55.400 57.500 53.500 53 53.500Z%22/%3E%3C/svg%3E") center/contain no-repeat;vertical-align:-.32em}
 .acc .bal{color:var(--amb2);font-weight:700;display:inline-flex;align-items:center;gap:5px}
 .wal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px;display:grid;gap:12px}
 .wal[hidden]{display:none}
 .wal .top{display:flex;align-items:center;gap:12px}
-.wal .top .coin{font-size:26px;flex:none}
+.wal .top .coin{font-size:32px;flex:none}
 .wal .top b{display:block;font-size:20px;line-height:1.2}
 .wal p,.wal .top span.s{margin:0;color:var(--mut);font-size:14px}
 .wal .li{padding:8px 0;align-items:center;font-size:14px}
@@ -196,7 +196,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 
 <section class="ed" id="ed" hidden>
  <h3>La tua modifica</h3>
- <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Oltre ±0,5 kg o ±30 g, o se cambi lievito, è una modifica incisiva e costa 2 coin.</p>
+ <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Oltre ±0,5 kg o ±30 g, o se cambi lievito, è una modifica incisiva e costa 2 tappi.</p>
  <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button></div>
  <div id="edBody"></div>
  <div class="price" id="price"></div>
@@ -211,7 +211,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div class="hist" id="hist"></div>
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo). Con i beer coin puoi fare modifiche in più (1 coin, massimo 3 modifiche al giorno in tutto) o più incisive (2 coin: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 coin e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I beer coin sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Chi è dentro ha una modifica normale gratis al giorno (fino a ±0,5 kg di malto o ±30 g di luppolo). Con i tappi puoi fare modifiche in più (1 tappo, massimo 3 modifiche al giorno in tutto) o più incisive (2 tappi: fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Entri con 1 tappo e ne guadagni 3 quando un amico che hai invitato fa la sua prima modifica, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -284,7 +284,7 @@ const QS=new URLSearchParams(location.search);
 const TEST=QS.has('test');
 const ROOM=TEST?'test':'v1',SP=TEST?'bg_t_':'bg_';
 const COOLDOWN=20*3600;            // ogni quanto torna la modifica gratis
-const MAXDAY=3,WELCOME=1,REWARD=3,ROOTCOINS=10,WEEKMAX=5,C_EXTRA=1,C_BIG=2; // regole dei beer coin
+const MAXDAY=3,WELCOME=1,REWARD=3,ROOTCOINS=10,WEEKMAX=5,C_EXTRA=1,C_BIG=2; // regole dei tappi
 const FOUNDER='c50f94270705a7c07d0c71b9dfd340937f618c5e664d042dc8d617117d481d9c';   // impronta dell'email del fondatore: entra senza invito
 const BASE={v:23,m:[['pale',4]],h:[['cascade',25,60]],y:'us'};
 const MAXKG=.5,MAXG=30,BIGKG=1,BIGG=60,TIMES=[60,30,15,10,5,0];
@@ -388,7 +388,7 @@ const NAMES={};
 const ls={get:k=>{try{return localStorage.getItem(SP+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(SP+k):localStorage.setItem(SP+k,v)}catch(e){}}};
 const ME=()=>USER?USER.uid:'';
 const MB=()=>USER&&STATE.mem.get(USER.uid)||null;
-const coinT=n=>n+' beer coin',COIN='<span class="coin" aria-hidden="true">B</span>';
+const coinT=n=>n+(n===1?' tappo':' tappi'),COIN='<span class="coin" aria-hidden="true"></span>';
 const profName=id=>NAMES[id]||'';
 const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,24);
 const myName=()=>cleanName(ls.get('name_'+ME()))||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
@@ -414,7 +414,7 @@ function renderAcc(){const el=$('#acc');
  $('#accBtn').onclick=()=>USER?dlg('me'):dlg('start')}
 const PRIV='<p class="small">Gli altri vedono solo il nome che scegli e le tue modifiche, mai la tua email. <a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>';
 function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
- if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi beer coin su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
+ if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi tappi su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
  else if(v==='inapp')B.innerHTML=`<h3>Apri E-BEER nel browser</h3><p>Google non permette l'accesso da dentro questa app. Copia il link e aprilo in Chrome o Safari.</p><button class="btn p" data-go="copylink">Copia il link</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||'Un amico')} ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Con questo invito puoi modificare la ricetta e ricevi subito ${coinT(WELCOME)}.</p>${USER?'<button class="btn p" data-go="name">Accetta l\'invito</button>':'<button class="btn p" data-go="login">Continua con Google</button>'+PRIV}<button class="btn s" data-x>Più tardi</button>`;
  else if(v==='name'){const f=!PEND&&isFounder;B.innerHTML=`<h3>${f?'Benvenuto, fondatore 🍺':'Come ti chiami?'}</h3><p>${f?`Entri senza invito e parti con ${coinT(ROOTCOINS)}. `:''}Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
@@ -465,10 +465,10 @@ async function sendInvite(url){const text='Ti invito a modificare la birra che s
 function renderWal(){const w=$('#wal'),M=MB();w.hidden=!ready;if(!ready)return;
  if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Si entra su invito</b><span class="s">Chi è già dentro può mandarti un link personale.</span></div></div><button class="btn ${PEND?'p':'s'}" data-w="${PEND?'open':'paste'}">${PEND?'Apri il tuo invito':'Ho un link d\'invito'}</button>`;return}
  const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
- w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Servono per modifiche in più o più incisive.</span></div></div>
-  <button class="btn p" data-w="new">Invita un amico · +${REWARD} coin</button>
+ w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">I tappi servono per modifiche in più o più incisive.</span></div></div>
+  <button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
   <p>Li ricevi quando il tuo amico fa la sua prima modifica.</p>`+
-  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${REWARD} coin ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
+  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
  if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
 
@@ -524,7 +524,7 @@ function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTim
 function renderHist(){
  const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?'modifica':'modifiche'} · ${STATE.people} ${STATE.people===1?'persona':'persone'}`:'';
  const list=showAll?H:H.slice(0,15);
- $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+h.cost+' coin':''}</div></div>`).join(''):'')+
+ $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+coinT(h.cost):''}</div></div>`).join(''):'')+
   `<div class="h"><b>Si parte</b> da una Pale Ale semplice: 4 kg di malto Pale Ale, 25 g di Cascade, lievito americano.</div>`;
  $('#more').hidden=showAll||H.length<=15;
 }
@@ -535,7 +535,7 @@ function renderCta(){
  if(!M){b.disabled=true;b.textContent='Per modificarla serve un invito';n.textContent='';return}
  const rec=M.times.filter(x=>t-x<COOLDOWN),left=M.free+COOLDOWN-t;
  if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
- else if(left>0){b.disabled=M.coins<C_EXTRA||editing;b.textContent=M.coins<C_EXTRA?'Hai già fatto la tua modifica':`Un'altra modifica · ${C_EXTRA} coin`;n.textContent=`La prossima gratis tra ${dur(left)}`+(M.coins<C_EXTRA?', oppure invita un amico':'')}
+ else if(left>0){b.disabled=M.coins<C_EXTRA||editing;b.textContent=M.coins<C_EXTRA?'Hai già fatto la tua modifica':`Un'altra modifica · ${coinT(C_EXTRA)}`;n.textContent=`La prossima gratis tra ${dur(left)}`+(M.coins<C_EXTRA?', oppure invita un amico':'')}
  else{b.disabled=editing;b.textContent='Fai la tua modifica';n.textContent='Quella di oggi è gratis'}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
@@ -571,8 +571,8 @@ function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
  if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
  const M=MB(),c=op&&M?price(M,op,Date.now()/1000):0;
- if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa servono ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica o invita un amico.`}
- $('#price').innerHTML=op&&c!==null?`<span>${c?[isBig(op)?'Modifica incisiva':'',c%C_BIG?(isBig(op)?'in più oggi':'Modifica in più oggi'):''].filter(Boolean).join(', '):'Modifica di oggi'}</span><b>${c?COIN+' '+c+' coin':'gratis'}</b>`:`<span>I tuoi beer coin</span><b>${COIN} ${M?M.coins:0}</b>`;
+ if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica o invita un amico.`}
+ $('#price').innerHTML=op&&c!==null?`<span>${c?[isBig(op)?'Modifica incisiva':'',c%C_BIG?(isBig(op)?'in più oggi':'Modifica in più oggi'):''].filter(Boolean).join(', '):'Modifica di oggi'}</span><b>${c?COIN+' '+coinT(c):'gratis'}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
  $('#confirm').disabled=!op||!N||!!msg;
  $('#hero').classList.toggle('preview',!!(op&&N&&!msg));
