@@ -201,7 +201,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 
 <section class="ed" id="ed" hidden>
  <h3>La tua modifica</h3>
- <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Oltre <span id="edLim">±0,5 kg di malto o ±30 g di luppolo</span>, o se cambi lievito, è una modifica incisiva e costa 10 tappi invece di 5.</p>
+ <p>Cambia <b>una cosa alla volta</b>: un malto, un luppolo oppure il lievito. Più è grande, più tappi costa: <span id="edLim"></span>.</p>
  <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button></div>
  <div id="edBody"></div>
  <div class="price" id="price"></div>
@@ -218,7 +218,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div class="hist" id="hist"></div>
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Una modifica base costa 5 tappi (fino a ±0,5 kg di malto o ±30 g di luppolo su 23 litri), una incisiva ne costa 10 (fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Puoi farne al massimo 3 al giorno. Se inviti un amico, quando fa la sua prima modifica ricevi 5 tappi, per un massimo di 5 amici premiati a settimana. Ogni 7 giorni ne ricevi altri 5 in regalo, se in quel momento ne hai meno di 15. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Più la modifica è grande, più tappi costa: 1 tappo ogni 100 g di malto base, 50 g di malti caramellati, biscuit o zuccheri, 25 g di malti tostati, 5 g di luppolo; cambiare lievito costa 10 tappi (quantità su 23 litri). Il massimo per volta è ±1 kg di malto o ±60 g di luppolo, con 3 modifiche al giorno. Ogni giorno ricevi 1 tappo in regalo, finché ne hai meno di 15. Se inviti un amico ricevi 8 tappi quando lui ne ha usati 5, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -291,9 +291,13 @@ const QS=new URLSearchParams(location.search);
 const TEST=QS.has('test');
 const ROOM=TEST?'test':'v1',SP=TEST?'bg_t_':'bg_';
 const COOLDOWN=20*3600;            // finestra del limite giornaliero
-const MAXDAY=3,WELCOME=15,REWARD=5,WEEKMAX=5,C_BASE=5,C_BIG=10,GIFT=5,WEEK=7*86400; // regole dei tappi
+const MAXDAY=3,WELCOME=15,REWARD=8,NEED=5,WEEKMAX=5,GIFTCAP=15,DAY=86400,C_YEAST=10; // regole dei tappi
+/* tappi per ogni etto di malto: i malti che cambiano di più la birra costano di più */
+const mRate=k=>DARK.includes(k)?4:['crystal40','crystal120','biscuit',...SUGAR].includes(k)?2:1,HOPSTEP=5;
+const costOf=op=>op.o==='y'?C_YEAST:op.o==='m'?Math.max(1,Math.ceil(Math.abs(op.d)*10*mRate(op.k)-1e-6)):Math.max(1,Math.ceil(Math.abs(op.d)/HOPSTEP));
 /* prima di NEWT valevano altri prezzi: la storia va riletta con quelli, sennò le vecchie modifiche sparirebbero dalla ricetta */
 const NEWT=1798331021,OLD={welcome:1,reward:3,root:10,extra:1,big:2,rate:5};
+const BALT=1798367261,MID={base:5,big:10,reward:5}; // da qui i prezzi sono proporzionali
 const FOUNDER='c50f94270705a7c07d0c71b9dfd340937f618c5e664d042dc8d617117d481d9c';   // impronta dell'email del fondatore: entra senza invito
 const BASE={v:23,m:[['pale',4]],h:[['cascade',25,60]],y:'us'};
 const MAXKG=.5,MAXG=30,BIGKG=1,BIGG=60,TIMES=[60,30,15,10,5,0];
@@ -367,10 +371,10 @@ const isBig=op=>op.o==='y'||(op.o==='m'&&Math.abs(op.d)>MAXKG+1e-9)||(op.o==='h'
 /* quanto costa la mossa a questo membro in questo momento; null = limite del giorno raggiunto */
 function price(M,op,t){
  if(M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)return null;
- return t<NEWT?(isBig(op)?OLD.big:0)+(t-M.free<COOLDOWN?OLD.extra:0):isBig(op)?C_BIG:C_BASE;
+ return t<NEWT?(isBig(op)?OLD.big:0)+(t-M.free<COOLDOWN?OLD.extra:0):t<BALT?(isBig(op)?MID.big:MID.base):costOf(op);
 }
-/* regalo: ogni 7 giorni dall'ingresso, solo a chi in quel momento ha meno tappi del benvenuto (così non si accumulano) */
-function gift(m,t){while(m.next<=t){if(m.coins<WELCOME)m.coins+=GIFT;m.next+=WEEK}}
+/* 1 tappo al giorno, finché se ne hanno meno di GIFTCAP: così stando fermi non si accumulano */
+function gift(m,t){while(m.next<=t){if(m.coins<GIFTCAP)m.coins++;m.next+=DAY}}
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
  let R=clone(BASE);const hist=[],people=new Set(),mem=new Map();
@@ -381,14 +385,15 @@ function replay(){
  for(const e of evs){const t=e.created_at,p=e;if(!conv&&t>=NEWT)convert();
   if(e.k==='join'){if(mem.has(e.pubkey))continue;
    const f=!e.by;if(!f&&!mem.has(e.by))continue;
-   mem.set(e.pubkey,{coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,NEWT)+WEEK,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
+   mem.set(e.pubkey,{coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,BALT)+DAY,sp:0,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
   if(!p.op||typeof p.op!=='object')continue;
   const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
   NAMES[e.pubkey]=e.n;
   const N=apply(R,p.op);if(!N||guard(N))continue;
   gift(M,t);const c=price(M,p.op,t);if(c===null||c>M.coins)continue;
   R=N;M.coins-=c;if(t-M.free>=COOLDOWN)M.free=t;M.times.push(t);
-  if(!M.n++&&M.by){const I=mem.get(M.by);gift(I,t);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=t<NEWT?OLD.reward:REWARD;M.paid=true}}
+  const first=!M.n++;M.sp+=c;
+  if(M.by&&!M.paid&&(t<BALT?first:M.sp>=NEED)){const I=mem.get(M.by);gift(I,t);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=t<NEWT?OLD.reward:t<BALT?MID.reward:REWARD;M.paid=true}}
   push(e,p.op,p.n,c);
  }
  if(!conv&&Date.now()/1000>=NEWT)convert();
@@ -440,7 +445,7 @@ function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
  else if(v==='name'){const f=!PEND&&isFounder;B.innerHTML=`<h3>${f?'Benvenuto, fondatore 🍺':'Come ti chiami?'}</h3><p>${f?`Entri senza invito e parti con ${coinT(WELCOME)}. `:''}Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
  else if(v==='rename')B.innerHTML=`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="savename">Salva</button><button class="btn s" data-go="me">Indietro</button>`;
  else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#v=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando farà la sua prima modifica ricevi ${coinT(REWARD)}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
+ else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando avrà usato i suoi primi ${coinT(NEED)} ne ricevi ${REWARD}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':isFounder?'<button class="btn p" data-go="name">Entra come fondatore</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`}
 $('#dlgLogin').addEventListener('click',async e=>{
  if(e.target.id==='dlgLogin'||e.target.closest('[data-x]')){$('#dlgLogin').hidden=true;return}
@@ -485,11 +490,11 @@ async function sendInvite(url){const text='Ti invito a modificare la birra che s
 function renderWal(){const w=$('#wal'),M=MB();w.hidden=!ready;if(!ready)return;
  if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Si entra su invito</b><span class="s">Chi è già dentro può mandarti un link personale.</span></div></div><button class="btn ${PEND?'p':'s'}" data-w="${PEND?'open':'paste'}">${PEND?'Apri il tuo invito':'Ho un link d\'invito'}</button>`;return}
  const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
- w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Una modifica base ne costa 5, una incisiva 10.</span></div></div>
+ w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Più grande è la modifica, più tappi costa.</span></div></div>
   <button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
-  <p>Li ricevi quando il tuo amico fa la sua prima modifica.</p>
-  <p>${M.coins<WELCOME?`🎁 Regalo della settimana: +${coinT(GIFT)} tra ${inDays(M.next-Date.now()/1000)}`:`🎁 Se scendi sotto i ${coinT(WELCOME)}, ogni settimana te ne regaliamo ${GIFT}`}</p>`+
-  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
+  <p>Li ricevi quando il tuo amico ha usato i suoi primi ${coinT(NEED)}.</p>
+  <p>${M.coins<GIFTCAP?`🎁 Ogni giorno 1 tappo in regalo: il prossimo tra ${dur(M.next-Date.now()/1000)}`:`🎁 Quando ne hai meno di ${GIFTCAP}, ogni giorno ricevi 1 tappo in regalo`}</p>`+
+  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.sp>=NEED?'ha già modificato':`ha usato ${m.sp} tappi su ${NEED}`}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
  if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
 
@@ -549,15 +554,14 @@ function renderHist(){
  $('#more').hidden=showAll||H.length<=15;
 }
 function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
-const inDays=s=>s>86400?Math.ceil(s/86400)+' giorni':dur(s);
 function renderCta(){
  const b=$('#cta'),n=$('#ctaN'),M=MB(),t=Date.now()/1000;renderWal();
  if(!ready){b.disabled=true;b.textContent='Carico la birra…';n.textContent='';return}
  if(!M){b.disabled=true;b.textContent='Per modificarla serve un invito';n.textContent='';return}
  const rec=M.times.filter(x=>t-x<COOLDOWN);
  if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
- else if(M.coins<C_BASE){b.disabled=true;b.textContent=`Per una modifica servono ${coinT(C_BASE)}`;n.textContent=`Ne hai ${M.coins}: invita un amico e ne ricevi ${REWARD} quando fa la sua prima modifica, oppure aspetta il regalo tra ${inDays(M.next-t)}`}
- else{b.disabled=editing;b.textContent=`Fai una modifica · ${coinT(C_BASE)}`;n.textContent=`Hai ${coinT(M.coins)}`}
+ else if(M.coins<1){b.disabled=true;b.textContent='Hai finito i tappi';n.textContent=`Il prossimo arriva tra ${dur(M.next-t)}, oppure invita un amico e ne ricevi ${REWARD}`}
+ else{b.disabled=editing;b.textContent='Fai una modifica';n.textContent=`Hai ${coinT(M.coins)}: decidi tu quanti usarne`}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
 function renderCrew(){const n=STATE.mem.size,el=$('#crew');el.hidden=!n;
@@ -580,7 +584,7 @@ function opNow(){
 }
 function renderEd(){
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===ed.t));
- $('#edLim').textContent=`±${qKg(MAXKG)} di malto o ±${qG(MAXG)} di luppolo`;
+ $('#edLim').textContent=ed.t==='malt'?`per ${MALTS[ed.k][0]} 1 tappo ogni ${VOL===BASE.v?100/mRate(ed.k)+' g':qKg(.1/mRate(ed.k))}`:ed.t==='hop'?`per i luppoli 1 tappo ogni ${qG(HOPSTEP)}`:`cambiare lievito costa ${coinT(C_YEAST)}`;
  const eq=t=>VOL===BASE.v?'':`<span>${t} su 23 litri</span>`;
  let h='';
  if(ed.t==='malt'){const cur=curKg(ed.k),min=-Math.min(cur,BIGKG);
@@ -597,9 +601,9 @@ function renderEd(){
 function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
  if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
- const M=MB(),c=op&&M?price(M,op,Date.now()/1000):op?(isBig(op)?C_BIG:C_BASE):0;
+ const M=MB(),c=op&&M?price(M,op,Date.now()/1000):op?costOf(op):0;
  if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica o invita un amico.`}
- $('#price').innerHTML=op&&c!==null?`<span>${isBig(op)?'Modifica incisiva':'Modifica base'}</span><b>${COIN} ${coinT(c)}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
+ $('#price').innerHTML=op&&c!==null?`<span>${c<=3?'Ritocco':c<=8?'Modifica media':'Modifica incisiva'}</span><b>${COIN} ${coinT(c)}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
  $('#confirm').disabled=!op||!N||!!msg;
  $('#hero').classList.toggle('preview',!!(op&&N&&!msg));
