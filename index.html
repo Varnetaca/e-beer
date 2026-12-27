@@ -218,7 +218,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 <div class="hist" id="hist"></div>
 <button class="more" id="more" hidden>Mostra tutta la storia</button>
 
-<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Una modifica base costa 5 tappi (fino a ±0,5 kg di malto o ±30 g di luppolo su 23 litri), una incisiva ne costa 10 (fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Puoi farne al massimo 3 al giorno. Se inviti un amico, quando fa la sua prima modifica ricevi 5 tappi, per un massimo di 5 amici premiati a settimana. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
+<p class="note"><b>Come funziona.</b> Per modificare la ricetta serve l'invito di un amico; guardarla è libero. Quando ti registri ricevi 15 tappi. Una modifica base costa 5 tappi (fino a ±0,5 kg di malto o ±30 g di luppolo su 23 litri), una incisiva ne costa 10 (fino a ±1 kg, fino a ±60 g, oppure cambiare il lievito). Puoi farne al massimo 3 al giorno. Se inviti un amico, quando fa la sua prima modifica ricevi 5 tappi, per un massimo di 5 amici premiati a settimana. Ogni 7 giorni ne ricevi altri 5 in regalo, se in quel momento ne hai meno di 15. I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.<br><br>La ricetta è una sola, salvata su 23 litri: scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.<br><br>Restano vietate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, malti tostati oltre 1 kg su 23 litri e simili. I valori sono stime da homebrewing (resa 72%) e gli stili seguono a grandi linee le linee guida BJCP.<br><br><a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>
 </main>
 <div class="toast" id="toast" role="status"></div>
 
@@ -291,7 +291,7 @@ const QS=new URLSearchParams(location.search);
 const TEST=QS.has('test');
 const ROOM=TEST?'test':'v1',SP=TEST?'bg_t_':'bg_';
 const COOLDOWN=20*3600;            // finestra del limite giornaliero
-const MAXDAY=3,WELCOME=15,REWARD=5,WEEKMAX=5,C_BASE=5,C_BIG=10; // regole dei tappi
+const MAXDAY=3,WELCOME=15,REWARD=5,WEEKMAX=5,C_BASE=5,C_BIG=10,GIFT=5,WEEK=7*86400; // regole dei tappi
 /* prima di NEWT valevano altri prezzi: la storia va riletta con quelli, sennò le vecchie modifiche sparirebbero dalla ricetta */
 const NEWT=1798331021,OLD={welcome:1,reward:3,root:10,extra:1,big:2,rate:5};
 const FOUNDER='c50f94270705a7c07d0c71b9dfd340937f618c5e664d042dc8d617117d481d9c';   // impronta dell'email del fondatore: entra senza invito
@@ -369,6 +369,8 @@ function price(M,op,t){
  if(M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)return null;
  return t<NEWT?(isBig(op)?OLD.big:0)+(t-M.free<COOLDOWN?OLD.extra:0):isBig(op)?C_BIG:C_BASE;
 }
+/* regalo: ogni 7 giorni dall'ingresso, solo a chi in quel momento ha meno tappi del benvenuto (così non si accumulano) */
+function gift(m,t){while(m.next<=t){if(m.coins<WELCOME)m.coins+=GIFT;m.next+=WEEK}}
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
  let R=clone(BASE);const hist=[],people=new Set(),mem=new Map();
@@ -379,17 +381,18 @@ function replay(){
  for(const e of evs){const t=e.created_at,p=e;if(!conv&&t>=NEWT)convert();
   if(e.k==='join'){if(mem.has(e.pubkey))continue;
    const f=!e.by;if(!f&&!mem.has(e.by))continue;
-   mem.set(e.pubkey,{coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
+   mem.set(e.pubkey,{coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,NEWT)+WEEK,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
   if(!p.op||typeof p.op!=='object')continue;
   const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
   NAMES[e.pubkey]=e.n;
   const N=apply(R,p.op);if(!N||guard(N))continue;
-  const c=price(M,p.op,t);if(c===null||c>M.coins)continue;
+  gift(M,t);const c=price(M,p.op,t);if(c===null||c>M.coins)continue;
   R=N;M.coins-=c;if(t-M.free>=COOLDOWN)M.free=t;M.times.push(t);
-  if(!M.n++&&M.by){const I=mem.get(M.by);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=t<NEWT?OLD.reward:REWARD;M.paid=true}}
+  if(!M.n++&&M.by){const I=mem.get(M.by);gift(I,t);if(I.rew.filter(x=>t-x<7*86400).length<WEEKMAX){I.rew.push(t);I.coins+=t<NEWT?OLD.reward:REWARD;M.paid=true}}
   push(e,p.op,p.n,c);
  }
  if(!conv&&Date.now()/1000>=NEWT)convert();
+ mem.forEach(m=>gift(m,Date.now()/1000));
  STATE={R,hist,people:people.size,mem};
 }
 
@@ -484,7 +487,8 @@ function renderWal(){const w=$('#wal'),M=MB();w.hidden=!ready;if(!ready)return;
  const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
  w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Una modifica base ne costa 5, una incisiva 10.</span></div></div>
   <button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
-  <p>Li ricevi quando il tuo amico fa la sua prima modifica.</p>`+
+  <p>Li ricevi quando il tuo amico fa la sua prima modifica.</p>
+  <p>${M.coins<WELCOME?`🎁 Regalo della settimana: +${coinT(GIFT)} tra ${inDays(M.next-Date.now()/1000)}`:`🎁 Se scendi sotto i ${coinT(WELCOME)}, ogni settimana te ne regaliamo ${GIFT}`}</p>`+
   (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.n?'ha già modificato':'è dentro, manca la prima modifica'}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
  if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
@@ -545,13 +549,14 @@ function renderHist(){
  $('#more').hidden=showAll||H.length<=15;
 }
 function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
+const inDays=s=>s>86400?Math.ceil(s/86400)+' giorni':dur(s);
 function renderCta(){
  const b=$('#cta'),n=$('#ctaN'),M=MB(),t=Date.now()/1000;renderWal();
  if(!ready){b.disabled=true;b.textContent='Carico la birra…';n.textContent='';return}
  if(!M){b.disabled=true;b.textContent='Per modificarla serve un invito';n.textContent='';return}
  const rec=M.times.filter(x=>t-x<COOLDOWN);
  if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
- else if(M.coins<C_BASE){b.disabled=true;b.textContent=`Per una modifica servono ${coinT(C_BASE)}`;n.textContent=`Ne hai ${M.coins}: invita un amico e ne ricevi ${REWARD} quando fa la sua prima modifica`}
+ else if(M.coins<C_BASE){b.disabled=true;b.textContent=`Per una modifica servono ${coinT(C_BASE)}`;n.textContent=`Ne hai ${M.coins}: invita un amico e ne ricevi ${REWARD} quando fa la sua prima modifica, oppure aspetta il regalo tra ${inDays(M.next-t)}`}
  else{b.disabled=editing;b.textContent=`Fai una modifica · ${coinT(C_BASE)}`;n.textContent=`Hai ${coinT(M.coins)}`}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
@@ -644,7 +649,7 @@ import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
 }).catch(()=>{live(false,'Senza connessione');window.addEventListener('online',()=>location.reload())});
 /* pulizia dei dati della vecchia versione */
 try{Object.keys(localStorage).filter(k=>/^bct?_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
-setInterval(renderCta,60000);
+setInterval(()=>{replay();renderCta()},60000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
