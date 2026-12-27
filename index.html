@@ -579,14 +579,15 @@ async function newInvite(b){if(!MB())return;b.disabled=true;b.textContent='Prepa
 async function sendInvite(url){const text='Ti invito a modificare la birra che stiamo facendo tutti insieme su E-BEER. Il link vale solo per te:';
  try{if(navigator.share){await navigator.share({title:'E-BEER',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Invito copiato')}catch(e){prompt('Copia il link',url)}}
-function renderWal(){const w=$('#wal'),M=MB();w.hidden=!ready;if(!ready)return;
+function renderWal(){const w=$('#wal'),M=MB(),home=VIEW!=='beer';   // inviti solo nella pagina iniziale
+ w.hidden=!ready;if(!ready)return;
  if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Si entra su invito</b><span class="s">Chi è già dentro può mandarti un link personale.</span></div></div><button class="btn ${PEND?'p':'s'}" data-w="${PEND?'open':'paste'}">${PEND?'Apri il tuo invito':'Ho un link d\'invito'}</button>`;return}
  const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
  w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Più grande è la modifica, più tappi costa.</span></div></div>
-  <button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
-  <p>Li ricevi quando il tuo amico ha usato i suoi primi ${coinT(NEED)}.</p>
+  ${home?`<button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
+  <p>Li ricevi quando il tuo amico ha usato i suoi primi ${coinT(NEED)}.</p>`:''}
   <p>${M.coins<GIFTCAP?`🎁 Ogni giorno 1 tappo in regalo: il prossimo tra ${dur(M.next-Date.now()/1000)}`:`🎁 Quando ne hai meno di ${GIFTCAP}, ogni giorno ricevi 1 tappo in regalo`}</p>`+
-  (fr.length||wait.length?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.sp>=NEED?'ha già modificato':`ha usato ${m.sp} tappi su ${NEED}`}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
+  (home&&(fr.length||wait.length)?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.sp>=NEED?'ha già modificato':`ha usato ${m.sp} tappi su ${NEED}`}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
  if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
 
@@ -658,7 +659,7 @@ function renderCta(){
  if(!M){b.disabled=true;b.textContent='Per modificarla serve un invito';n.textContent='';return}
  const rec=M.times.filter(x=>t-x<COOLDOWN);
  if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
- else if(M.coins<1){b.disabled=true;b.textContent='Hai finito i tappi';n.textContent=`Il prossimo arriva tra ${dur(M.next-t)}, oppure invita un amico e ne ricevi ${REWARD}`}
+ else if(M.coins<1){b.disabled=true;b.textContent='Hai finito i tappi';n.textContent=`Il prossimo arriva tra ${dur(M.next-t)}`}
  else{b.disabled=editing;b.textContent='Modifica la ricetta';n.textContent=`Hai ${coinT(M.coins)}: decidi tu quanti usarne`}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
@@ -790,7 +791,7 @@ function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
  if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
  const M=MB(),c=op&&M?price(M,op,Date.now()/1000,STATE.R):op?costOf(op,STATE.R):0;
- if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica o invita un amico.`}
+ if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica.`}
  $('#price').innerHTML=op&&c!==null?`<span>${c<=3?'Ritocco':c<=8?'Modifica media':'Modifica incisiva'}</span><b>${COIN} ${coinT(c)}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
  $('#confirm').disabled=!op||!N||!!msg;
