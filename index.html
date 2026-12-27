@@ -135,11 +135,10 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 [hidden]{display:none!important}
 .back{display:inline-flex;align-items:center;gap:4px;background:none;border:0;color:var(--amb2);font-weight:700;padding:10px 10px 10px 0;margin-top:6px;min-height:44px}
 .bname{margin:0;text-align:center;font-size:18px;font-weight:700}.bname+p{margin:0;text-align:center;color:var(--mut);font-size:13px}
-.beers{display:grid;gap:10px}
-.beer{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
-.beer svg{width:38px;height:50px;flex:none}.beer div{flex:1;min-width:0}
-.beer b{display:block;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.beer span{display:block;color:var(--mut);font-size:13px}.beer span.s{color:var(--amb2);font-size:14px}
-.beer i{font-style:normal;color:var(--mut);font-size:22px}
+.beers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.beer{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;width:100%;min-height:210px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 10px 14px}
+.beer svg{width:62px;height:80px;flex:none}.beer div{width:100%;min-width:0}
+.beer b{display:block;font-size:16px;line-height:1.25;overflow-wrap:anywhere}.beer span{display:block;color:var(--mut);font-size:13px;line-height:1.4;overflow-wrap:anywhere}.beer span.s{color:var(--amb2);font-size:14px;margin:2px 0}
 .nf{display:grid;gap:8px}.nf label{font-size:14px;color:var(--mut)}
 .nr{display:grid;grid-template-columns:minmax(0,1fr) 92px 40px;gap:6px;align-items:center}.nr.hop{grid-template-columns:minmax(0,1fr) 88px 78px 36px}
 .nr.p{grid-template-columns:minmax(0,1fr) 84px 84px;font-size:15px}
@@ -661,7 +660,7 @@ function renderCrew(){const n=STATE.people,el=$('#crew');el.hidden=!n;
  const b=STATE.beer;$('#bname').textContent=b.name;$('#bby').textContent=b.by?`creata da ${profName(b.by)||b.byName}`:''}
 function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.last),n=STATE.mem.size;
  $('#homeN').textContent=ready&&n?`${n.toLocaleString('it-IT')} ${n===1?'beerlover':'beerlovers'}`:'';
- $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU · ${howMany(b.hist.length)}${b.by?' · di '+esc(profName(b.by)||b.byName):''}</span></div><i>›</i></button>`}).join('');
+ $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU</span><span>${howMany(b.hist.length)}</span>${b.by?`<span>di ${esc(profName(b.by)||b.byName)}</span>`:''}</div></button>`}).join('');
  const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=`Crea una nuova birra · ${coinT(NEWBEER)}`;
  b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una serve prima un invito':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu tutta la ricetta, poi la modificano tutti'}
 /* ===== pagine: elenco, birra, birra nuova ===== */
