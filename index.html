@@ -476,7 +476,7 @@ const FIRST='1';let CUR=FIRST; // birra aperta
 const PT={cap:['Tappi spesi',1,'per ogni tappo speso'],op:['Modifiche',2,'per ogni modifica'],day:['Giorni attivi',3,'per ogni giorno in cui modifichi o crei una birra'],
  fr:['Amici portati',15,'per ogni amico che arriva a usare '+NEED+' tappi'],stay:['Amici fedeli',10,'in più quando quell\'amico è attivo in 3 giorni diversi'],
  beer:['Birre create',10,'per ogni birra nuova'],fan:['Birre piaciute',3,'per ogni persona diversa che modifica una birra creata da te']},STAY=3;
-const LEVELS=[[0,'Assaggiatore'],[50,'Appassionato'],[200,'Homebrewer'],[600,'Birraio'],[1500,'Mastro birraio']];
+const LEVELS=[[0,'Assaggiatore'],[50,'Appassionato'],[120,'Beer lover'],[250,'Homebrewer'],[500,'Assistente birraio'],[900,'Birraio'],[1500,'Mastro birraio']];
 const levelOf=p=>LEVELS.filter(l=>p>=l[0]).pop()[1];
 const DAYF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}),dayOf=t=>DAYF.format(t*1000); // AAAA-MM-GG, ora italiana per tutti
 /* somma i punti per socio; month = 'AAAA-MM' oppure niente per sempre. */
