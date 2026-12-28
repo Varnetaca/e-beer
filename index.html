@@ -476,11 +476,11 @@ const PT={cap:['Tappi spesi',1,'per ogni tappo speso'],op:['Modifiche',2,'per og
 const LEVELS=[[0,'Assaggiatore'],[30,'Appassionato'],[100,'Homebrewer'],[250,'Birraio'],[600,'Mastro birraio']];
 const levelOf=p=>LEVELS.filter(l=>p>=l[0]).pop()[1];
 const DAYF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}),dayOf=t=>DAYF.format(t*1000); // AAAA-MM-GG, ora italiana per tutti
-/* somma i punti per socio; month = 'AAAA-MM' oppure niente per sempre. Il fondatore è fuori gara */
+/* somma i punti per socio; month = 'AAAA-MM' oppure niente per sempre. */
 function ranking(month){const T=new Map();
  STATE.pts.forEach(([u,k,d,n])=>{if(month&&!d.startsWith(month))return;let x=T.get(u);if(!x)T.set(u,x={u,tot:0,c:{}});x.c[k]=(x.c[k]||0)+n;x.tot+=n*PT[k][1]});
  const L=[...T.values()].filter(x=>x.tot>0).sort((a,b)=>b.tot-a.tot||(b.c.fr||0)-(a.c.fr||0)||(b.c.day||0)-(a.c.day||0)||STATE.mem.get(a.u).at-STATE.mem.get(b.u).at);
- return {list:L.filter(x=>STATE.mem.get(x.u).by),out:L.filter(x=>!STATE.mem.get(x.u).by)}}
+ return L}
 let EVENTS=new Map(),STATE={pts:[],R:clone(BASE),hist:[],people:0,mem:new Map(),beers:new Map()};
 const styleOf=R=>{const s=matchStyle(calc(R),R).best;return s?s[0]:'Nessuno stile'};
 function pick(){const b=STATE.beers.get(CUR)||STATE.beers.get(FIRST);STATE.R=b.R;STATE.hist=b.hist;STATE.people=b.people.size;STATE.beer=b}
@@ -710,19 +710,18 @@ let PER='now';
 const monthOf=p=>{if(p==='all')return '';const [y,m]=dayOf(Date.now()/1000).split('-').map(Number);return p==='now'?`${y}-${String(m).padStart(2,'0')}`:m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}`};
 const monthName=m=>new Date(m+'-15T12:00Z').toLocaleDateString('it-IT',{month:'long',year:'numeric'});
 const nOf=(n,a,b)=>n?`${n} ${n===1?a:b}`:'',pT=n=>n+(n===1?' punto':' punti');
-function renderRank(){const h=$('#rkHome'),A=ranking(''),tot=new Map(A.list.concat(A.out).map(x=>[x.u,x.tot])),me=ME();
+function renderRank(){const h=$('#rkHome'),A=ranking(''),tot=new Map(A.map(x=>[x.u,x.tot])),me=ME();
  h.hidden=!ready;
- if(VIEW==='home'){const {list}=ranking(monthOf('now')),i=list.findIndex(x=>x.u===me);
+ if(VIEW==='home'){const list=ranking(monthOf('now')),i=list.findIndex(x=>x.u===me);
   h.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V12h6v9M9 21V5h6v16M15 21v-6h6v6M2 21h20"/></svg><div><b>Classifica</b><span>${i>=0?`Questo mese sei ${i+1}° su ${list.length} con ${pT(list[i].tot)}`:list.length?`In testa questo mese: ${esc(profName(list[0].u))}`:'Il primo posto di questo mese è libero'}</span></div><span aria-hidden="true">›</span>`}
  if(VIEW!=='rank')return;
  document.querySelectorAll('#per button').forEach(b=>{const on=b.dataset.p===PER;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  if(!ready){$('#rank').innerHTML='<p class="note">Carico la classifica…</p>';return}
- const mo=monthOf(PER),{list,out}=ranking(mo),i=list.findIndex(x=>x.u===me),M=MB();
+ const mo=monthOf(PER),list=ranking(mo),i=list.findIndex(x=>x.u===me),M=MB();
  const row=(x,n)=>`<div class="rk${n<4?' top':''}${x.u===me?' me':''}"><i>${n}</i><div><b>${esc(profName(x.u)||'Anonimo')}</b><span>${levelOf(tot.get(x.u))}</span><span>${[nOf(x.c.op,'modifica','modifiche'),nOf(x.c.cap,'tappo speso','tappi spesi'),nOf(x.c.fr,'amico','amici'),nOf(x.c.day,'giorno attivo','giorni attivi'),nOf(x.c.beer,'birra creata','birre create')].filter(Boolean).join(' · ')}</span></div><em>${x.tot}<small>punti</small></em></div>`;
  let s=`<p class="volN" style="margin:0 2px 10px">${mo?monthName(mo).replace(/^./,c=>c.toUpperCase())+(PER==='now'?', si riparte da zero ogni mese':', classifica finale'):'Tutti i punti dall\'inizio'}</p>`;
  s+=list.length?`<div class="list">${list.slice(0,50).map((x,n)=>row(x,n+1)).join('')}${i>=50?row(list[i],i+1):''}</div>`:`<div class="list"><div class="li">${PER==='prev'?'Nessun punto in quel mese.':'Ancora nessuno in classifica: il primo posto è libero.'}</div></div>`;
- if(out.length)s+=`<p class="volN">Fuori gara: ${out.map(x=>`${esc(profName(x.u)||'il fondatore')} di BEERHUB, ${pT(x.tot)}`).join(', ')}.</p>`;
- if(M){const t=tot.get(me)||0,nx=LEVELS.find(l=>l[0]>t),lo=LEVELS.filter(l=>t>=l[0]).pop()[0],c=(list.concat(out).find(x=>x.u===me)||{c:{}}).c;
+ if(M){const t=tot.get(me)||0,nx=LEVELS.find(l=>l[0]>t),lo=LEVELS.filter(l=>t>=l[0]).pop()[0],c=(list.find(x=>x.u===me)||{c:{}}).c;
   s+=`<h2>Il tuo livello</h2><div class="wal" style="margin-top:0"><div class="top"><div><b>${levelOf(t)}</b><span class="s">${nx?`Ti mancano ${pT(nx[0]-t)} per diventare ${nx[1]}`:'Hai raggiunto il livello più alto'}</span></div></div><div class="lvl"><i style="width:${nx?Math.round((t-lo)/(nx[0]-lo)*100):100}%"></i></div><div>${Object.entries(PT).map(([k,v])=>`<div class="li">${v[0]}<span>${c[k]||0} × ${v[1]} = <b style="color:var(--ink)">${(c[k]||0)*v[1]}</b></span></div>`).join('')}</div></div>`}
  $('#rank').innerHTML=s+`<h2>Come si fanno i punti</h2><div class="list">${Object.values(PT).map(v=>`<div class="li"><div>${v[0]}<span style="display:block;white-space:normal;font-size:13px">${v[2]}</span></div><span style="color:var(--amb2);font-weight:700">+${v[1]}</span></div>`).join('')}</div><p class="volN">I livelli contano i punti di sempre: ${LEVELS.map(l=>`${l[1]} ${l[0]}`).join(', ')}.</p>`}
 $('#per').onclick=e=>{const b=e.target.closest('[data-p]');if(b){PER=b.dataset.p;renderRank()}};
@@ -736,7 +735,7 @@ const INFO={
 <h3>Come ricevi i tappi</h3><ul><li><b>Iscrizione:</b> ${WELCOME} tappi.</li><li><b>Regalo:</b> 1 tappo al giorno, finché ne hai meno di ${GIFTCAP}.</li><li><b>Amico invitato:</b> ${REWARD} tappi quando lui ne ha usati ${NEED}, per un massimo di ${WEEKMAX} amici premiati a settimana.</li></ul>
 <h3>Quanto costa una modifica</h3><p>Più è grande, più tappi costa. Le quantità sono su 23 litri. Con 1 tappo cambi:</p><ul><li>100 g di malto base</li><li>50 g di malti caramellati, biscuit o zuccheri</li><li>25 g di malti tostati</li><li>5 g di luppolo</li><li>1 °C o 5 minuti di ammostamento</li><li>10 minuti di bollitura</li><li>1 °C o 2 giorni di fermentazione</li><li>3 °C o 3 giorni di maturazione</li><li>0,1 volumi di CO₂</li></ul><p style="margin-top:12px">Cambiare lievito costa ${C_YEAST} tappi. Il massimo per volta è 1 kg di malto o 60 g di luppolo, in più o in meno.</p>
 <h3>Creare una birra nuova</h3><p>Costa ${NEWBEER} tappi. Scegli tu tutta la ricetta di partenza, poi resta in archivio e la modificano tutti.</p>
-<h3>Classifica</h3><p>Partecipare dà punti, e ogni mese la classifica riparte da zero. I punti non si spendono e non tolgono tappi. Si guadagnano così:</p><ul>${Object.values(PT).map(v=>`<li><b>${v[0]}:</b> ${v[1]} ${v[1]===1?'punto':'punti'} ${v[2]}.</li>`).join('')}</ul><p style="margin-top:12px">Gli amici valgono solo se usano davvero l'app, con lo stesso limite di ${WEEKMAX} a settimana dei tappi. Chi gestisce E-BEER è fuori gara.</p>
+<h3>Classifica</h3><p>Partecipare dà punti, e ogni mese la classifica riparte da zero. I punti non si spendono e non tolgono tappi. Si guadagnano così:</p><ul>${Object.values(PT).map(v=>`<li><b>${v[0]}:</b> ${v[1]} ${v[1]===1?'punto':'punti'} ${v[2]}.</li>`).join('')}</ul><p style="margin-top:12px">Gli amici valgono solo se usano davvero l'app, con lo stesso limite di ${WEEKMAX} a settimana dei tappi.</p>
 <h3>Cosa non si può fare</h3><p>Sono bloccate le modifiche che renderebbero la birra imbevibile: oltre il 12% di alcol, oltre 110 IBU, più di 1 kg di malti tostati su 23 litri e simili.</p>
 <h3>23 o 1000 litri</h3><p>La ricetta è una sola, salvata su 23 litri. Scegliendo 1000 litri le quantità crescono in proporzione, mentre stile, alcol, colore e amaro restano uguali.</p>
 <h3>Da sapere</h3><ul><li>I tappi sono punti del gioco: non si comprano, non si vendono e non sono una criptovaluta.</li><li>I valori sono stime da homebrewing, con resa del 72%. Gli stili seguono a grandi linee le linee guida BJCP.</li></ul>`};
