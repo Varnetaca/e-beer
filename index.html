@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>E-BEER</title>
-<meta name="description" content="La birra della community: ognuno fa una modifica al giorno e la ricetta nasce dalle idee di tutti.">
+<meta name="description" content="La birra della community: ognuno fa una modifica al giorno e la ricetta nasce dalle idee di tutti. Un progetto di BeerHub.">
 <meta name="theme-color" content="#120d08">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -24,7 +24,10 @@ button:disabled{cursor:default}
 header{position:relative;padding:calc(14px + env(safe-area-inset-top)) 0 6px;text-align:center}
 header h1{margin:0;font-size:20px;letter-spacing:.06em;font-weight:800}
 header h1 span{color:var(--amb)}
-header p{margin:2px 0 0;color:var(--mut);font-size:14px}
+header p{margin:2px 0 0;padding:0 60px;text-wrap:balance;color:var(--mut);font-size:14px}
+.by{display:flex;width:max-content;align-items:center;gap:7px;margin:4px auto 0;padding:5px 8px;color:var(--mut);font-size:13px;text-decoration:none}
+.by img{display:block;height:20px;width:auto}
+.byL{display:block;height:88px;width:auto;margin:14px 0 18px}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);margin-top:6px}
 .live i{width:8px;height:8px;border-radius:50%;background:var(--mut)}
 .live.on i{background:var(--ok);box-shadow:0 0 0 3px rgba(143,214,148,.2)}
@@ -187,7 +190,7 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 <body>
 <div class="mini" id="mini" aria-hidden="true"><svg viewBox="0 0 120 160"><path d="M14 18 H106 L96 150 H24 Z" fill="#fff" opacity=".12"/><path id="miniBeer" d="M17 40 H103 L95 147 H25 Z"/><path d="M15 22 H105 L103 42 H17 Z" fill="#fff8ea"/></svg><b id="miniStyle">—</b><span id="miniAbv"></span></div>
 
-<header class="wrap"><button id="menuBtn" type="button" aria-label="Menù" aria-haspopup="true" aria-expanded="false" aria-controls="topMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="topMenu" hidden><a href="#classifica">Classifica</a><a href="#chi-siamo">Chi siamo</a><a href="#mission">Mission</a><a href="#regolamento">Regolamento</a><a href="privacy.html">Privacy</a></nav><h1>E-<span>BEER</span></h1><div id="testB" hidden style="color:#ff8a6b;font-size:12px;font-weight:700">MODALITÀ DI PROVA</div><p>La birra della community: ognuno aggiunge la sua idea</p><div class="live" id="live"><i></i><span id="liveT">Mi collego…</span></div>
+<header class="wrap"><button id="menuBtn" type="button" aria-label="Menù" aria-haspopup="true" aria-expanded="false" aria-controls="topMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="topMenu" hidden><a href="#classifica">Classifica</a><a href="#chi-siamo">Chi siamo</a><a href="#mission">Mission</a><a href="#regolamento">Regolamento</a><a href="privacy.html">Privacy</a></nav><h1>E-<span>BEER</span></h1><div id="testB" hidden style="color:#ff8a6b;font-size:12px;font-weight:700">MODALITÀ DI PROVA</div><p>La birra della community: ognuno aggiunge la sua idea</p><a class="by" href="#chi-siamo">Un progetto di <img src="beerhub.png" width="327" height="96" alt="BeerHub"></a><div class="live" id="live"><i></i><span id="liveT">Mi collego…</span></div>
 <div class="acc" id="acc"></div></header>
 <div class="dlg" id="dlgLogin" hidden><div class="box" id="lgBox"></div></div>
 
@@ -728,7 +731,7 @@ $('#per').onclick=e=>{const b=e.target.closest('[data-p]');if(b){PER=b.dataset.p
 $('#rkHome').onclick=()=>go('#classifica');
 /* ===== menù: chi siamo, mission, regolamento ===== */
 const INFO={
-'#chi-siamo':`<h2>Chi siamo</h2><p>Siamo <b>BEERHUB</b>, un podcast italiano sulla birra artigianale.</p><p>Raccontiamo la birra da tre stagioni. Ora abbiamo lanciato un progetto nuovo: <b>E-BEER</b>. Qui la birra non si ascolta soltanto, si costruisce insieme.</p><p>Homebrewer, birrai o semplici appassionati: se ami la birra, qui c'è posto per la tua idea.</p>`,
+'#chi-siamo':`<h2>Chi siamo</h2><img class="byL" src="beerhub-quadrato.png" width="277" height="288" alt="Logo di BeerHub"><p>Siamo <b>BeerHub</b>, un podcast italiano sulla birra artigianale.</p><p>Raccontiamo la birra da tre stagioni. Ora abbiamo lanciato un progetto nuovo: <b>E-BEER</b>. Qui la birra non si ascolta soltanto, si costruisce insieme.</p><p>Homebrewer, birrai o semplici appassionati: se ami la birra, qui c'è posto per la tua idea.</p>`,
 '#mission':`<h2>Mission</h2><p><b>Creare una birra della community.</b></p><p>Una ricetta che non è di uno solo, ma il risultato delle idee di tutti: ognuno aggiunge, toglie o corregge qualcosa, e la birra cambia sotto gli occhi di chi partecipa.</p><p>Più partecipi e più amici porti, più la tua voce conta.</p>`,
 '#regolamento':`<h2>Regolamento</h2>
 <h3>Come si partecipa</h3><ul><li>Guardare le birre è libero.</li><li>Per modificarle serve l'invito di un amico. Ogni invito vale per una persona.</li><li>Si possono fare al massimo ${MAXDAY} modifiche al giorno in tutto.</li></ul>
