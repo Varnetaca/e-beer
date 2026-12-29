@@ -131,7 +131,7 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .dlg{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 .dlg[hidden]{display:none}
 .dlg .box{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:18px;width:100%;max-width:480px;display:grid;gap:10px;margin-bottom:env(safe-area-inset-bottom)}
-.dlg h3{margin:0;font-size:20px}.dlg p{margin:0;color:var(--mut);font-size:14px}.dlg .small{font-size:12px}
+.dlg h3{margin:0;font-size:20px}.dlg p{margin:0;color:var(--mut);font-size:14px}.dlg .small{font-size:12px}.dlg #nameErr{color:var(--bad);font-weight:600}.dlg #nameErr[hidden]{display:none}
 .dlg textarea,.dlg input{width:100%;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;color:inherit;resize:vertical}
 .key{word-break:break-all;background:var(--card2);border:1px dashed var(--amb);border-radius:12px;padding:12px;font:13px/1.4 ui-monospace,monospace;color:var(--amb2)}
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
@@ -176,7 +176,7 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 .rk:last-child{border-bottom:0}.rk>i{font-style:normal;font-weight:800;font-size:17px;color:var(--mut);text-align:center}
 .rk.top>i{width:34px;height:34px;line-height:34px;border-radius:50%;background:var(--amb);color:#2a1700}
 .rk b{display:block;font-size:16px;overflow-wrap:anywhere}.rk span{display:block;color:var(--mut);font-size:13px;line-height:1.4}.rk em{font-style:normal;font-weight:800;font-size:19px;text-align:right;color:var(--amb2)}.rk em small{display:block;font-weight:400;font-size:12px;color:var(--mut)}
-.rk.me{background:rgba(242,169,59,.1);margin:0 -14px;padding:11px 14px}
+.tap{cursor:pointer}.rk.me{background:rgba(242,169,59,.1);margin:0 -14px;padding:11px 14px}
 .per{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card2);padding:4px;border-radius:12px;margin:0 0 10px}
 .per button{border:0;background:none;color:var(--mut);font-weight:700;font-size:14px;padding:11px 2px;border-radius:9px}.per button.on{background:var(--amb);color:#2a1700}
 .lvl{height:10px;border-radius:999px;background:#2c2118;overflow:hidden}.lvl i{display:block;height:100%;background:var(--amb);border-radius:999px}
@@ -465,6 +465,15 @@ function readR(s){try{const [m,h,y,x]=JSON.parse(s),has=Object.hasOwn;
  if(!R.m.every(a=>has(MALTS,a[0])&&typeof a[1]==='number'&&a[1]>0&&r2(a[1])===a[1])||new Set(R.m.map(a=>a[0])).size!==R.m.length)return null;
  if(!R.h.every(a=>has(HOPS,a[0])&&TIMES.includes(a[2])&&Number.isInteger(a[1])&&a[1]>0&&a[1]%5===0)||new Set(R.h.map(a=>a[0]+a[2])).size!==R.h.length)return null;
  return PK.every(k=>okP(k,R.x[k],y))&&!guard(R)?R:null}catch(e){return null}}
+/* nomi unici: vale chi arriva prima nella storia pubblica, così tutti i telefoni decidono allo stesso modo.
+   Maiuscole, accenti, spazi e punteggiatura non contano: "francesco." è già preso se c'è "Francesco" */
+const own=new Map(); // nome semplificato -> socio che lo usa
+const nameKey=n=>{const a=n.normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();return a.replace(/[^\p{L}\p{N}]/gu,'')||a};
+const taken=(n,id)=>{const o=own.get(nameKey(n));return !!o&&o!==id};
+function claim(id,raw){let n=cleanName(raw)||'Anonimo';const old=[...own].find(x=>x[1]===id);
+ if(taken(n,id)){if(old)return;                       // cambio verso un nome occupato: resta quello di prima
+  const b=n.slice(0,20).trim();let i=2;while(taken(b+' '+i,id))i++;n=b+' '+i} // due ingressi nello stesso istante
+ if(old)own.delete(old[0]);own.set(nameKey(n),id);NAMES[id]=n}
 /* ricostruisce le birre dalle mosse di tutti */
 /* eventi, con autore e orario garantiti dal server:
    k:'join'  pubkey è entrato con l'invito di by (vuoto = fondatore)
@@ -497,6 +506,7 @@ function price(M,op,t,R){
 function gift(m,t){while(m.next<=t){if(m.coins<GIFTCAP)m.coins++;m.next+=DAY}}
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
+ own.clear();
  const mem=new Map(),beers=new Map([[FIRST,{id:FIRST,name:'Birra N. 1',by:'',at:0,last:0,R0:clone(BASE),R:clone(BASE),hist:[],people:new Set()}]]);
  const push=(b,e,op,n,c)=>{b.hist.push({e,op,cost:c,v:op.o==='p'?b.R.x[op.k]:null,name:String(n||'').slice(0,24).trim()||'Anonimo',style:styleOf(b.R)});b.people.add(e.pubkey);b.last=e.created_at};
  if(!TEST){const b=beers.get(FIRST),op={o:'m',k:'pale',d:-.5};b.R=apply(b.R,op);push(b,{id:'prima',pubkey:'prima',created_at:Date.UTC(2026,11,17,12,51)/1000},op,'',0)} // l'unica modifica fatta prima degli inviti
@@ -510,14 +520,14 @@ function replay(){
  for(const e of evs){const t=e.created_at,p=e;if(!conv&&t>=NEWT)convert();
   if(e.k==='join'){if(mem.has(e.pubkey))continue;
    const f=!e.by;if(!f&&!mem.has(e.by))continue;
-   mem.set(e.pubkey,{id:e.pubkey,days:new Set(),coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,BALT)+DAY,sp:0,free:0,times:[],rew:[],n:0});NAMES[e.pubkey]=e.n;continue}
+   mem.set(e.pubkey,{id:e.pubkey,days:new Set(),coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,BALT)+DAY,sp:0,free:0,times:[],rew:[],n:0});claim(e.pubkey,e.n);continue}
   const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
   if(e.k==='new'){const R=readR(e.r),name=cleanBeer(e.name);if(!R||!name)continue;
    gift(M,t);if(M.coins<NEWBEER||M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)continue;
-   NAMES[e.pubkey]=e.n;spend(M,t,NEWBEER);add(M.id,'beer',t);beers.set(e.id,{id:e.id,name,by:e.pubkey,byName:e.n,at:t,last:t,R0:R,R,hist:[],people:new Set([e.pubkey])});continue}
+   claim(e.pubkey,e.n);spend(M,t,NEWBEER);add(M.id,'beer',t);beers.set(e.id,{id:e.id,name,by:e.pubkey,byName:e.n,at:t,last:t,R0:R,R,hist:[],people:new Set([e.pubkey])});continue}
   if(!p.op||typeof p.op!=='object')continue;
   const B=beers.get(p.op.b||FIRST);if(!B)continue;
-  NAMES[e.pubkey]=e.n;
+  claim(e.pubkey,e.n);
   const N=apply(B.R,p.op);if(!N||guard(N))continue;
   gift(M,t);const c=price(M,p.op,t,B.R);if(c===null||c>M.coins)continue;
   B.R=N;spend(M,t,c);add(M.id,'op',t);if(B.by&&!B.people.has(e.pubkey))add(B.by,'fan',t);push(B,e,p.op,p.n,c);
@@ -543,7 +553,8 @@ const coinT=n=>n+(n===1?' tappo':' tappi'),COIN='<span class="coin" aria-hidden=
 const profName=id=>NAMES[id]||'';
 const cleanBeer=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,30);
 const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,24);
-const myName=()=>cleanName(ls.get('name_'+ME()))||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
+const savedName=()=>{const n=cleanName(ls.get('name_'+ME()));return n&&!taken(n,ME())?n:''};
+const myName=()=>savedName()||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
 /* Google blocca l'accesso dentro i browser interni di Instagram, Facebook e simili */
 const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
 async function onAuth(u){USER=u;authKnown=true;isFounder=false;
@@ -552,7 +563,9 @@ async function onAuth(u){USER=u;authKnown=true;isFounder=false;
  if(u&&u.email&&window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.email.toLowerCase()));isFounder=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===FOUNDER}
  if(location.hash==='#nuova')route();else renderAll();afterAuth()}
 function watchInv(){if(!stopInv&&DB&&MB())stopInv=DB.myInvites(l=>{MYINV=l;renderWal()})}
-function afterAuth(){if(!ready||!authKnown)return;watchInv();if(PEND)checkInvite();else if(USER&&isFounder&&!MB())dlg('name')}
+function afterAuth(){if(!ready||!authKnown)return;watchInv();
+ if(MB()&&ls.get('name_'+ME())&&!savedName()){const n=cleanName(ls.get('name_'+ME()));ls.set('name_'+ME(),null);renderAll();if(n)toast(`Il nome ${n} è di un altro utente: ora sei ${myName()}`)}
+ if(PEND)checkInvite();else if(USER&&isFounder&&!MB())dlg('name')}
 async function login(b){
  if(INAPP)return dlg('inapp');
  if(!DB){toast('Mi sto ancora collegando: riprova tra un attimo');return}
@@ -569,20 +582,24 @@ function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
  if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi tappi su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
  else if(v==='inapp')B.innerHTML=`<h3>Apri E-BEER nel browser</h3><p>Google non permette l'accesso da dentro questa app. Copia il link e aprilo in Chrome o Safari.</p><button class="btn p" data-go="copylink">Copia il link</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||'Un amico')} ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Con questo invito puoi modificare la ricetta e ricevi subito ${coinT(WELCOME)}.</p>${USER?'<button class="btn p" data-go="name">Accetta l\'invito</button>':'<button class="btn p" data-go="login">Continua con Google</button>'+PRIV}<button class="btn s" data-x>Più tardi</button>`;
- else if(v==='name'){const f=!PEND&&isFounder;B.innerHTML=`<h3>${f?'Benvenuto, fondatore 🍺':'Come ti chiami?'}</h3><p>${f?`Entri senza invito e parti con ${coinT(WELCOME)}. `:''}Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
- else if(v==='rename')B.innerHTML=`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><button class="btn p" data-go="savename">Salva</button><button class="btn s" data-go="me">Indietro</button>`;
+ else if(v==='name'){const f=!PEND&&isFounder;B.innerHTML=`<h3>${f?'Benvenuto, fondatore 🍺':'Come ti chiami?'}</h3><p>${f?`Entri senza invito e parti con ${coinT(WELCOME)}. `:''}Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
+ else if(v==='rename')B.innerHTML=`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="savename">Salva</button><button class="btn s" data-go="me">Indietro</button>`;
  else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#v=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando avrà usato i suoi primi ${coinT(NEED)} ne ricevi ${REWARD}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':isFounder?'<button class="btn p" data-go="name">Entra come fondatore</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`}
+ else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':isFounder?'<button class="btn p" data-go="name">Entra come fondatore</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`;
+ if($('#newName'))nameOk()}
+/* controlla il nome mentre lo scrivi e di nuovo quando confermi */
+function nameOk(){const i=$('#newName'),bad=taken(cleanName(i.value),ME());$('#nameErr').hidden=!bad;i.setAttribute('aria-invalid',bad);return !bad}
+$('#dlgLogin').addEventListener('input',e=>{if(e.target.id==='newName')nameOk()});
 $('#dlgLogin').addEventListener('click',async e=>{
  if(e.target.id==='dlgLogin'||e.target.closest('[data-x]')){$('#dlgLogin').hidden=true;return}
  const g=e.target.closest('[data-go]');if(!g)return;const go=g.dataset.go;
  if(['name','rename','me'].includes(go))return dlg(go);
  if(go==='login')return login(g);
  if(go==='copylink'){const u=PEND?linkOf(PEND.code):location.href;try{await navigator.clipboard.writeText(u);toast('Link copiato')}catch(x){prompt('Copia il link',u)}return}
- if(go==='accept'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}
+ if(go==='accept'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}if(!nameOk()){$('#newName').focus();return}
   g.disabled=true;g.textContent='Entro…';if(await accept(n))$('#dlgLogin').hidden=true;else{g.disabled=false;g.textContent='Entra'}return}
- if(go==='savename'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}ls.set('name_'+ME(),n);$('#dlgLogin').hidden=true;renderAll();toast('Nome salvato');return}
+ if(go==='savename'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}if(!nameOk()){$('#newName').focus();return}ls.set('name_'+ME(),n);$('#dlgLogin').hidden=true;renderAll();toast('Nome salvato');return}
  if(go==='useinv'){if(!takeInvite($('#invIn').value)){toast('Questo link non è un invito valido');return}$('#dlgLogin').hidden=true;checkInvite();return}
  if(go==='sendinv')return sendInvite($('#lgBox .key').textContent);
  if(go==='logout'){$('#dlgLogin').hidden=true;await DB.logout();toast('Sei uscito')}
@@ -709,7 +726,7 @@ function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.las
  const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=`Crea una nuova birra · ${coinT(NEWBEER)}`;
  b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una serve prima un invito':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu il nome e la ricetta, poi la modificano tutti'}
 /* ===== pagina classifica ===== */
-let PER='now';
+let PER='now',FULL=false;const TOP=4;
 const monthOf=p=>{if(p==='all')return '';const [y,m]=dayOf(Date.now()/1000).split('-').map(Number);return p==='now'?`${y}-${String(m).padStart(2,'0')}`:m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}`};
 const monthName=m=>new Date(m+'-15T12:00Z').toLocaleDateString('it-IT',{month:'long',year:'numeric'});
 const nOf=(n,a,b)=>n?`${n} ${n===1?a:b}`:'',pT=n=>n+(n===1?' punto':' punti');
@@ -720,14 +737,18 @@ function renderRank(){const h=$('#rkHome'),A=ranking(''),tot=new Map(A.map(x=>[x
  if(VIEW!=='rank')return;
  document.querySelectorAll('#per button').forEach(b=>{const on=b.dataset.p===PER;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  if(!ready){$('#rank').innerHTML='<p class="note">Carico la classifica…</p>';return}
- const mo=monthOf(PER),list=ranking(mo),i=list.findIndex(x=>x.u===me),M=MB();
- const row=(x,n)=>`<div class="rk${n<4?' top':''}${x.u===me?' me':''}"><i>${n}</i><div><b>${esc(profName(x.u)||'Anonimo')}</b><span>${levelOf(tot.get(x.u))}</span><span>${[nOf(x.c.op,'modifica','modifiche'),nOf(x.c.cap,'tappo speso','tappi spesi'),nOf(x.c.fr,'amico','amici'),nOf(x.c.day,'giorno attivo','giorni attivi'),nOf(x.c.beer,'birra creata','birre create')].filter(Boolean).join(' · ')}</span></div><em>${x.tot}<small>punti</small></em></div>`;
+ const mo=monthOf(PER),list=ranking(mo),seen=new Set(list.map(x=>x.u)),
+  zero=[...STATE.mem.values()].filter(m=>!seen.has(m.id)&&(!mo||dayOf(m.at).slice(0,7)<=mo)).sort((a,b)=>a.at-b.at).map(m=>({u:m.id,tot:0,c:{}})),all=list.concat(zero),i=all.findIndex(x=>x.u===me),M=MB();
+ const row=(x,n)=>`<div class="rk${n<4&&x.tot?' top':''}${x.u===me?' me':''}"><i>${x.tot?n:'–'}</i><div><b>${esc(profName(x.u)||'Anonimo')}</b><span>${levelOf(tot.get(x.u)||0)}</span><span>${[nOf(x.c.op,'modifica','modifiche'),nOf(x.c.cap,'tappo speso','tappi spesi'),nOf(x.c.fr,'amico','amici'),nOf(x.c.day,'giorno attivo','giorni attivi'),nOf(x.c.beer,'birra creata','birre create')].filter(Boolean).join(' · ')}</span></div><em>${x.tot}<small>punti</small></em></div>`;
  let s=`<p class="volN" style="margin:0 2px 10px">${mo?monthName(mo).replace(/^./,c=>c.toUpperCase())+(PER==='now'?', si riparte da zero ogni mese':', classifica finale'):'Tutti i punti dall\'inizio'}</p>`;
- s+=list.length?`<div class="list">${list.slice(0,50).map((x,n)=>row(x,n+1)).join('')}${i>=50?row(list[i],i+1):''}</div>`:`<div class="list"><div class="li">${PER==='prev'?'Nessun punto in quel mese.':'Ancora nessuno in classifica: il primo posto è libero.'}</div></div>`;
+ if(!list.length)s+=`<div class="list" style="margin-bottom:10px"><div class="li">${PER==='prev'?'Nessun punto in quel mese.':'Ancora nessuno in classifica: il primo posto è libero.'}</div></div>`;
+ if(all.length){const more=all.length>TOP;
+  s+=`<div class="list${more&&!FULL?' tap':''}" id="rkList">${(FULL?all:all.slice(0,TOP)).map((x,n)=>row(x,n+1)).join('')}${!FULL&&i>=TOP?row(all[i],i+1):''}</div>${more?`<button class="btn s" id="rkAll" aria-expanded="${FULL}" aria-controls="rkList" style="margin-top:10px">${FULL?'Mostra solo i primi':`Vedi la classifica completa · ${all.length} utenti`}</button>`:''}`}
  if(M){const t=tot.get(me)||0,nx=LEVELS.find(l=>l[0]>t),lo=LEVELS.filter(l=>t>=l[0]).pop()[0],c=(list.find(x=>x.u===me)||{c:{}}).c;
   s+=`<h2>Il tuo livello</h2><div class="wal" style="margin-top:0"><div class="top"><div><b>${levelOf(t)}</b><span class="s">${nx?`Ti mancano ${pT(nx[0]-t)} per diventare ${nx[1]}`:'Hai raggiunto il livello più alto'}</span></div></div><div class="lvl"><i style="width:${nx?Math.round((t-lo)/(nx[0]-lo)*100):100}%"></i></div><div>${Object.entries(PT).map(([k,v])=>`<div class="li">${v[0]}<span>${c[k]||0} × ${v[1]} = <b style="color:var(--ink)">${(c[k]||0)*v[1]}</b></span></div>`).join('')}</div></div>`}
  $('#rank').innerHTML=s+`<h2>Come si fanno i punti</h2><div class="list">${Object.values(PT).map(v=>`<div class="li"><div>${v[0]}<span style="display:block;white-space:normal;font-size:13px">${v[2]}</span></div><span style="color:var(--amb2);font-weight:700">+${v[1]}</span></div>`).join('')}</div><p class="volN">I livelli contano i punti di sempre: ${LEVELS.map(l=>`${l[1]} ${l[0]}`).join(', ')}.</p>`}
 $('#per').onclick=e=>{const b=e.target.closest('[data-p]');if(b){PER=b.dataset.p;renderRank()}};
+$('#rank').onclick=e=>{if(e.target.closest('#rkAll')){FULL=!FULL;renderRank();$('#rkAll').focus({preventScroll:true})}else if(e.target.closest('.tap')){FULL=true;renderRank()}};
 $('#rkHome').onclick=()=>go('#classifica');
 /* ===== menù: chi siamo, mission, regolamento ===== */
 const INFO={
@@ -759,7 +780,7 @@ function route(){const m=location.hash.match(/^#b=(\w{1,40})$/),was=VIEW+CUR;
  else if(m&&(STATE.beers.has(m[1])||!ready)){VIEW='beer';CUR=m[1]}
  else VIEW='home';
  if(VIEW!=='beer')CUR=FIRST;
- pick();showAll=false;$('#vHome').hidden=VIEW!=='home';$('#vBeer').hidden=VIEW!=='beer';$('#vNew').hidden=VIEW!=='new';$('#vRank').hidden=VIEW!=='rank';$('#vInfo').hidden=!VIEW.startsWith('info');
+ pick();showAll=FULL=false;$('#vHome').hidden=VIEW!=='home';$('#vBeer').hidden=VIEW!=='beer';$('#vNew').hidden=VIEW!=='new';$('#vRank').hidden=VIEW!=='rank';$('#vInfo').hidden=!VIEW.startsWith('info');
  $(VIEW==='beer'?'#walBeer':'#walHome').append($('#wal'));mini();if(VIEW==='new')renderNew();renderAll();if(was!==VIEW+CUR)window.scrollTo(0,0)}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))go('')});
 $('#beers').onclick=e=>{const b=e.target.closest('[data-b]');if(b)go('#b='+b.dataset.b)};
