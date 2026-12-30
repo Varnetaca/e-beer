@@ -5,7 +5,6 @@ service cloud.firestore {
       function p(c, id) { return /databases/$(db)/documents/rooms/$(room)/$(c)/$(id); }
       function ok() { return room in ['v1', 'test'] && request.auth != null; }
       function me() { return request.auth.uid; }
-      function founder() { return request.auth.token.email == 'EMAIL_DEL_FONDATORE' && request.auth.token.email_verified == true; }
       function str(s, n) { return s is string && s.size() > 0 && s.size() <= n; }
 
       // storia pubblica della birra: si aggiunge e basta
@@ -55,7 +54,7 @@ service cloud.firestore {
           && request.resource.data.c == timestamp.value(0)
           && request.resource.data.last == ''
           && existsAfter(p('events', 'j_' + me()))
-          && ((founder() && request.resource.data.by == '' && request.resource.data.inv == '')
+          && ((request.resource.data.by == '' && request.resource.data.inv == '')
             || (str(request.resource.data.inv, 40)
               && get(p('inv', request.resource.data.inv)).data.used == null
               && get(p('inv', request.resource.data.inv)).data.by == request.resource.data.by

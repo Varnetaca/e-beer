@@ -363,7 +363,6 @@ const costOf=(op,R)=>op.o==='p'?Math.max(1,Math.ceil((isRest(op.k)&&!R.x[op.k][1
 /* prima di NEWT valevano altri prezzi: la storia va riletta con quelli, sennò le vecchie modifiche sparirebbero dalla ricetta */
 const NEWT=1798331021,OLD={welcome:1,reward:3,root:10,extra:1,big:2,rate:5};
 const BALT=1798367261,MID={base:5,big:10,reward:5}; // da qui i prezzi sono proporzionali
-const FOUNDER='c50f94270705a7c07d0c71b9dfd340937f618c5e664d042dc8d617117d481d9c';   // impronta dell'email del fondatore: entra senza invito
 /* procedimento. nome, temperatura di partenza/min/max, durata min/max/passo, unità, quanto vale 1 tappo (gradi, durata), a cosa serve */
 const PROC={
  prot:['Sosta proteica',52,45,55,0,90,5,'min',1,5,'Aiuta schiuma e limpidezza quando c\'è tanto frumento o avena.'],
@@ -476,7 +475,7 @@ function claim(id,raw){let n=cleanName(raw)||'Anonimo';const old=[...own].find(x
  if(old)own.delete(old[0]);own.set(nameKey(n),id);NAMES[id]=n}
 /* ricostruisce le birre dalle mosse di tutti */
 /* eventi, con autore e orario garantiti dal server:
-   k:'join'  pubkey è entrato con l'invito di by (vuoto = fondatore)
+   k:'join'  pubkey è entrato con l'invito di by (vuoto = registrato da solo)
    k:'op'    una modifica
    k:'new'   una birra nuova: name e ricetta r; il suo id è quello dell'evento */
 const FIRST='1';let CUR=FIRST; // birra aperta
@@ -521,7 +520,7 @@ function replay(){
   if(e.k==='join'){if(mem.has(e.pubkey))continue;
    const f=!e.by;if(!f&&!mem.has(e.by))continue;
    mem.set(e.pubkey,{id:e.pubkey,days:new Set(),coins:t>=NEWT?WELCOME:f?OLD.root:OLD.welcome,by:e.by||null,at:t,next:Math.max(t,BALT)+DAY,sp:0,free:0,times:[],rew:[],n:0});claim(e.pubkey,e.n);continue}
-  const M=mem.get(e.pubkey);if(!M)continue;            // si entra solo su invito
+  const M=mem.get(e.pubkey);if(!M)continue;            // prima ci si registra
   if(e.k==='new'){const R=readR(e.r),name=cleanBeer(e.name);if(!R||!name)continue;
    gift(M,t);if(M.coins<NEWBEER||M.times.filter(x=>t-x<COOLDOWN).length>=MAXDAY)continue;
    claim(e.pubkey,e.n);spend(M,t,NEWBEER);add(M.id,'beer',t);beers.set(e.id,{id:e.id,name,by:e.pubkey,byName:e.n,at:t,last:t,R0:R,R,hist:[],people:new Set([e.pubkey])});continue}
@@ -538,7 +537,7 @@ function replay(){
 }
 
 /* ===== account Google ===== */
-let USER=null,authKnown=false,isFounder=false;
+let USER=null,authKnown=false;
 const NAMES={};
 const ls={get:k=>{try{return localStorage.getItem(SP+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(SP+k):localStorage.setItem(SP+k,v)}catch(e){}}};
 /* la ricetta salvata è sempre su 23 litri: qui si cambia solo la scala con cui la si guarda */
@@ -557,15 +556,14 @@ const savedName=()=>{const n=cleanName(ls.get('name_'+ME()));return n&&!taken(n,
 const myName=()=>savedName()||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
 /* Google blocca l'accesso dentro i browser interni di Instagram, Facebook e simili */
 const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
-async function onAuth(u){USER=u;authKnown=true;isFounder=false;
+async function onAuth(u){USER=u;authKnown=true;
  if(u)$('#dlgLogin').hidden=true;
  if(stopInv){stopInv();stopInv=null}MYINV=[];
- if(u&&u.email&&window.crypto&&crypto.subtle){const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(u.email.toLowerCase()));isFounder=[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')===FOUNDER}
  if(location.hash==='#nuova')route();else renderAll();afterAuth()}
 function watchInv(){if(!stopInv&&DB&&MB())stopInv=DB.myInvites(l=>{MYINV=l;renderWal()})}
 function afterAuth(){if(!ready||!authKnown)return;watchInv();
  if(MB()&&ls.get('name_'+ME())&&!savedName()){const n=cleanName(ls.get('name_'+ME()));ls.set('name_'+ME(),null);renderAll();if(n)toast(`Il nome ${n} è di un altro utente: ora sei ${myName()}`)}
- if(PEND)checkInvite();else if(USER&&isFounder&&!MB())dlg('name')}
+ if(PEND)checkInvite();else if(USER&&!MB())dlg('name')}
 async function login(b){
  if(INAPP)return dlg('inapp');
  if(!DB){toast('Mi sto ancora collegando: riprova tra un attimo');return}
@@ -579,14 +577,14 @@ function renderAcc(){const el=$('#acc');
  $('#accBtn').onclick=()=>USER?dlg('me'):dlg('start')}
 const PRIV='<p class="small">Gli altri vedono solo il nome che scegli e le tue modifiche, mai la tua email. <a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>';
 function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
- if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi tappi su qualsiasi telefono. Per modificare la ricetta serve anche l'invito di un amico.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
+ if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi tappi su qualsiasi telefono. Registrarsi è gratis: ricevi subito ${coinT(WELCOME)} per modificare la ricetta.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
  else if(v==='inapp')B.innerHTML=`<h3>Apri E-BEER nel browser</h3><p>Google non permette l'accesso da dentro questa app. Copia il link e aprilo in Chrome o Safari.</p><button class="btn p" data-go="copylink">Copia il link</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||'Un amico')} ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Con questo invito puoi modificare la ricetta e ricevi subito ${coinT(WELCOME)}.</p>${USER?'<button class="btn p" data-go="name">Accetta l\'invito</button>':'<button class="btn p" data-go="login">Continua con Google</button>'+PRIV}<button class="btn s" data-x>Più tardi</button>`;
- else if(v==='name'){const f=!PEND&&isFounder;B.innerHTML=`<h3>${f?'Benvenuto, fondatore 🍺':'Come ti chiami?'}</h3><p>${f?`Entri senza invito e parti con ${coinT(WELCOME)}. `:''}Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
+ else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||'Un amico')} ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Entra e ricevi subito ${coinT(WELCOME)}.</p>${USER?'<button class="btn p" data-go="name">Accetta l\'invito</button>':'<button class="btn p" data-go="login">Continua con Google</button>'+PRIV}<button class="btn s" data-x>Più tardi</button>`;
+ else if(v==='name'){B.innerHTML=`<h3>Come ti chiami?</h3><p>Parti con ${coinT(WELCOME)}. Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
  else if(v==='rename')B.innerHTML=`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="savename">Salva</button><button class="btn s" data-go="me">Indietro</button>`;
  else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#v=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
  else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando avrà usato i suoi primi ${coinT(NEED)} ne ricevi ${REWARD}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':isFounder?'<button class="btn p" data-go="name">Entra come fondatore</button>':''}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`;
+ else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':'<button class="btn p" data-go="name">Completa la registrazione</button>'}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`;
  if($('#newName'))nameOk()}
 /* controlla il nome mentre lo scrivi e di nuovo quando confermi */
 function nameOk(){const i=$('#newName'),bad=taken(cleanName(i.value),ME());$('#nameErr').hidden=!bad;i.setAttribute('aria-invalid',bad);return !bad}
@@ -616,24 +614,24 @@ async function checkInvite(){if(!PEND||!ready||!authKnown||checking)return;
  if(MB()){setPend(null);renderAll();toast('Sei già dentro: questo invito può usarlo un altro amico');return}
  checking=true;
  try{const i=await DB.getInvite(PEND.code);
-  if(!i||i.used){setPend(null);toast(i?'Questo invito è già stato usato: chiedine uno nuovo':'Invito non riconosciuto: chiedi al tuo amico un link nuovo')}
+  if(!i||i.used){setPend(null);toast(i?'Questo invito è già stato usato, ma puoi registrarti lo stesso':'Invito non riconosciuto, ma puoi registrarti lo stesso')}
   else{setPend({code:PEND.code,by:i.by});dlg(USER?'name':'invited')}
  }catch(e){toast('Non riesco a controllare l\'invito: riprova tra poco')}
  finally{checking=false}renderAll()}
 let joining=false;
-async function accept(name){if(!USER||joining||!(PEND&&PEND.by||isFounder))return false;joining=true;
- try{addEv(await(PEND?DB.join(name,PEND.code,PEND.by):DB.join(name,'','')));
+async function accept(name){if(!USER||joining)return false;joining=true;const inv=PEND&&PEND.by?PEND:null;
+ try{addEv(await(inv?DB.join(name,inv.code,inv.by):DB.join(name,'','')));
   setPend(null);ls.set('name_'+ME(),name);watchInv();renderAll();toast('Sei dentro! Hai '+coinT(MB()?MB().coins:WELCOME)+' 🍺');return true
- }catch(e){toast(e&&e.code==='permission-denied'?'Questo invito non è più valido: chiedine uno nuovo':'Non riesco a collegarmi: riprova tra poco');return false}
+ }catch(e){const no=e&&e.code==='permission-denied';if(no&&inv)setPend(null);toast(no?(inv?'Questo invito non è più valido: tocca di nuovo Entra per registrarti senza':'Registrazione non riuscita: ricarica la pagina e riprova'):'Non riesco a collegarmi: riprova tra poco');return false}
  finally{joining=false}}
 async function newInvite(b){if(!MB())return;b.disabled=true;b.textContent='Preparo l\'invito…';
  try{dlg('link',linkOf(await DB.invite()))}catch(e){toast('Non riesco a creare l\'invito: controlla la connessione')}renderWal()}
-async function sendInvite(url){const text='Ti invito a modificare la birra che stiamo facendo tutti insieme su E-BEER. Il link vale solo per te:';
+async function sendInvite(url){const text='Stiamo creando una birra scritta da tutti, una modifica alla volta 🍺 Registrati e fai la tua mossa! Questo link vale solo per te:';
  try{if(navigator.share){await navigator.share({title:'E-BEER',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(text+' '+url);toast('Invito copiato')}catch(e){prompt('Copia il link',url)}}
 function renderWal(){const w=$('#wal'),M=MB(),home=VIEW!=='beer';   // inviti solo nella pagina iniziale
  w.hidden=!ready;if(!ready)return;
- if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Si entra su invito</b><span class="s">Chi è già dentro può mandarti un link personale.</span></div></div><button class="btn ${PEND?'p':'s'}" data-w="${PEND?'open':'paste'}">${PEND?'Apri il tuo invito':'Ho un link d\'invito'}</button>`;return}
+ if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Metti mano alla birra</b><span class="s">Registrati con Google: ricevi subito ${coinT(WELCOME)}.</span></div></div><button class="btn p" data-w="${PEND?'open':'reg'}">${PEND?'Apri il tuo invito':'Registrati'}</button>${PEND?'':'<button class="btn s" data-w="paste">Ho un link d\'invito</button>'}`;return}
  const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
  w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Più grande è la modifica, più tappi costa.</span></div></div>
   ${home?`<button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
@@ -641,7 +639,7 @@ function renderWal(){const w=$('#wal'),M=MB(),home=VIEW!=='beer';   // inviti so
   <p>${M.coins<GIFTCAP?`🎁 Ogni giorno 1 tappo in regalo: il prossimo tra ${dur(M.next-Date.now()/1000)}`:`🎁 Quando ne hai meno di ${GIFTCAP}, ogni giorno ricevi 1 tappo in regalo`}</p>`+
   (home&&(fr.length||wait.length)?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.sp>=NEED?'ha già modificato':`ha usato ${m.sp} tappi su ${NEED}`}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
- if(a==='new')newInvite(b);else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
+ if(a==='new')newInvite(b);else if(a==='reg')enter();else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
 
 /* ===== pinta ===== */
 const bub=$('#bubbles');
@@ -705,10 +703,11 @@ function renderHist(){
  $('#more').hidden=showAll||H.length<=15;
 }
 function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
+const enter=()=>PEND?checkInvite():dlg(USER?'name':'start');
 function renderCta(){
  const b=$('#cta'),n=$('#ctaN'),M=MB(),t=Date.now()/1000;renderWal();
  if(!ready){b.disabled=true;b.textContent='Carico la birra…';n.textContent='';return}
- if(!M){b.disabled=true;b.textContent='Per modificarla serve un invito';n.textContent='';return}
+ if(!M){b.disabled=false;b.textContent='Registrati e modifica la ricetta';n.textContent=`È gratis e parti con ${coinT(WELCOME)}`;return}
  const rec=M.times.filter(x=>t-x<COOLDOWN);
  if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
  else if(M.coins<1){b.disabled=true;b.textContent='Hai finito i tappi';n.textContent=`Il prossimo arriva tra ${dur(M.next-t)}`}
@@ -724,7 +723,7 @@ function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.las
  $('#homeN').textContent=ready&&n?`${n.toLocaleString('it-IT')} ${n===1?'beerlover':'beerlovers'}`:'';
  $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU</span><span>${howMany(b.hist.length)}</span>${b.by?`<span>di ${esc(profName(b.by)||b.byName)}</span>`:''}</div></button>`}).join('');
  const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=`Crea una nuova birra · ${coinT(NEWBEER)}`;
- b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una serve prima un invito':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu il nome e la ricetta, poi la modificano tutti'}
+ b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una, prima registrati':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu il nome e la ricetta, poi la modificano tutti'}
 /* ===== pagina classifica ===== */
 let PER='now',FULL=false;const TOP=4;
 const monthOf=p=>{if(p==='all')return '';const [y,m]=dayOf(Date.now()/1000).split('-').map(Number);return p==='now'?`${y}-${String(m).padStart(2,'0')}`:m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}`};
@@ -755,8 +754,8 @@ const INFO={
 '#chi-siamo':`<h2>Chi siamo</h2><img class="byL" src="beerhub-quadrato.png" width="277" height="288" alt="Logo di BeerHub"><p>Siamo <b>BeerHub</b>, il podcast italiano sulla birra artigianale. Da diversi anni facciamo divulgazione birraia, da veri <b>birrai allo sbaraglio</b>.</p><p>Ora abbiamo lanciato <b>E-BEER</b>: qui la birra non si ascolta soltanto, si costruisce insieme.</p><p>Homebrewer, birrai o semplici appassionati: se ami la birra, qui c'è posto per la tua idea.</p>`,
 '#mission':`<h2>Progetto E-BEER</h2><p><b>Ricette di birra scritte dalla community, un'idea alla volta.</b></p><p>Ognuno può proporre una modifica: malti, luppoli, ammostamento, carbonazione. La ricetta è condivisa e cresce con il contributo di chi partecipa.</p><p>L'obiettivo: creare insieme la birra della community.</p>`,
 '#regolamento':`<h2>Regolamento</h2>
-<h3>Come si partecipa</h3><ul><li>Guardare le birre è libero.</li><li>Per modificarle serve l'invito di un amico. Ogni invito vale per una persona.</li><li>Si possono fare al massimo ${MAXDAY} modifiche al giorno in tutto.</li></ul>
-<h3>Come ricevi i tappi</h3><ul><li><b>Iscrizione:</b> ${WELCOME} tappi.</li><li><b>Regalo:</b> 1 tappo al giorno, finché ne hai meno di ${GIFTCAP}.</li><li><b>Amico invitato:</b> ${REWARD} tappi quando lui ne ha usati ${NEED}, per un massimo di ${WEEKMAX} amici premiati a settimana.</li></ul>
+<h3>Come si partecipa</h3><ul><li>Guardare le birre è libero.</li><li>Per modificarle basta registrarsi con Google, anche senza invito.</li><li>Puoi invitare i tuoi amici per ricevere tappi. Ogni link d'invito vale per una persona.</li><li>Si possono fare al massimo ${MAXDAY} modifiche al giorno in tutto.</li></ul>
+<h3>Come ricevi i tappi</h3><ul><li><b>Iscrizione:</b> ${WELCOME} tappi.</li><li><b>Regalo:</b> 1 tappo al giorno, finché ne hai meno di ${GIFTCAP}.</li><li><b>Amico invitato:</b> ${REWARD} tappi quando lui, entrato dal tuo link, ne ha usati ${NEED}, per un massimo di ${WEEKMAX} amici premiati a settimana.</li></ul>
 <h3>Quanto costa una modifica</h3><p>Più è grande, più tappi costa. Le quantità sono su 23 litri. Con 1 tappo cambi:</p><ul><li>100 g di malto base</li><li>50 g di malti caramellati, biscuit o zuccheri</li><li>25 g di malti tostati</li><li>5 g di luppolo</li><li>1 °C o 5 minuti di ammostamento</li><li>10 minuti di bollitura</li><li>1 °C o 2 giorni di fermentazione</li><li>3 °C o 3 giorni di maturazione</li><li>0,1 volumi di CO₂</li></ul><p style="margin-top:12px">Cambiare lievito costa ${C_YEAST} tappi. Il massimo per volta è 1 kg di malto o 60 g di luppolo, in più o in meno.</p>
 <h3>Creare una birra nuova</h3><p>Costa ${NEWBEER} tappi. Scegli tu il nome e tutta la ricetta di partenza, poi la birra resta in archivio e la modificano tutti.</p>
 <h3>Classifica</h3><p>Partecipare dà punti, e ogni mese la classifica riparte da zero. I punti non si spendono e non tolgono tappi. Si guadagnano così:</p><ul>${Object.values(PT).map(v=>`<li><b>${v[0]}:</b> ${v[1]} ${v[1]===1?'punto':'punti'} ${v[2]}.</li>`).join('')}</ul><p style="margin-top:12px">Gli amici valgono solo se usano davvero l'app, con lo stesso limite di ${WEEKMAX} a settimana dei tappi.</p>
@@ -807,7 +806,7 @@ function checkDraft(){const D=draft(),R={v:BASE.v,m:D.m,h:D.h,y:D.y,x:D.x};
  const k=PK.find(k=>!okP(k,D.x[k],D.y));if(k){const q=PROC[k],[a,b]=tRange(k,D.y);return [R,`${q[0]}: ${hasT(k)?`tra ${a} e ${b} °C, `:''}da ${num(q[4],1)} a ${num(q[5],1)} ${q[7]}${q[6]>1?` a passi di ${q[6]}`:''}.`]}
  return [R,guard(R)||'']}
 function newSum(){const [R,err]=checkDraft(),c=calc(R),M=MB(),D=draft(),full=M&&M.times.filter(x=>Date.now()/1000-x<COOLDOWN).length>=MAXDAY;
- const msg=err||(!M?'Per creare una birra serve un invito.':M.coins<NEWBEER?`Servono ${coinT(NEWBEER)}, tu ne hai ${M.coins}.`:full?'Per oggi hai finito le modifiche: potrai pubblicarla domani. La bozza resta salvata.':!cleanBeer(D.name)?'Dai un nome alla birra.':'');
+ const msg=err||(!M?'Per creare una birra, prima registrati.':M.coins<NEWBEER?`Servono ${coinT(NEWBEER)}, tu ne hai ${M.coins}.`:full?'Per oggi hai finito le modifiche: potrai pubblicarla domani. La bozza resta salvata.':!cleanBeer(D.name)?'Dai un nome alla birra.':'');
  $('#nSum').innerHTML=`<div class="t">${pintSvg(srmHex(c.srm||1))}<div><b>${esc(styleOf(R))}</b><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU · ${Math.round(c.ebc)} EBC · ${it(c.og,3)}</span></div></div>${msg?`<div class="warn">${esc(msg)}</div>`:''}<button class="btn p" id="nGo" ${msg||sending?'disabled':''}>${sending?'Pubblico…':`Pubblica la birra · ${coinT(NEWBEER)}`}</button>`}
 $('#vNew').addEventListener('input',e=>{const D=draft();
  if(e.target.id==='nName')D.name=e.target.value;
@@ -870,7 +869,7 @@ function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
  if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
  const M=MB(),c=op&&M?price(M,op,Date.now()/1000,STATE.R):op?costOf(op,STATE.R):0;
- if(op&&!msg){if(!M)msg='Per modificare la ricetta serve un invito.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica.`}
+ if(op&&!msg){if(!M)msg='Per modificare la ricetta, prima registrati.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica.`}
  $('#price').innerHTML=op&&c!==null?`<span>${c<=3?'Ritocco':c<=8?'Modifica media':'Modifica incisiva'}</span><b>${COIN} ${coinT(c)}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
  $('#confirm').disabled=!op||!N||!!msg;
@@ -879,7 +878,7 @@ function preview(){
 }
 function openEd(){editing=true;ed.d=0;ed.hd=0;ed.pt=0;ed.pd=0;ed.y=null;$('#ed').hidden=false;renderEd();renderCta();$('#ed').scrollIntoView({behavior:'smooth',block:'start'})}
 function closeEd(){editing=false;$('#ed').hidden=true;$('#hero').classList.remove('preview');show(STATE.R);renderCta()}
-$('#cta').onclick=openEd;$('#cancel').onclick=closeEd;
+$('#cta').onclick=()=>MB()?openEd():enter();$('#cancel').onclick=closeEd;
 $('#seg').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;ed.t=b.dataset.t;ed.d=0;ed.hd=0;ed.y=null;ed.pt=0;ed.pd=0;if(PTAB[ed.t]&&!PTAB[ed.t].includes(ed.pk))ed.pk=ed.t==='mash'?'sac':PTAB[ed.t][0];renderEd()};
 $('#ed').addEventListener('change',e=>{if(e.target.id==='mk'){ed.k=e.target.value;ed.d=0;renderEd()}if(e.target.id==='hk'){ed.ht=e.target.value;ed.hd=0;renderEd()}});
 $('#ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
@@ -913,7 +912,7 @@ if(!full)full=Date.now();
 let ready=false;
 function addEv(e){if(e&&e.id&&e.created_at){EVENTS.set(e.id,e);replay();cacheSave()}}
 function hashInvite(){const h=location.hash;if(!/^#[iv]=/.test(h))return;const ok=takeInvite(h);history.replaceState(null,'',location.pathname+location.search);
- if(!ok)toast('Questo invito è di una versione vecchia: chiedine uno nuovo');else checkInvite()}
+ if(!ok)toast('Questo invito è di una versione vecchia, ma puoi registrarti lo stesso');else checkInvite()}
 replay();hashInvite();window.addEventListener('hashchange',()=>{moved=true;hashInvite();route()});window.addEventListener('popstate',route);route();
 const live=(on,t)=>{$('#live').classList.toggle('on',on);$('#liveT').textContent=t};
 import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
