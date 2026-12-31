@@ -184,9 +184,21 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 .lvl{height:10px;border-radius:999px;background:#2c2118;overflow:hidden}.lvl i{display:block;height:100%;background:var(--amb);border-radius:999px}
 .rkh{display:flex;width:100%;align-items:center;gap:12px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:16px}
 .rkh div{flex:1;min-width:0}.rkh b{display:block;font-size:17px}.rkh span{display:block;color:var(--mut);font-size:14px}.rkh svg{flex:none;color:var(--amb)}
+.hop{position:fixed;right:max(10px,calc(50vw - 360px));bottom:calc(10px + env(safe-area-inset-bottom));z-index:15;display:flex;align-items:flex-end;gap:12px;width:min(350px,calc(100vw - 20px));pointer-events:none;animation:hopIn .45s ease-out}
+.hop[hidden]{display:none}
+.hop>div{flex:1;min-width:0;position:relative;pointer-events:auto;background:var(--ink);color:#1a1108;border-radius:18px;padding:12px 14px 14px;margin-bottom:26px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.hop>div::after{content:"";position:absolute;right:-9px;bottom:18px;border:solid transparent;border-width:8px 0 8px 10px;border-left-color:var(--ink)}
+.hop p{margin:0 30px 10px 0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+.hop .hx{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:#6b5540;font-size:24px;line-height:1}
+.hop .hg{border:0;border-radius:12px;background:var(--amb);color:#2a1700;font-weight:700;padding:11px 14px;font-size:15px}
+.hop>svg{flex:none;width:84px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.hop .arm{transform-origin:78px 62px;animation:wave 1s ease-in-out 4 alternate}
+body.hopOn{padding-bottom:calc(210px + env(safe-area-inset-bottom))}
+@keyframes hopIn{from{transform:translateY(120%)}to{transform:none}}
+@keyframes wave{from{transform:rotate(-8deg)}to{transform:rotate(16deg)}}
 @keyframes up{from{transform:translateY(0);opacity:0}15%{opacity:.8}to{transform:translateY(-190px);opacity:0}}
 .bub{animation:up linear infinite}
-@media (prefers-reduced-motion:reduce){.bub{animation:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){.bub{animation:none;opacity:0}.hop,.hop .arm{animation:none}}
 </style>
 </head>
 <body>
@@ -196,6 +208,7 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 <div class="acc" id="acc"></div></header>
 <div class="dlg" id="dlgLogin" hidden><div class="box" id="lgBox"></div></div>
 
+<aside class="hop" id="hop" hidden aria-label="Il consiglio di Luppolino" data-enl="Luppolino's tip"><div><p id="hopT"></p><button class="hg" id="hopGo" type="button"></button><button class="hx" id="hopX" type="button" aria-label="Ignora il consiglio" data-enl="Dismiss the tip">×</button></div><svg viewBox="0 0 100 128" aria-hidden="true"><g fill="none" stroke="#5c8a2b" stroke-width="5" stroke-linecap="round"><path d="M42 98V117H35M58 98V117H65"/><path d="M22 66Q10 72 9 84"/><path class="arm" d="M78 62Q92 56 92 40"/></g><g stroke="#4f7a24" stroke-width="1.6" stroke-linejoin="round"><path d="M38 80Q37 96 50 104Q63 96 62 80Q50 72 38 80Z" fill="#6f9f35"/><path d="M28 70Q27 86 40 94Q53 86 52 70Q40 62 28 70Z" fill="#7bad3c"/><path d="M48 70Q47 86 60 94Q73 86 72 70Q60 62 48 70Z" fill="#7bad3c"/><path d="M20 59Q19 75 32 83Q45 75 44 59Q32 51 20 59Z" fill="#86b944"/><path d="M38 59Q37 75 50 83Q63 75 62 59Q50 51 38 59Z" fill="#86b944"/><path d="M56 59Q55 75 68 83Q81 75 80 59Q68 51 56 59Z" fill="#86b944"/><path d="M15 47Q14 63 27 71Q40 63 39 47Q27 39 15 47Z" fill="#7bad3c"/><path d="M30 47Q29 63 42 71Q55 63 54 47Q42 39 30 47Z" fill="#7bad3c"/><path d="M46 47Q45 63 58 71Q71 63 70 47Q58 39 46 47Z" fill="#7bad3c"/><path d="M61 47Q60 63 73 71Q86 63 85 47Q73 39 61 47Z" fill="#7bad3c"/><path d="M17 35Q16 51 29 59Q42 51 41 35Q29 27 17 35Z" fill="#8fc34b"/><path d="M38 35Q37 51 50 59Q63 51 62 35Q50 27 38 35Z" fill="#8fc34b"/><path d="M59 35Q58 51 71 59Q84 51 83 35Q71 27 59 35Z" fill="#8fc34b"/><path d="M25 24Q24 40 37 48Q50 40 49 24Q37 16 25 24Z" fill="#9bcf57"/><path d="M51 24Q50 40 63 48Q76 40 75 24Q63 16 51 24Z" fill="#9bcf57"/><path d="M50 22Q30 26 20 12Q38 4 50 22Z" fill="#5c9a34"/><path d="M50 22Q70 26 80 12Q62 4 50 22Z" fill="#5c9a34"/></g><path d="M50 23Q49 12 54 4" fill="none" stroke="#5c8a2b" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="52" r="7.500" fill="#fff"/><circle cx="60" cy="52" r="7.500" fill="#fff"/><circle cx="41.500" cy="53" r="3.600" fill="#1a1108"/><circle cx="58.500" cy="53" r="3.600" fill="#1a1108"/><path d="M39 66Q50 78 61 66Z" fill="#3a1d0c" stroke="#3a1d0c" stroke-width="2" stroke-linejoin="round"/></svg></aside>
 <main class="wrap">
 <div id="vHome">
 <h2 data-en="The beers &lt;small id=&quot;homeN&quot;&gt;&lt;/small&gt;">Le birre <small id="homeN"></small></h2>
@@ -680,12 +693,13 @@ const it=(n,d)=>n.toFixed(d).replace('.',DEC);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LBL={og:TR('Densità',"Gravity"),ibu:TR('Amaro',"Bitterness"),srm:TR('Colore',"Colour"),abv:TR('Alcol',"Alcohol")};
 function diff(el,v,base,d,suf){if(base==null||Math.abs(v-base)<Math.pow(10,-d)/2){el.textContent='';return}const x=v-base;el.className=x>0?'up':'dn';el.textContent=(x>0?'+':'−')+it(Math.abs(x),d)+suf}
+const whyOf=near=>{const n=near.s;return near.bad.map(([k,d])=>k==='y'?TR('serve un lievito ',"needs this yeast: ")+n[5].map(k=>YEAST[k][0]).join(TR(' o '," or ")):({og:{low:TR('più corpo',"more body"),high:TR('meno corpo',"less body")},ibu:{low:TR('più amaro',"more bitterness"),high:TR('meno amaro',"less bitterness")},srm:{low:TR('più scura',"darker"),high:TR('più chiara',"paler")},abv:{low:TR('più alcol',"more alcohol"),high:TR('meno alcol',"less alcohol")}}[k][d]))};
 function show(R,baseC){
  const c=calc(R);drawPint(c,R);const {best,near}=matchStyle(c,R);
  const sEl=$('#style');
  if(best){sEl.textContent=best[0];sEl.classList.remove('none');$('#sdesc').textContent=best[6];$('#hint').textContent=''}
  else{sEl.textContent=TR('Nessuno stile',"No style");sEl.classList.add('none');$('#sdesc').textContent=TR('Questa combinazione non rientra in nessuno stile classico.',"This combination doesn't fit any classic style.");
-  const n=near.s,why=near.bad.map(([k,d])=>k==='y'?TR('serve un lievito ',"needs this yeast: ")+n[5].map(k=>YEAST[k][0]).join(TR(' o '," or ")):({og:{low:TR('più corpo',"more body"),high:TR('meno corpo',"less body")},ibu:{low:TR('più amaro',"more bitterness"),high:TR('meno amaro',"less bitterness")},srm:{low:TR('più scura',"darker"),high:TR('più chiara',"paler")},abv:{low:TR('più alcol',"more alcohol"),high:TR('meno alcol',"less alcohol")}}[k][d])).slice(0,3);
+  const n=near.s,why=whyOf(near).slice(0,3);
   $('#hint').textContent=TR(`Più vicina: ${n[0]} — ${why.join(', ')}`,`Closest: ${n[0]} — ${why.join(', ')}`)}
  $('#abv').textContent=it(c.abv,1)+'%';
  $('#ebc').innerHTML=`<span class="sw" style="background:${srmHex(c.srm)}"></span>${Math.round(c.ebc)}`;
@@ -742,6 +756,20 @@ function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.las
  $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU</span><span>${howMany(b.hist.length)}</span>${b.by?TR(`<span>di ${esc(profName(b.by)||b.byName)}</span>`,`<span>by ${esc(profName(b.by)||b.byName)}</span>`):''}</div></button>`}).join('');
  const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=TR(`Crea una nuova birra · ${coinT(NEWBEER)}`,`Create a new beer · ${coinT(NEWBEER)}`);
  b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?TR('Per crearne una, prima registrati',"Sign up first to create one"):M.coins<NEWBEER?TR(`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`,`You have ${M.coins} and need ${NEWBEER-M.coins} more: invite a friend and get ${REWARD}`):TR('Scegli tu il nome e la ricetta, poi la modificano tutti',"You choose the name and recipe, then everyone edits it")}
+/* ===== Luppolino: un consiglio nella pagina iniziale =====
+   prima le birre senza stile, poi quella con meno modifiche; con la x torna il giorno dopo */
+let hopB='',hopEd=false,hopOff=ls.get('hop')===dayOf(Date.now()/1000);const hopN=Math.random();
+function renderHop(){const el=$('#hop'),B=[...STATE.beers.values()],on=ready&&authKnown&&VIEW==='home'&&!hopOff&&B.length>0;
+ el.hidden=!on;document.body.classList.toggle('hopOn',on);if(!on)return;
+ const M=MB(),lost=B.filter(b=>!matchStyle(calc(b.R),b.R).best),b=lost.length?lost[Math.floor(hopN*lost.length)]:B.reduce((a,x)=>x.hist.length<a.hist.length?x:a);
+ const nm=b.id===FIRST?b.name:TR(`birra “${b.name}”`,`“${b.name}”`);hopB=b.id;let t;
+ if(lost.length){const n=matchStyle(calc(b.R),b.R).near,w=whyOf(n).slice(0,3).join(', ');
+  t=TR(`La ${nm} non rientra in nessuno stile! Tu che sei esperto, fai una modifica e aggiustala. Lo stile più vicino è ${n.s[0]}: ${w}.`,`${nm} doesn't fit any style! You're the expert: make an edit and fix it. The closest style is ${n.s[0]}: ${w}.`)}
+ else t=TR(`La ${nm} per ora è una ${styleOf(b.R)}. Tu cosa cambieresti? Dalle il tuo tocco!`,`${nm} is a ${styleOf(b.R)} for now. What would you change? Add your own touch!`);
+ if($('#hopT').textContent!==t)$('#hopT').textContent=t;
+ $('#hopGo').textContent=!M?TR('Guarda la birra',"See the beer"):lost.length?TR('Aggiusta la birra',"Fix the beer"):TR('Modifica la birra',"Edit the beer")}
+$('#hopX').onclick=()=>{hopOff=true;ls.set('hop',dayOf(Date.now()/1000));renderHop()};
+$('#hopGo').onclick=()=>{hopEd=!!MB();go('#b='+hopB)};
 /* ===== pagina classifica ===== */
 let PER='now',FULL=false;const TOP=4;
 const monthOf=p=>{if(p==='all')return '';const [y,m]=dayOf(Date.now()/1000).split('-').map(Number);return p==='now'?`${y}-${String(m).padStart(2,'0')}`:m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}`};
@@ -809,7 +837,9 @@ function route(){const m=location.hash.match(/^#b=(\w{1,40})$/),was=VIEW+CUR;
  else VIEW='home';
  if(VIEW!=='beer')CUR=FIRST;
  pick();showAll=FULL=false;$('#vHome').hidden=VIEW!=='home';$('#vBeer').hidden=VIEW!=='beer';$('#vNew').hidden=VIEW!=='new';$('#vRank').hidden=VIEW!=='rank';$('#vInfo').hidden=!VIEW.startsWith('info');
- $(VIEW==='beer'?'#walBeer':'#walHome').append($('#wal'));mini();if(VIEW==='new')renderNew();renderAll();if(was!==VIEW+CUR)window.scrollTo(0,0)}
+ $(VIEW==='beer'?'#walBeer':'#walHome').append($('#wal'));mini();if(VIEW==='new')renderNew();renderAll();if(was!==VIEW+CUR)window.scrollTo(0,0);
+ // il cambio di pagina chiama route due volte: l'editor si apre dopo
+ if(hopEd){hopEd=false;setTimeout(()=>{if(VIEW==='beer'&&!editing&&MB()&&!$('#cta').disabled)openEd()},80)}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-home]'))go('')});
 $('#beers').onclick=e=>{const b=e.target.closest('[data-b]');if(b)go('#b='+b.dataset.b)};
 $('#newBtn').onclick=()=>go('#nuova');
@@ -861,7 +891,7 @@ function renderVol(){document.querySelectorAll('.vol button').forEach(b=>{const 
  $('#volN').textContent=VOL===BASE.v?'':TR('Quantità in proporzione alla ricetta da 23 litri, con resa del 72%. In birrificio resa ed estrazione del luppolo sono spesso più alte: adatta malti e luppoli al tuo impianto.',"Amounts scaled up from the 23-litre recipe, at 72% efficiency. In a brewery, efficiency and hop extraction are often higher: adapt malts and hops to your system.")}
 document.querySelectorAll('.vol').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||+b.dataset.v===VOL)return;
  VOL=+b.dataset.v;ls.set('vol',VOL);renderVol();renderRecipe(STATE.R);renderHist();if(editing)renderEd()});
-function renderAll(){renderVol();renderCrew();renderHome();renderRank();if(VIEW==='new')newSum();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
+function renderAll(){renderVol();renderCrew();renderHome();renderHop();renderRank();if(VIEW==='new')newSum();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
 
 /* ===== editor della mossa ===== */
 let editing=false,ed={t:'malt',k:'crystal40',d:0,ht:'cascade',tm:10,hd:0,y:null,pk:'sac',pt:0,pd:0};
@@ -952,7 +982,7 @@ import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
 }).catch(()=>{live(false,TR('Senza connessione',"Offline"));window.addEventListener('online',()=>location.reload())});
 /* pulizia dei dati della vecchia versione */
 try{Object.keys(localStorage).filter(k=>/^bct?_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
-setInterval(()=>{replay();renderCta();renderHome();renderRank()},60000);
+setInterval(()=>{replay();renderCta();renderHome();renderHop();renderRank()},60000);
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
