@@ -4,7 +4,7 @@ const [A,U,F]=await Promise.all([import(V+'app.js'),import(V+'auth.js'),import(V
 // questa chiave identifica solo il progetto ed è pubblica: i permessi stanno nelle regole (firestore.rules)
 const app=A.initializeApp({apiKey:'AIzaSyCSo43lQalTdIYVYsC1JtrTB9Kj4lA8u2s',authDomain:'e-beer-85e71.firebaseapp.com',projectId:'e-beer-85e71',appId:'1:691357925920:web:ed7a111c8cf86b68a6b245'});
 const auth=U.getAuth(app),db=F.getFirestore(app);
-auth.languageCode='it';
+auth.languageCode=document.documentElement.lang||'it';
 let room='v1';
 const col=n=>F.collection(db,'rooms',room,n),ref=(n,id)=>F.doc(db,'rooms',room,n,id);
 const norm=d=>{const x=d.data();return {id:d.id,pubkey:x.u,created_at:x.at?x.at.toMillis()/1000:0,k:x.k,op:x.op||null,by:x.by||'',n:x.n||'',...(x.k==='new'?{name:x.name||'',r:x.r||''}:{})}};

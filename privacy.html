@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Privacy di E-BEER</title><link rel="icon" href="icon-192.png">
-<style>:root{color-scheme:dark}body{margin:0;background:#120d08;color:#f6ece0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:640px;margin:0 auto;padding:24px 18px 60px}h1{font-size:26px;margin:14px 0}h2{font-size:18px;margin:26px 0 6px;color:#ffcf7a}p,ul{margin:6px 0}ul{padding-left:20px}a{color:#ffcf7a}small{color:#b09a84}</style></head>
-<body><main><a href="./">← Torna alla birra</a>
+<style>:root{color-scheme:dark}body{margin:0;background:#120d08;color:#f6ece0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:640px;margin:0 auto;padding:24px 18px 60px}h1{font-size:26px;margin:14px 0}h2{font-size:18px;margin:26px 0 6px;color:#ffcf7a}p,ul{margin:6px 0}ul{padding-left:20px}a{color:#ffcf7a}small{color:#b09a84}[hidden]{display:none}#lb{float:right;font:inherit;font-weight:700;color:#ffcf7a;background:#1c1510;border:1px solid #33261a;border-radius:12px;padding:8px 14px;cursor:pointer}</style></head>
+<body><main><button id="lb" type="button"></button>
+<div id="it"><a href="./">← Torna alla birra</a>
 <h1>Privacy</h1><p><small>Aggiornata il 28 dicembre 2026</small></p>
-<h2>Chi gestisce i dati</h2><p>Francesco, creatore di E-BEER, un progetto di BeerHub. Per qualsiasi richiesta: <a id="m" href="#">email</a>.</p>
+<h2>Chi gestisce i dati</h2><p>Francesco, creatore di E-BEER, un progetto di BeerHub. Per qualsiasi richiesta: <a class="m" href="#">email</a>.</p>
 <h2>Se guardi soltanto</h2><p>Non serve un account. Come per ogni sito, chi ospita la pagina (GitHub) e il database (Google) riceve i dati tecnici della connessione, per esempio l'indirizzo IP.</p>
 <h2>Se accedi con Google</h2><ul>
 <li><b>Dati ricevuti da Google:</b> nome, email, immagine del profilo e un codice identificativo. Servono a riconoscerti quando torni. Non riceviamo la tua password e non leggiamo nient'altro del tuo account.</li>
@@ -11,7 +12,25 @@
 <li><b>Non mostrati agli altri utenti:</b> email, nome completo e immagine Google.</li></ul>
 <h2>Perché li usiamo</h2><p>Per far funzionare il gioco: account, inviti, tappi, limite di modifiche e classifica. Niente pubblicità, niente statistiche, niente vendita di dati.</p>
 <h2>Dove stanno</h2><p>Su Firebase, un servizio di Google. Il database con le modifiche è a Milano. Gli account di accesso sono gestiti da Google e possono essere trattati anche fuori dall'Unione Europea, secondo le <a href="https://firebase.google.com/support/privacy">condizioni di Firebase</a>.</p>
-<h2>Sul tuo telefono</h2><p>L'app salva una copia della ricetta, il tuo nome e l'accesso, così non devi rientrare ogni volta. Non usa cookie pubblicitari.</p>
+<h2>Sul tuo telefono</h2><p>L'app salva una copia della ricetta, il tuo nome, la lingua e l'accesso, così non devi rientrare ogni volta. Non usa cookie pubblicitari.</p>
 <h2>Per quanto tempo e i tuoi diritti</h2><p>I dati restano finché esiste l'account o il progetto. Puoi chiedere via email di vederli, correggerli o cancellarli: in quel caso togliamo l'account e il tuo nome dalla storia della birra. Puoi anche rivolgerti al <a href="https://www.garanteprivacy.it">Garante per la protezione dei dati personali</a>.</p>
 <h2>Età</h2><p>E-BEER parla di birra ed è pensata per maggiorenni.</p>
-</main><script>{const a=['francesco.punto','gmail.com'].join('@'),m=document.getElementById('m');m.href='mailto:'+a;m.textContent=a}</script></body></html>
+</div>
+<div id="en" lang="en" hidden><a href="./">← Back to the beer</a>
+<h1>Privacy</h1><p><small>Updated on 28 December 2026. Translation of the Italian version.</small></p>
+<h2>Who manages the data</h2><p>Francesco, creator of E-BEER, a BeerHub project. For any request: <a class="m" href="#">email</a>.</p>
+<h2>If you only browse</h2><p>You don't need an account. As with any website, the page host (GitHub) and the database (Google) receive the technical data of the connection, such as your IP address.</p>
+<h2>If you sign in with Google</h2><ul>
+<li><b>Data received from Google:</b> name, email, profile picture and an identification code. They are used to recognise you when you come back. We don't receive your password and we don't read anything else in your account.</li>
+<li><b>Visible to everyone:</b> the name you choose, your recipe edits with date and time, an internal code, the code of whoever invited you (if you joined with an invite) and your leaderboard position, calculated from edits, caps spent and friends invited.</li>
+<li><b>Not shown to other users:</b> email, full name and Google picture.</li></ul>
+<h2>Why we use them</h2><p>To make the game work: accounts, invites, caps, edit limits and leaderboard. No advertising, no analytics, no selling of data.</p>
+<h2>Where they are kept</h2><p>On Firebase, a Google service. The database with the edits is in Milan. Sign-in accounts are managed by Google and may also be processed outside the European Union, under the <a href="https://firebase.google.com/support/privacy">Firebase terms</a>.</p>
+<h2>On your phone</h2><p>The app saves a copy of the recipe, your name, your language and your sign-in, so you don't have to log in every time. It uses no advertising cookies.</p>
+<h2>How long, and your rights</h2><p>Data is kept as long as the account or the project exists. You can ask by email to see, correct or delete it: in that case we remove the account and your name from the beer's history. You can also contact the <a href="https://www.garanteprivacy.it">Italian Data Protection Authority</a>.</p>
+<h2>Age</h2><p>E-BEER is about beer and is meant for adults.</p></div>
+</main><script>{const a=['francesco.punto','gmail.com'].join('@'),$=i=>document.getElementById(i);document.querySelectorAll('.m').forEach(m=>{m.href='mailto:'+a;m.textContent=a});
+let l=null;try{l=localStorage.getItem('bg_lang')}catch(e){}
+if(l!=='it'&&l!=='en')l=/^it\b/i.test(navigator.language||'it')?'it':'en';
+const show=()=>{$('it').hidden=l!=='it';$('en').hidden=l!=='en';$('lb').textContent=l==='it'?'English':'Italiano';document.documentElement.lang=l;document.title=l==='it'?'Privacy di E-BEER':'E-BEER privacy'};
+$('lb').onclick=()=>{l=l==='it'?'en':'it';try{localStorage.setItem('bg_lang',l)}catch(e){}show()};show()}</script></body></html>

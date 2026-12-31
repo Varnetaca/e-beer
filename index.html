@@ -137,6 +137,8 @@ select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(
 .tabs2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 [hidden]{display:none!important}
 #menuBtn{position:absolute;right:12px;top:calc(3px + env(safe-area-inset-top));width:44px;height:41px;display:grid;place-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--amb2);padding:0;z-index:31}
+#langBtn{position:absolute;left:12px;top:calc(3px + env(safe-area-inset-top));height:41px;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;font-size:13px;font-weight:700;color:var(--mut)}
+#langBtn span{padding:5px 7px;border-radius:8px}#langBtn span.on{background:var(--amb);color:#2a1700}
 #topMenu{position:absolute;right:12px;top:calc(50px + env(safe-area-inset-top));z-index:31;min-width:190px;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 14px 34px rgba(0,0,0,.6);text-align:left}
 #topMenu a{display:block;padding:13px 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
 #topMenu a:active,#topMenu a:hover{background:var(--line)}
@@ -190,36 +192,36 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 <body>
 <div class="mini" id="mini" aria-hidden="true"><svg viewBox="0 0 120 160"><path d="M14 18 H106 L96 150 H24 Z" fill="#fff" opacity=".12"/><path id="miniBeer" d="M17 40 H103 L95 147 H25 Z"/><path d="M15 22 H105 L103 42 H17 Z" fill="#fff8ea"/></svg><b id="miniStyle">—</b><span id="miniAbv"></span></div>
 
-<header class="wrap"><button id="menuBtn" type="button" aria-label="Menù" aria-haspopup="true" aria-expanded="false" aria-controls="topMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="topMenu" hidden><a href="#classifica">Classifica</a><a href="#chi-siamo">Chi siamo</a><a href="#mission">Progetto E-BEER</a><a href="#regolamento">Regolamento</a><a href="privacy.html">Privacy</a></nav><h1>E-<span>BEER</span></h1><div id="testB" hidden style="color:#ff8a6b;font-size:12px;font-weight:700">MODALITÀ DI PROVA</div><p>La birra della community: ognuno aggiunge la sua idea</p><a class="by" href="#chi-siamo">Un progetto di <img src="beerhub.png" width="327" height="96" alt="BeerHub"></a><div class="live" id="live"><i></i><span id="liveT">Mi collego…</span></div>
+<header class="wrap"><button id="langBtn" type="button"><span>IT</span><span>EN</span></button><button id="menuBtn" type="button" aria-label="Menù" data-enl="Menu" aria-haspopup="true" aria-expanded="false" aria-controls="topMenu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav id="topMenu" hidden><a href="#classifica" data-en="Leaderboard">Classifica</a><a href="#chi-siamo" data-en="About us">Chi siamo</a><a href="#mission" data-en="The E-BEER project">Progetto E-BEER</a><a href="#regolamento" data-en="Rules">Regolamento</a><a href="privacy.html">Privacy</a></nav><h1>E-<span>BEER</span></h1><div id="testB" hidden style="color:#ff8a6b;font-size:12px;font-weight:700" data-en="TEST MODE">MODALITÀ DI PROVA</div><p data-en="The community beer: everyone adds their own idea">La birra della community: ognuno aggiunge la sua idea</p><a class="by" href="#chi-siamo"><span data-en="A project by">Un progetto di</span> <img src="beerhub.png" width="327" height="96" alt="BeerHub"></a><div class="live" id="live"><i></i><span id="liveT" data-en="Connecting…">Mi collego…</span></div>
 <div class="acc" id="acc"></div></header>
 <div class="dlg" id="dlgLogin" hidden><div class="box" id="lgBox"></div></div>
 
 <main class="wrap">
 <div id="vHome">
-<h2>Le birre <small id="homeN"></small></h2>
+<h2 data-en="The beers &lt;small id=&quot;homeN&quot;&gt;&lt;/small&gt;">Le birre <small id="homeN"></small></h2>
 <div class="beers" id="beers"></div>
-<button class="cta" id="newBtn" disabled>Crea una nuova birra</button>
+<button class="cta" id="newBtn" disabled data-en="Create a new beer">Crea una nuova birra</button>
 <p class="ctaN" id="newBtnN"></p>
 <div id="walHome"></div>
 <button class="rkh" id="rkHome" hidden></button>
 </div>
 <div id="vRank" hidden>
-<button class="back" data-home>‹ Tutte le birre</button>
-<h2 style="margin-top:8px;font-size:24px">Classifica</h2>
-<div class="per" id="per" role="group" aria-label="Periodo"><button data-p="now">Questo mese</button><button data-p="prev">Mese scorso</button><button data-p="all">Sempre</button></div>
+<button class="back" data-home data-en="‹ All beers">‹ Tutte le birre</button>
+<h2 style="margin-top:8px;font-size:24px" data-en="Leaderboard">Classifica</h2>
+<div class="per" id="per" role="group" aria-label="Periodo" data-enl="Period"><button data-p="now" data-en="This month">Questo mese</button><button data-p="prev" data-en="Last month">Mese scorso</button><button data-p="all" data-en="All time">Sempre</button></div>
 <div id="rank"></div>
 </div>
 <div id="vNew" hidden>
-<button class="back" data-home>‹ Tutte le birre</button>
+<button class="back" data-home data-en="‹ All beers">‹ Tutte le birre</button>
 <div id="nForm"></div>
 <div class="nsum" id="nSum"></div>
 </div>
 <div id="vBeer" hidden>
-<button class="back" data-home>‹ Tutte le birre</button>
+<button class="back" data-home data-en="‹ All beers">‹ Tutte le birre</button>
 <h2 class="bname" id="bname" style="display:block"></h2><p id="bby"></p>
 <section class="hero" id="hero" aria-live="polite">
-<span class="badge">ANTEPRIMA DELLA TUA MODIFICA</span>
-<svg id="pint" viewBox="0 0 240 320" role="img" aria-label="Pinta di birra">
+<span class="badge" data-en="PREVIEW OF YOUR EDIT">ANTEPRIMA DELLA TUA MODIFICA</span>
+<svg id="pint" viewBox="0 0 240 320" role="img" aria-label="Pinta di birra" data-enl="Pint of beer">
  <defs>
   <clipPath id="glassClip"><path d="M36 30 H204 L186 300 Q185 306 179 306 H61 Q55 306 54 300 Z"/></clipPath>
   <linearGradient id="beerG" x1="0" x2="1"><stop offset="0" id="bg0"/><stop offset=".45" id="bg1"/><stop offset="1" id="bg2"/></linearGradient>
@@ -243,45 +245,45 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 </section>
 
 <div class="stats">
- <div class="st"><b id="abv">–</b><span>Alcol</span><small id="dAbv"></small></div>
- <div class="st"><b id="ebc">–</b><span>Colore EBC</span><i id="cname"></i><small id="dEbc"></small></div>
- <div class="st"><b id="ibu">–</b><span>Amaro IBU</span><small id="dIbu"></small></div>
- <div class="st"><b id="og">–</b><span>Densità</span><i id="fg"></i></div>
+ <div class="st"><b id="abv">–</b><span data-en="Alcohol">Alcol</span><small id="dAbv"></small></div>
+ <div class="st"><b id="ebc">–</b><span data-en="Colour EBC">Colore EBC</span><i id="cname"></i><small id="dEbc"></small></div>
+ <div class="st"><b id="ibu">–</b><span data-en="Bitter IBU">Amaro IBU</span><small id="dIbu"></small></div>
+ <div class="st"><b id="og">–</b><span data-en="Gravity">Densità</span><i id="fg"></i></div>
 </div>
 <div class="bars" id="bars" hidden></div>
 
 
 <div id="walBeer"><section class="wal" id="wal" hidden></section></div>
 
-<button class="cta" id="cta" disabled>Modifica la ricetta</button>
+<button class="cta" id="cta" disabled data-en="Edit the recipe">Modifica la ricetta</button>
 <p class="ctaN" id="ctaN"></p>
 
 <section class="ed" id="ed" hidden>
- <h3>La tua modifica</h3>
- <p>Cambia <b>una cosa alla volta</b>: un ingrediente o un passaggio. Più è grande, più tappi costa: <span id="edLim"></span>.</p>
- <div class="seg" id="seg"><button data-t="malt" class="on">Malto</button><button data-t="hop">Luppolo</button><button data-t="yeast">Lievito</button><button data-t="mash">Ammostamento</button><button data-t="ferm">Fermentazione</button><button data-t="co2">Carbonazione</button></div>
+ <h3 data-en="Your edit">La tua modifica</h3>
+ <p data-en="Change &lt;b&gt;one thing at a time&lt;/b&gt;: an ingredient or a step. The bigger it is, the more caps it costs: &lt;span id=&quot;edLim&quot;&gt;&lt;/span&gt;.">Cambia <b>una cosa alla volta</b>: un ingrediente o un passaggio. Più è grande, più tappi costa: <span id="edLim"></span>.</p>
+ <div class="seg" id="seg"><button data-t="malt" class="on" data-en="Malt">Malto</button><button data-t="hop" data-en="Hops">Luppolo</button><button data-t="yeast" data-en="Yeast">Lievito</button><button data-t="mash" data-en="Mash">Ammostamento</button><button data-t="ferm" data-en="Fermentation">Fermentazione</button><button data-t="co2" data-en="Carbonation">Carbonazione</button></div>
  <div id="edBody"></div>
  <div class="price" id="price"></div>
  <div class="warn" id="warn" hidden></div>
- <div class="two"><button class="btn s" id="cancel">Annulla</button><button class="btn p" id="confirm" disabled>Conferma la mia modifica</button></div>
+ <div class="two"><button class="btn s" id="cancel" data-en="Cancel">Annulla</button><button class="btn p" id="confirm" disabled data-en="Confirm my edit">Conferma la mia modifica</button></div>
 </section>
 
-<h2>La ricetta di oggi <small class="volT">per 23 litri</small></h2>
-<div class="vol big" role="group" aria-label="Quantità della cotta"><button data-v="23">23 litri<small>homebrewer</small></button><button data-v="1000">1000 litri<small>birrificio</small></button></div>
+<h2 data-en="Today&#x27;s recipe &lt;small class=&quot;volT&quot;&gt;for 23 litres&lt;/small&gt;">La ricetta di oggi <small class="volT">per 23 litri</small></h2>
+<div class="vol big" role="group" aria-label="Quantità della cotta" data-enl="Batch size"><button data-v="23" data-en="23 litres&lt;small&gt;homebrewer&lt;/small&gt;">23 litri<small>homebrewer</small></button><button data-v="1000" data-en="1000 litres&lt;small&gt;brewery&lt;/small&gt;">1000 litri<small>birrificio</small></button></div>
 <div class="list" id="recipe"></div>
 <p class="volN" id="volN"></p>
 
-<h2>Il procedimento</h2>
+<h2 data-en="The process">Il procedimento</h2>
 <div class="list" id="proc"></div>
 <p class="volN" id="procN"></p>
 
-<h2>Come è nata <small id="histN"></small></h2>
+<h2 data-en="How it came about &lt;small id=&quot;histN&quot;&gt;&lt;/small&gt;">Come è nata <small id="histN"></small></h2>
 <div class="hist" id="hist"></div>
-<button class="more" id="more" hidden>Mostra tutta la storia</button>
+<button class="more" id="more" hidden data-en="Show the full history">Mostra tutta la storia</button>
 
 </div>
 <div id="vInfo" hidden>
-<button class="back" id="infoBack">‹ Indietro</button>
+<button class="back" id="infoBack" data-en="‹ Back">‹ Indietro</button>
 <div id="infoB" class="info"></div>
 </div>
 </main>
@@ -292,11 +294,27 @@ details.nf>summary{font-weight:700;font-size:18px;padding:12px 0;cursor:pointer}
 const $=s=>document.querySelector(s);
 /* ===== ingredienti ===== */
 // malti: nome, colore °Lovibond, PPG (punti di densità per libbra per gallone), sugar=resa piena
+/* ===== lingua: TR(italiano, inglese) =====
+   vale ?lang=en nel link, poi la scelta fatta col tasto, poi la lingua del telefono.
+   Nel database finiscono solo codici, mai testi tradotti: la birra è la stessa nelle due lingue */
+const LANGS=['it','en'],LQ=new URLSearchParams(location.search).get('lang');
+let LANG=LANGS.includes(LQ)?LQ:null;
+try{if(LANG)localStorage.setItem('bg_lang',LANG);else LANG=localStorage.getItem('bg_lang')}catch(e){}
+if(!LANGS.includes(LANG))LANG=/^it\b/i.test(navigator.language||'it')?'it':'en';
+const EN=LANG==='en',TR=(it,en)=>EN?en:it,LOC=EN?'en-GB':'it-IT',DEC=EN?'.':',';
+document.documentElement.lang=LANG;
+if(EN){document.querySelectorAll('[data-en]').forEach(e=>e.innerHTML=e.dataset.en);document.querySelectorAll('[data-enl]').forEach(e=>e.setAttribute('aria-label',e.dataset.enl))}
+document.querySelectorAll('#langBtn span').forEach(e=>e.classList.toggle('on',e.textContent.toLowerCase()===LANG));
+$('#langBtn').setAttribute('aria-label',TR('Switch to English','Passa all\'italiano'));
+$('#langBtn').onclick=()=>{const n=EN?'it':'en',u=new URL(location.href);let ok=true;try{localStorage.setItem('bg_lang',n)}catch(e){ok=false}
+ if(ok&&!u.searchParams.has('lang'))return location.reload();
+ if(ok)u.searchParams.delete('lang');else u.searchParams.set('lang',n);
+ location.replace(u)};
 const MALTS={
- pils:['Pils',1.8,37],pale:['Pale Ale',3,37],vienna:['Vienna',3.5,35],monaco:['Monaco',9,35],frumento:['Frumento',2,38],
- avena:['Fiocchi d\'avena',1,33],carapils:['Carapils',1.5,33],crystal40:['Crystal 40',40,34],crystal120:['Crystal 120',120,33],
- biscuit:['Biscuit',25,35],choc:['Cioccolato',350,28],roast:['Orzo tostato',500,25],black:['Black Patent',525,25],
- candi:['Zucchero candito',1,46,1],candiDark:['Candito scuro',80,32,1],miele:['Miele',2,35,1]
+ pils:['Pils',1.8,37],pale:['Pale Ale',3,37],vienna:['Vienna',3.5,35],monaco:[TR('Monaco',"Munich"),9,35],frumento:[TR('Frumento',"Wheat"),2,38],
+ avena:[TR('Fiocchi d\'avena',"Flaked oats"),1,33],carapils:['Carapils',1.5,33],crystal40:['Crystal 40',40,34],crystal120:['Crystal 120',120,33],
+ biscuit:['Biscuit',25,35],choc:[TR('Cioccolato',"Chocolate"),350,28],roast:[TR('Orzo tostato',"Roasted barley"),500,25],black:['Black Patent',525,25],
+ candi:[TR('Zucchero candito',"Candi sugar"),1,46,1],candiDark:[TR('Candito scuro',"Dark candi sugar"),80,32,1],miele:[TR('Miele',"Honey"),2,35,1]
 };
 // luppoli: nome, alfa acidi %
 const HOPS={saaz:['Saaz',3.5],hallertau:['Hallertau',4],tettnang:['Tettnang',4.5],ekg:['East Kent Goldings',5],fuggle:['Fuggle',4.5],
@@ -304,41 +322,41 @@ const HOPS={saaz:['Saaz',3.5],hallertau:['Hallertau',4],tettnang:['Tettnang',4.5
  mosaic:['Mosaic',12],simcoe:['Simcoe',13],magnum:['Magnum',13],nelson:['Nelson Sauvin',12]};
 // lieviti: nome, attenuazione, famiglia, descrizione
 const YEAST={
- us:['Ale americano',.77,'ale','pulito, fa risaltare il luppolo'],
- en:['Ale inglese',.72,'ale','fruttato, lascia corpo'],
- lager:['Lager',.80,'lager','fermenta a freddo, molto pulito'],
- weizen:['Weizen',.75,'weizen','banana e chiodi di garofano'],
- belga:['Belga',.80,'belga','speziato e fruttato'],
- saison:['Saison',.88,'saison','secco e pepato']
+ us:[TR('Ale americano',"American ale"),.77,'ale',TR('pulito, fa risaltare il luppolo',"clean, lets the hops shine")],
+ en:[TR('Ale inglese',"English ale"),.72,'ale',TR('fruttato, lascia corpo',"fruity, leaves some body")],
+ lager:['Lager',.80,'lager',TR('fermenta a freddo, molto pulito',"ferments cold, very clean")],
+ weizen:['Weizen',.75,'weizen',TR('banana e chiodi di garofano',"banana and clove")],
+ belga:[TR('Belga',"Belgian"),.80,'belga',TR('speziato e fruttato',"spicy and fruity")],
+ saison:['Saison',.88,'saison',TR('secco e pepato',"dry and peppery")]
 };
 /* ===== stili (range BJCP semplificati) ===== */
 // og, ibu, srm, abv, lieviti ammessi, descrizione
 const STYLES=[
- ['Pils tedesca',[1.044,1.050],[22,40],[2,5],[4.4,5.2],['lager'],'Chiara, secca e luppolata: la lager amara per eccellenza.'],
- ['Helles',[1.044,1.050],[16,22],[3,5],[4.7,5.4],['lager'],'Lager bavarese dorata, maltata e morbida.'],
- ['Lager chiara',[1.040,1.050],[8,18],[2,4],[4.2,5.3],['lager'],'Leggera, limpida e dissetante.'],
- ['Märzen',[1.054,1.060],[18,24],[8,17],[5.6,6.3],['lager'],'Lager ambrata dell\'Oktoberfest, tostata e piena.'],
- ['Dunkel',[1.048,1.056],[18,28],[14,28],[4.5,5.6],['lager'],'Lager scura di Monaco, pane tostato e cacao leggero.'],
- ['Weissbier',[1.044,1.053],[8,15],[2,6],[4.3,5.6],['weizen'],'Birra di frumento bavarese: banana, chiodi di garofano, tanta schiuma.'],
- ['Dunkles Weissbier',[1.044,1.057],[10,18],[14,23],[4.3,5.6],['weizen'],'Weizen scura, con note di caramello e pane.'],
- ['Blanche',[1.044,1.052],[8,20],[2,4],[4.5,5.5],['belga','weizen'],'Birra di frumento belga, chiara e velata.'],
- ['Blonde Ale',[1.038,1.054],[15,28],[3,6],[3.8,5.5],['us','en'],'Ale chiara e beverina, poco amara.'],
- ['American Pale Ale',[1.045,1.060],[30,50],[5,10],[4.5,6.2],['us'],'Luppolo americano agrumato su base maltata leggera.'],
- ['Bitter inglese',[1.040,1.048],[25,40],[8,16],[3.8,4.6],['en'],'Ambrata, amara e leggera: la birra da pub.'],
- ['American Amber',[1.045,1.060],[25,40],[10,17],[4.5,6.2],['us'],'Ambrata, caramellata e luppolata.'],
- ['English IPA',[1.050,1.070],[40,60],[6,14],[5.0,7.5],['en'],'IPA all\'inglese: amara, terrosa, più maltata.'],
- ['American IPA',[1.056,1.070],[40,70],[6,14],[5.5,7.5],['us'],'Tanto luppolo: agrumi, resina, amaro deciso.'],
- ['Double IPA',[1.065,1.085],[60,120],[6,14],[7.5,10],['us'],'IPA potenziata: più alcol, più luppolo.'],
- ['Brown Ale',[1.045,1.060],[20,30],[18,35],[4.3,6.2],['us','en'],'Scura ma non nera: nocciola, caramello, cacao.'],
- ['Porter',[1.040,1.052],[18,35],[20,30],[4.0,5.4],['us','en'],'Scura e morbida, cioccolato e tostato.'],
- ['Stout irlandese',[1.036,1.044],[25,45],[25,40],[4.0,4.5],['us','en'],'Nera, secca e tostata, con schiuma cremosa.'],
- ['Imperial Stout',[1.075,1.115],[50,90],[30,40],[8,12],['us','en'],'Nera e potente: caffè, cioccolato, frutta scura.'],
- ['Barley Wine',[1.080,1.120],[35,70],[8,22],[8,12],['us','en'],'Fortissima e maltata, da meditazione.'],
- ['Belgian Blonde',[1.062,1.075],[15,30],[4,6],[6.0,7.5],['belga'],'Dorata e morbida, con il carattere speziato del lievito belga.'],
- ['Dubbel',[1.062,1.075],[15,25],[10,17],[6.0,7.6],['belga'],'Ambrata scura d\'abbazia, frutta secca e caramello.'],
- ['Tripel',[1.075,1.085],[20,40],[4.5,7],[7.5,9.5],['belga'],'Chiara ma forte, secca e speziata.'],
- ['Belgian Strong Dark',[1.075,1.110],[20,35],[12,22],[8,12],['belga'],'Quadrupel: scura, ricca, prugna e uvetta.'],
- ['Saison',[1.048,1.065],[20,35],[5,14],[5.0,7.0],['saison'],'Birra di fattoria belga, secca, pepata e frizzante.']
+ [TR('Pils tedesca',"German Pils"),[1.044,1.050],[22,40],[2,5],[4.4,5.2],['lager'],TR('Chiara, secca e luppolata: la lager amara per eccellenza.',"Pale, dry and hoppy: the classic bitter lager.")],
+ ['Helles',[1.044,1.050],[16,22],[3,5],[4.7,5.4],['lager'],TR('Lager bavarese dorata, maltata e morbida.',"Golden Bavarian lager, malty and smooth.")],
+ [TR('Lager chiara',"Pale Lager"),[1.040,1.050],[8,18],[2,4],[4.2,5.3],['lager'],TR('Leggera, limpida e dissetante.',"Light, clear and refreshing.")],
+ ['Märzen',[1.054,1.060],[18,24],[8,17],[5.6,6.3],['lager'],TR('Lager ambrata dell\'Oktoberfest, tostata e piena.',"Amber Oktoberfest lager, toasty and full.")],
+ ['Dunkel',[1.048,1.056],[18,28],[14,28],[4.5,5.6],['lager'],TR('Lager scura di Monaco, pane tostato e cacao leggero.',"Dark Munich lager, toasted bread and a hint of cocoa.")],
+ ['Weissbier',[1.044,1.053],[8,15],[2,6],[4.3,5.6],['weizen'],TR('Birra di frumento bavarese: banana, chiodi di garofano, tanta schiuma.',"Bavarian wheat beer: banana, clove and plenty of foam.")],
+ ['Dunkles Weissbier',[1.044,1.057],[10,18],[14,23],[4.3,5.6],['weizen'],TR('Weizen scura, con note di caramello e pane.',"Dark wheat beer with notes of caramel and bread.")],
+ [TR('Blanche',"Witbier"),[1.044,1.052],[8,20],[2,4],[4.5,5.5],['belga','weizen'],TR('Birra di frumento belga, chiara e velata.',"Belgian wheat beer, pale and hazy.")],
+ ['Blonde Ale',[1.038,1.054],[15,28],[3,6],[3.8,5.5],['us','en'],TR('Ale chiara e beverina, poco amara.',"Pale, easy-drinking ale with low bitterness.")],
+ ['American Pale Ale',[1.045,1.060],[30,50],[5,10],[4.5,6.2],['us'],TR('Luppolo americano agrumato su base maltata leggera.',"Citrusy American hops on a light malt base.")],
+ [TR('Bitter inglese',"English Bitter"),[1.040,1.048],[25,40],[8,16],[3.8,4.6],['en'],TR('Ambrata, amara e leggera: la birra da pub.',"Amber, bitter and light: the pub beer.")],
+ ['American Amber',[1.045,1.060],[25,40],[10,17],[4.5,6.2],['us'],TR('Ambrata, caramellata e luppolata.',"Amber, caramelly and hoppy.")],
+ ['English IPA',[1.050,1.070],[40,60],[6,14],[5.0,7.5],['en'],TR('IPA all\'inglese: amara, terrosa, più maltata.',"English-style IPA: bitter, earthy and maltier.")],
+ ['American IPA',[1.056,1.070],[40,70],[6,14],[5.5,7.5],['us'],TR('Tanto luppolo: agrumi, resina, amaro deciso.',"Loads of hops: citrus, resin and firm bitterness.")],
+ ['Double IPA',[1.065,1.085],[60,120],[6,14],[7.5,10],['us'],TR('IPA potenziata: più alcol, più luppolo.',"A supercharged IPA: more alcohol, more hops.")],
+ ['Brown Ale',[1.045,1.060],[20,30],[18,35],[4.3,6.2],['us','en'],TR('Scura ma non nera: nocciola, caramello, cacao.',"Dark but not black: hazelnut, caramel, cocoa.")],
+ ['Porter',[1.040,1.052],[18,35],[20,30],[4.0,5.4],['us','en'],TR('Scura e morbida, cioccolato e tostato.',"Dark and smooth, chocolate and roast.")],
+ [TR('Stout irlandese',"Irish Stout"),[1.036,1.044],[25,45],[25,40],[4.0,4.5],['us','en'],TR('Nera, secca e tostata, con schiuma cremosa.',"Black, dry and roasty, with creamy foam.")],
+ ['Imperial Stout',[1.075,1.115],[50,90],[30,40],[8,12],['us','en'],TR('Nera e potente: caffè, cioccolato, frutta scura.',"Black and powerful: coffee, chocolate, dark fruit.")],
+ ['Barley Wine',[1.080,1.120],[35,70],[8,22],[8,12],['us','en'],TR('Fortissima e maltata, da meditazione.',"Very strong and malty, one to sip slowly.")],
+ ['Belgian Blonde',[1.062,1.075],[15,30],[4,6],[6.0,7.5],['belga'],TR('Dorata e morbida, con il carattere speziato del lievito belga.',"Golden and smooth, with the spicy character of Belgian yeast.")],
+ ['Dubbel',[1.062,1.075],[15,25],[10,17],[6.0,7.6],['belga'],TR('Ambrata scura d\'abbazia, frutta secca e caramello.',"Dark amber abbey ale, dried fruit and caramel.")],
+ ['Tripel',[1.075,1.085],[20,40],[4.5,7],[7.5,9.5],['belga'],TR('Chiara ma forte, secca e speziata.',"Pale but strong, dry and spicy.")],
+ ['Belgian Strong Dark',[1.075,1.110],[20,35],[12,22],[8,12],['belga'],TR('Quadrupel: scura, ricca, prugna e uvetta.',"Quadrupel: dark, rich, plum and raisin.")],
+ ['Saison',[1.048,1.065],[20,35],[5,14],[5.0,7.0],['saison'],TR('Birra di fattoria belga, secca, pepata e frizzante.',"Belgian farmhouse ale, dry, peppery and lively.")]
 ];
 
 /* colore da SRM */
@@ -347,7 +365,7 @@ function srmHex(s){const i=Math.max(1,Math.min(40,Math.round(s)));if(s<=22)retur
  /* oltre 22 SRM il colore va verso il marrone scuro e il nero */
  const t=Math.min(1,(s-22)/18),A=[0x6a,0x2a,0x08],B=[0x14,0x08,0x05];return '#'+A.map((v,k)=>Math.round(v+(B[k]-v)*t).toString(16).padStart(2,'0')).join('')}
 function shade(hex,f){const n=parseInt(hex.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;r=Math.round(Math.min(255,r*f));g=Math.round(Math.min(255,g*f));b=Math.round(Math.min(255,b*f));return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1)}
-function colorName(s){return s<3?'paglierino':s<5?'dorato':s<8?'oro intenso':s<12?'ambrato chiaro':s<17?'ambrato':s<22?'ramato':s<30?'marrone':s<38?'ebano':'nero'}
+function colorName(s){return s<3?TR('paglierino',"straw"):s<5?TR('dorato',"golden"):s<8?TR('oro intenso',"deep gold"):s<12?TR('ambrato chiaro',"light amber"):s<17?TR('ambrato',"amber"):s<22?TR('ramato',"copper"):s<30?TR('marrone',"brown"):s<38?TR('ebano',"ebony"):TR('nero',"black")}
 
 
 /* ===== community ===== */
@@ -365,15 +383,15 @@ const NEWT=1798331021,OLD={welcome:1,reward:3,root:10,extra:1,big:2,rate:5};
 const BALT=1798367261,MID={base:5,big:10,reward:5}; // da qui i prezzi sono proporzionali
 /* procedimento. nome, temperatura di partenza/min/max, durata min/max/passo, unità, quanto vale 1 tappo (gradi, durata), a cosa serve */
 const PROC={
- prot:['Sosta proteica',52,45,55,0,90,5,'min',1,5,'Aiuta schiuma e limpidezza quando c\'è tanto frumento o avena.'],
- beta:['Beta-amilasi',64,60,65,0,90,5,'min',1,5,'Più zuccheri fermentabili: birra più secca e un po\' più alcolica.'],
- sac:['Infusione singola',67,66,69,0,90,5,'min',1,5,'La sosta unica classica: equilibrio tra corpo e alcol.'],
- alfa:['Alfa-amilasi',72,70,74,0,90,5,'min',1,5,'Meno zuccheri fermentabili: birra più piena e morbida.'],
- out:['Mash-out',78,75,78,0,20,5,'min',1,5,'Ferma gli enzimi e rende più facile filtrare.'],
- boil:['Bollitura',0,0,0,60,120,10,'min',1,10,'Più lunga con tanto malto Pils, per togliere il sapore di mais cotto.'],
- ferm:['Fermentazione',0,0,0,4,30,1,'giorni',1,2,'Più caldo dà più profumi del lievito, più freddo una birra più pulita.'],
- mat:['Maturazione',0,0,22,0,60,1,'giorni',3,3,'Il tempo di riposo arrotonda la birra. Le lager stanno al freddo.'],
- co2:['Carbonazione',0,0,0,1.5,3.5,.1,'vol',1,.1,'Volumi di CO₂: circa 2 per le inglesi, 2,4 per le americane, 3 e oltre per weizen e belghe.']},PK=Object.keys(PROC);
+ prot:[TR('Sosta proteica',"Protein rest"),52,45,55,0,90,5,'min',1,5,TR('Aiuta schiuma e limpidezza quando c\'è tanto frumento o avena.',"Helps foam and clarity when there is a lot of wheat or oats.")],
+ beta:[TR('Beta-amilasi',"Beta-amylase"),64,60,65,0,90,5,'min',1,5,TR('Più zuccheri fermentabili: birra più secca e un po\' più alcolica.',"More fermentable sugars: a drier, slightly stronger beer.")],
+ sac:[TR('Infusione singola',"Single infusion"),67,66,69,0,90,5,'min',1,5,TR('La sosta unica classica: equilibrio tra corpo e alcol.',"The classic single rest: a balance of body and alcohol.")],
+ alfa:[TR('Alfa-amilasi',"Alpha-amylase"),72,70,74,0,90,5,'min',1,5,TR('Meno zuccheri fermentabili: birra più piena e morbida.',"Fewer fermentable sugars: a fuller, smoother beer.")],
+ out:['Mash-out',78,75,78,0,20,5,'min',1,5,TR('Ferma gli enzimi e rende più facile filtrare.',"Stops the enzymes and makes lautering easier.")],
+ boil:[TR('Bollitura',"Boil"),0,0,0,60,120,10,'min',1,10,TR('Più lunga con tanto malto Pils, per togliere il sapore di mais cotto.',"Go longer with a lot of Pils malt, to drive off the cooked-corn flavour.")],
+ ferm:[TR('Fermentazione',"Fermentation"),0,0,0,4,30,1,TR('giorni',"days"),1,2,TR('Più caldo dà più profumi del lievito, più freddo una birra più pulita.',"Warmer brings out more yeast aromas, cooler gives a cleaner beer.")],
+ mat:[TR('Maturazione',"Maturation"),0,0,22,0,60,1,TR('giorni',"days"),3,3,TR('Il tempo di riposo arrotonda la birra. Le lager stanno al freddo.',"Resting time rounds out the beer. Lagers are kept cold.")],
+ co2:[TR('Carbonazione',"Carbonation"),0,0,0,1.5,3.5,.1,'vol',1,.1,TR('Volumi di CO₂: circa 2 per le inglesi, 2,4 per le americane, 3 e oltre per weizen e belghe.',"Volumes of CO₂: about 2 for English beers, 2.4 for American, 3 and above for weizen and Belgian.")]},PK=Object.keys(PROC);
 // lievito: temperatura e giorni di partenza, minimo e massimo; maturazione tipica
 const YP={us:[19,10,15,23,18,14],en:[19,8,16,22,16,14],lager:[11,14,7,15,2,28],weizen:[19,8,16,24,16,10],belga:[21,10,17,28,18,21],saison:[24,14,18,32,18,14]};
 const X0=y=>{const p=YP[y],x={};PK.forEach(k=>x[k]=[PROC[k][1],0]);x.sac[1]=60;x.out[1]=10;x.boil[1]=60;x.co2[1]=2.4;x.ferm=[p[0],p[1]];x.mat=[p[4],p[5]];return x};
@@ -436,25 +454,25 @@ function apply(R,op){
 /* anti-sballo: la birra deve restare una birra */
 function guard(R){
  const c=calc(R),kg=k=>R.m.filter(x=>k.includes(x[0])).reduce((s,x)=>s+x[1],0),tot=R.m.reduce((s,x)=>s+x[1],0);
- if(!R.m.length||tot<2.5)return 'Senza abbastanza malto non resta una birra.';
- if(c.abv>12)return 'Troppo forte: supererebbe il 12% di alcol.';
- if(c.og>1.110)return 'Troppo densa: il lievito non ce la farebbe.';
- if(c.ibu>110)return 'Troppo amara: supererebbe i 110 IBU.';
- if(kg(DARK)>1.0)return 'Troppi malti tostati: oltre 1 kg su 23 litri diventa bruciata.';
- if(kg(SUGAR)>1.5)return 'Troppi zuccheri: oltre 1,5 kg su 23 litri la birra diventa vuota.';
- if(R.m.length>10||R.h.length>10)return 'Troppi ingredienti diversi: massimo 10 malti e 10 luppoli.';
- if(R.h.reduce((s,x)=>s+x[1],0)>400)return 'Troppo luppolo in totale: massimo 400 g su 23 litri.';
+ if(!R.m.length||tot<2.5)return TR('Senza abbastanza malto non resta una birra.',"Without enough malt, it isn't beer any more.");
+ if(c.abv>12)return TR('Troppo forte: supererebbe il 12% di alcol.',"Too strong: it would go over 12% alcohol.");
+ if(c.og>1.110)return TR('Troppo densa: il lievito non ce la farebbe.',"Too dense: the yeast couldn't cope.");
+ if(c.ibu>110)return TR('Troppo amara: supererebbe i 110 IBU.',"Too bitter: it would go over 110 IBU.");
+ if(kg(DARK)>1.0)return TR('Troppi malti tostati: oltre 1 kg su 23 litri diventa bruciata.',"Too much roasted malt: over 1 kg in 23 litres tastes burnt.");
+ if(kg(SUGAR)>1.5)return TR('Troppi zuccheri: oltre 1,5 kg su 23 litri la birra diventa vuota.',"Too much sugar: over 1.5 kg in 23 litres makes the beer thin.");
+ if(R.m.length>10||R.h.length>10)return TR('Troppi ingredienti diversi: massimo 10 malti e 10 luppoli.',"Too many different ingredients: 10 malts and 10 hops at most.");
+ if(R.h.reduce((s,x)=>s+x[1],0)>400)return TR('Troppo luppolo in totale: massimo 400 g su 23 litri.',"Too many hops in total: 400 g in 23 litres at most.");
  const mm=R.x.beta[1]+R.x.sac[1]+R.x.alfa[1];
- if(mm<30)return 'Ammostamento troppo corto: servono almeno 30 minuti tra 60 e 74 °C per trasformare l\'amido.';
- if(mm+R.x.prot[1]+R.x.out[1]>180)return 'Ammostamento troppo lungo: massimo 3 ore in tutto.';
+ if(mm<30)return TR('Ammostamento troppo corto: servono almeno 30 minuti tra 60 e 74 °C per trasformare l\'amido.',"Mash too short: it takes at least 30 minutes between 60 and 74 °C to convert the starch.");
+ if(mm+R.x.prot[1]+R.x.out[1]>180)return TR('Ammostamento troppo lungo: massimo 3 ore in tutto.',"Mash too long: 3 hours in total at most.");
  return null;
 }
-const pTxt=(k,v)=>k==='co2'?num(v[1],1)+' volumi di CO₂':hasT(k)?`${v[0]} °C · ${v[1]} ${PROC[k][7]}`:v[1]+' '+PROC[k][7];
+const pTxt=(k,v)=>k==='co2'?num(v[1],1)+TR(' volumi di CO₂'," volumes of CO₂"):hasT(k)?`${v[0]} °C · ${v[1]} ${PROC[k][7]}`:v[1]+' '+PROC[k][7];
 function describe(op,v){
- if(op.o==='p')return isRest(op.k)&&!v[1]?`ha tolto ${PROC[op.k][0].toLowerCase()}`:`ha portato ${PROC[op.k][0].toLowerCase()} a ${pTxt(op.k,v)}`;
- if(op.o==='m')return `${op.d>0?'ha aggiunto':'ha tolto'} ${qKg(Math.abs(op.d))} di ${MALTS[op.k][0]}`;
- if(op.o==='h')return `${op.d>0?'ha aggiunto':'ha tolto'} ${qG(Math.abs(op.d))} di ${HOPS[op.k][0]} ${op.t?'a '+op.t+' min':'in dry hop'}`;
- return `ha cambiato il lievito in ${YEAST[op.k][0]}`;
+ if(op.o==='p')return isRest(op.k)&&!v[1]?TR(`ha tolto ${PROC[op.k][0].toLowerCase()}`,`removed the ${PROC[op.k][0].toLowerCase()}`):TR(`ha portato ${PROC[op.k][0].toLowerCase()} a ${pTxt(op.k,v)}`,`set ${PROC[op.k][0].toLowerCase()} to ${pTxt(op.k,v)}`);
+ if(op.o==='m')return TR(`${op.d>0?'ha aggiunto':'ha tolto'} ${qKg(Math.abs(op.d))} di ${MALTS[op.k][0]}`,`${op.d>0?'added':'removed'} ${qKg(Math.abs(op.d))} of ${MALTS[op.k][0]}`);
+ if(op.o==='h')return TR(`${op.d>0?'ha aggiunto':'ha tolto'} ${qG(Math.abs(op.d))} di ${HOPS[op.k][0]} ${op.t?'a '+op.t+' min':'in dry hop'}`,`${op.d>0?'added':'removed'} ${qG(Math.abs(op.d))} of ${HOPS[op.k][0]} ${op.t?'at '+op.t+' min':'as dry hop'}`);
+ return TR(`ha cambiato il lievito in ${YEAST[op.k][0]}`,`switched the yeast to ${YEAST[op.k][0]}`);
 }
 /* ricetta di partenza di una birra nuova, scritta compatta; quella che arriva dal server si ricontrolla tutta */
 const packR=R=>JSON.stringify([R.m,R.h,R.y,PK.map(k=>R.x[k])]);
@@ -481,10 +499,10 @@ function claim(id,raw){let n=cleanName(raw)||'Anonimo';const old=[...own].find(x
 const FIRST='1';let CUR=FIRST; // birra aperta
 /* ===== classifica: i punti nascono dalla storia pubblica, quindi non si possono falsificare dal telefono =====
    ogni voce: etichetta, punti, come si guadagna */
-const PT={cap:['Tappi spesi',1,'per ogni tappo speso'],op:['Modifiche',2,'per ogni modifica'],day:['Giorni attivi',3,'per ogni giorno in cui modifichi o crei una birra'],
- fr:['Amici portati',15,'per ogni amico che arriva a usare '+NEED+' tappi'],stay:['Amici fedeli',10,'in più quando quell\'amico è attivo in 3 giorni diversi'],
- beer:['Birre create',10,'per ogni birra nuova'],fan:['Birre piaciute',3,'per ogni persona diversa che modifica una birra creata da te']},STAY=3;
-const LEVELS=[[0,'Assaggiatore'],[50,'Appassionato'],[120,'Beer lover'],[250,'Homebrewer'],[500,'Assistente birraio'],[900,'Birraio'],[1500,'Mastro birraio']];
+const PT={cap:[TR('Tappi spesi',"Caps spent"),1,TR('per ogni tappo speso',"for every cap spent")],op:[TR('Modifiche',"Edits"),2,TR('per ogni modifica',"for every edit")],day:[TR('Giorni attivi',"Active days"),3,TR('per ogni giorno in cui modifichi o crei una birra',"for every day you edit or create a beer")],
+ fr:[TR('Amici portati',"Friends brought in"),15,TR('per ogni amico che arriva a usare ',"for every friend who gets to spend ")+NEED+TR(' tappi'," caps")],stay:[TR('Amici fedeli',"Loyal friends"),10,TR('in più quando quell\'amico è attivo in 3 giorni diversi',"extra when that friend is active on 3 different days")],
+ beer:[TR('Birre create',"Beers created"),10,TR('per ogni birra nuova',"for every new beer")],fan:[TR('Birre piaciute',"Popular beers"),3,TR('per ogni persona diversa che modifica una birra creata da te',"for every different person who edits a beer you created")]},STAY=3;
+const LEVELS=[[0,TR('Assaggiatore',"Taster")],[50,TR('Appassionato',"Enthusiast")],[120,'Beer lover'],[250,'Homebrewer'],[500,TR('Assistente birraio',"Assistant brewer")],[900,TR('Birraio',"Brewer")],[1500,TR('Mastro birraio',"Master brewer")]];
 const levelOf=p=>LEVELS.filter(l=>p>=l[0]).pop()[1];
 const DAYF=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}),dayOf=t=>DAYF.format(t*1000); // AAAA-MM-GG, ora italiana per tutti
 /* somma i punti per socio; month = 'AAAA-MM' oppure niente per sempre. */
@@ -493,7 +511,7 @@ function ranking(month){const T=new Map();
  const L=[...T.values()].filter(x=>x.tot>0).sort((a,b)=>b.tot-a.tot||(b.c.fr||0)-(a.c.fr||0)||(b.c.day||0)-(a.c.day||0)||STATE.mem.get(a.u).at-STATE.mem.get(b.u).at);
  return L}
 let EVENTS=new Map(),STATE={pts:[],R:clone(BASE),hist:[],people:0,mem:new Map(),beers:new Map()};
-const styleOf=R=>{const s=matchStyle(calc(R),R).best;return s?s[0]:'Nessuno stile'};
+const styleOf=R=>{const s=matchStyle(calc(R),R).best;return s?s[0]:TR('Nessuno stile',"No style")};
 function pick(){const b=STATE.beers.get(CUR)||STATE.beers.get(FIRST);STATE.R=b.R;STATE.hist=b.hist;STATE.people=b.people.size;STATE.beer=b}
 const isBig=op=>op.o==='y'||(op.o==='m'&&Math.abs(op.d)>MAXKG+1e-9)||(op.o==='h'&&Math.abs(op.d)>MAXG);
 /* quanto costa la mossa a questo membro in questo momento; null = limite del giorno raggiunto */
@@ -506,8 +524,8 @@ function gift(m,t){while(m.next<=t){if(m.coins<GIFTCAP)m.coins++;m.next+=DAY}}
 function replay(){
  const evs=[...EVENTS.values()].sort((a,b)=>a.created_at-b.created_at||(a.id<b.id?-1:1));
  own.clear();
- const mem=new Map(),beers=new Map([[FIRST,{id:FIRST,name:'Birra N. 1',by:'',at:0,last:0,R0:clone(BASE),R:clone(BASE),hist:[],people:new Set()}]]);
- const push=(b,e,op,n,c)=>{b.hist.push({e,op,cost:c,v:op.o==='p'?b.R.x[op.k]:null,name:String(n||'').slice(0,24).trim()||'Anonimo',style:styleOf(b.R)});b.people.add(e.pubkey);b.last=e.created_at};
+ const mem=new Map(),beers=new Map([[FIRST,{id:FIRST,name:TR('Birra N. 1',"Beer No. 1"),by:'',at:0,last:0,R0:clone(BASE),R:clone(BASE),hist:[],people:new Set()}]]);
+ const push=(b,e,op,n,c)=>{b.hist.push({e,op,cost:c,v:op.o==='p'?b.R.x[op.k]:null,name:String(n||'').slice(0,24).trim()||TR('Anonimo','Anonymous'),style:styleOf(b.R)});b.people.add(e.pubkey);b.last=e.created_at};
  if(!TEST){const b=beers.get(FIRST),op={o:'m',k:'pale',d:-.5};b.R=apply(b.R,op);push(b,{id:'prima',pubkey:'prima',created_at:Date.UTC(2026,11,17,12,51)/1000},op,'',0)} // l'unica modifica fatta prima degli inviti
  const pts=[],add=(u,k,t,n=1)=>{if(n)pts.push([u,k,dayOf(t),n])};
  const spend=(M,t,c)=>{const dd=dayOf(t);add(M.id,'cap',t,c);if(!M.days.has(dd)){M.days.add(dd);add(M.id,'day',t);if(M.by&&M.days.size===STAY)add(M.by,'stay',t)}
@@ -542,18 +560,18 @@ const NAMES={};
 const ls={get:k=>{try{return localStorage.getItem(SP+k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(SP+k):localStorage.setItem(SP+k,v)}catch(e){}}};
 /* la ricetta salvata è sempre su 23 litri: qui si cambia solo la scala con cui la si guarda */
 let VOL=ls.get('vol')==='1000'?1000:BASE.v;
-const num=(n,d)=>String(+n.toFixed(d)).replace('.',','),K=()=>VOL/BASE.v;
+const num=(n,d)=>String(+n.toFixed(d)).replace('.',DEC),K=()=>VOL/BASE.v;
 const qKg=kg=>VOL===BASE.v?num(kg,2)+' kg':num(kg*K(),1)+' kg';
 const qG=g=>{const x=g*K();return x>=1000?num(x/1000,2)+' kg':num(x,VOL===BASE.v?1:0)+' g'};
 const yeastG=y=>(YEAST[y][2]==='lager'?1:.5)*BASE.v; // lievito secco: 0,5 g/l per le ale, 1 g/l per le lager
 const ME=()=>USER?USER.uid:'';
 const MB=()=>USER&&STATE.mem.get(USER.uid)||null;
-const coinT=n=>n+(n===1?' tappo':' tappi'),COIN='<span class="coin" aria-hidden="true"></span>';
-const profName=id=>NAMES[id]||'';
+const coinT=n=>n+(n===1?TR(' tappo'," cap"):TR(' tappi'," caps")),COIN='<span class="coin" aria-hidden="true"></span>';
+const profName=id=>NAMES[id]==='Anonimo'?TR('Anonimo','Anonymous'):NAMES[id]||'';
 const cleanBeer=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,30);
 const cleanName=s=>String(s||'').replace(/\s+/g,' ').trim().slice(0,24);
 const savedName=()=>{const n=cleanName(ls.get('name_'+ME()));return n&&!taken(n,ME())?n:''};
-const myName=()=>savedName()||cleanName(profName(ME()))||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
+const myName=()=>savedName()||cleanName(NAMES[ME()])||cleanName(USER&&USER.name.split(' ')[0])||'Anonimo';
 /* Google blocca l'accesso dentro i browser interni di Instagram, Facebook e simili */
 const INAPP=/Instagram|FBAN|FBAV|FB_IAB|Line\/|TikTok|musical_ly|; wv\)/i.test(navigator.userAgent);
 async function onAuth(u){USER=u;authKnown=true;
@@ -562,29 +580,29 @@ async function onAuth(u){USER=u;authKnown=true;
  if(location.hash==='#nuova')route();else renderAll();afterAuth()}
 function watchInv(){if(!stopInv&&DB&&MB())stopInv=DB.myInvites(l=>{MYINV=l;renderWal()})}
 function afterAuth(){if(!ready||!authKnown)return;watchInv();
- if(MB()&&ls.get('name_'+ME())&&!savedName()){const n=cleanName(ls.get('name_'+ME()));ls.set('name_'+ME(),null);renderAll();if(n)toast(`Il nome ${n} è di un altro utente: ora sei ${myName()}`)}
+ if(MB()&&ls.get('name_'+ME())&&!savedName()){const n=cleanName(ls.get('name_'+ME()));ls.set('name_'+ME(),null);renderAll();if(n)toast(TR(`Il nome ${n} è di un altro utente: ora sei ${myName()}`,`The name ${n} belongs to another user: you are now ${myName()}`))}
  if(PEND)checkInvite();else if(USER&&!MB())dlg('name')}
 async function login(b){
  if(INAPP)return dlg('inapp');
- if(!DB){toast('Mi sto ancora collegando: riprova tra un attimo');return}
+ if(!DB){toast(TR('Mi sto ancora collegando: riprova tra un attimo',"Still connecting: try again in a moment"));return}
  b.disabled=true;
- try{await DB.login();toast('Accesso fatto ✓')}
+ try{await DB.login();toast(TR('Accesso fatto ✓',"Signed in ✓"))}
  catch(e){const c=e&&e.code||'';b.disabled=false;
-  toast(/closed-by-user|cancelled/.test(c)?'Accesso annullato':/popup-blocked/.test(c)?'Il browser ha bloccato la finestra di Google: consentila e riprova':/network/.test(c)?'Sembra che manchi la connessione':'Accesso non riuscito, riprova')}}
+  toast(/closed-by-user|cancelled/.test(c)?TR('Accesso annullato',"Sign-in cancelled"):/popup-blocked/.test(c)?TR('Il browser ha bloccato la finestra di Google: consentila e riprova',"Your browser blocked the Google window: allow it and try again"):/network/.test(c)?TR('Sembra che manchi la connessione',"You seem to be offline"):TR('Accesso non riuscito, riprova',"Sign-in failed, please try again"))}}
 function renderAcc(){const el=$('#acc');
- if(!USER)el.innerHTML='<button class="lg" id="accBtn">Accedi con Google</button>';
+ if(!USER)el.innerHTML=TR('<button class="lg" id="accBtn">Accedi con Google</button>',"<button class=\"lg\" id=\"accBtn\">Sign in with Google</button>");
  else{const nm=myName();el.innerHTML=`<button id="accBtn"><span class="av">${esc((nm[0]||'?').toUpperCase())}</span><span>${esc(nm)}</span>${MB()?`<span class="bal">${COIN}${MB().coins}</span>`:'<small>· account</small>'}</button>`}
  $('#accBtn').onclick=()=>USER?dlg('me'):dlg('start')}
-const PRIV='<p class="small">Gli altri vedono solo il nome che scegli e le tue modifiche, mai la tua email. <a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>';
+const PRIV=TR('<p class="small">Gli altri vedono solo il nome che scegli e le tue modifiche, mai la tua email. <a href="privacy.html" style="color:var(--amb2)">Privacy</a></p>',"<p class=\"small\">Others only see the name you choose and your edits, never your email. <a href=\"privacy.html\" style=\"color:var(--amb2)\">Privacy</a></p>");
 function dlg(v,extra){const B=$('#lgBox');$('#dlgLogin').hidden=false;
- if(v==='start')B.innerHTML=`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi tappi su qualsiasi telefono. Registrarsi è gratis: ricevi subito ${coinT(WELCOME)} per modificare la ricetta.</p><button class="btn p" data-go="login">Continua con Google</button>${PRIV}<button class="btn s" data-x>Guarda soltanto</button>`;
- else if(v==='inapp')B.innerHTML=`<h3>Apri E-BEER nel browser</h3><p>Google non permette l'accesso da dentro questa app. Copia il link e aprilo in Chrome o Safari.</p><button class="btn p" data-go="copylink">Copia il link</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||'Un amico')} ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Entra e ricevi subito ${coinT(WELCOME)}.</p>${USER?'<button class="btn p" data-go="name">Accetta l\'invito</button>':'<button class="btn p" data-go="login">Continua con Google</button>'+PRIV}<button class="btn s" data-x>Più tardi</button>`;
- else if(v==='name'){B.innerHTML=`<h3>Come ti chiami?</h3><p>Parti con ${coinT(WELCOME)}. Scegli il nome che vedranno gli altri.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="accept">Entra</button><button class="btn s" data-x>Più tardi</button>`}
- else if(v==='rename')B.innerHTML=`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p><input id="newName" maxlength="24" autocomplete="nickname" aria-label="Il tuo nome" value="${esc(myName())}"><p id="nameErr" role="alert" hidden>No, questo nome esiste già. Scegline un altro.</p><button class="btn p" data-go="savename">Salva</button><button class="btn s" data-go="me">Indietro</button>`;
- else if(v==='paste')B.innerHTML=`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p><textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#v=…"></textarea><button class="btn p" data-go="useinv">Usa l'invito</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='link')B.innerHTML=`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando avrà usato i suoi primi ${coinT(NEED)} ne ricevi ${REWARD}.</p><div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv">Manda a un amico</button><button class="btn s" data-x>Chiudi</button>`;
- else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.</p>${MB()?'<button class="btn s" data-go="rename">Cambia nome</button>':'<button class="btn p" data-go="name">Completa la registrazione</button>'}<button class="btn s" data-go="logout">Esci</button><button class="btn s" data-x>Chiudi</button>`;
+ if(v==='start')B.innerHTML=`${TR(`<h3>Accedi</h3><p>L'account tiene i tuoi inviti e i tuoi tappi su qualsiasi telefono. Registrarsi è gratis: ricevi subito ${coinT(WELCOME)} per modificare la ricetta.</p>`,`<h3>Sign in</h3><p>Your account keeps your invites and your bottle caps on any phone. Signing up is free: you get ${coinT(WELCOME)} straight away to edit the recipe.</p>`)}<button class="btn p" ${TR(`data-go="login">Continua con Google<`,`data-go="login">Continue with Google<`)}/button>${PRIV}<button class="btn s" data-x${TR(`>Guarda soltanto<`,`>Just browse<`)}/button>`;
+ else if(v==='inapp')B.innerHTML=`${TR(`<h3>Apri E-BEER nel browser</h3><p>Google non permette l'accesso da dentro questa app. Copia il link e aprilo in Chrome o Safari.</p><button class="btn p" data-go="copylink">Copia il link</button>`,`<h3>Open E-BEER in your browser</h3><p>Google doesn't allow sign-in from inside this app. Copy the link and open it in Chrome or Safari.</p><button class="btn p" data-go="copylink">Copy the link</button>`)}<button class="btn s" ${TR(`data-x>Chiudi<`,`data-x>Close<`)}/button>`;
+ else if(v==='invited')B.innerHTML=`<h3>${esc(PEND&&profName(PEND.by)||TR('Un amico',"A friend"))}${TR(` ti ha invitato 🍺</h3><p>Stiamo facendo una birra tutti insieme. Entra e ricevi subito ${coinT(WELCOME)}.</p>`,` invited you 🍺</h3><p>We're all making a beer together. Join and get ${coinT(WELCOME)} straight away.</p>`)}${USER?TR('<button class="btn p" data-go="name">Accetta l\'invito</button>',"<button class=\"btn p\" data-go=\"name\">Accept the invite</button>"):TR('<button class="btn p" data-go="login">Continua con Google</button>',"<button class=\"btn p\" data-go=\"login\">Continue with Google</button>")+PRIV}<button class="btn s" ${TR(`data-x>Più tardi<`,`data-x>Later<`)}/button>`;
+ else if(v==='name'){B.innerHTML=`${TR(`<h3>Come ti chiami?</h3><p>Parti con ${coinT(WELCOME)}. Scegli il nome che vedranno gli altri.</p>`,`<h3>What's your name?</h3><p>You start with ${coinT(WELCOME)}. Choose the name others will see.</p>`)}<input id="newName" maxlength="24" autocomplete="nickname" ${TR(`aria-label="Il tuo nome"`,`aria-label="Your name"`)} value="${esc(myName())}"><p id="nameErr" role="alert" hidden>${TR(`No, questo nome esiste già. Scegline un altro.`,`Sorry, that name is taken. Choose another one.`)}</p><button class="btn p" ${TR(`data-go="accept">Entra<`,`data-go="accept">Join<`)}/button><button class="btn s" ${TR(`data-x>Più tardi<`,`data-x>Later<`)}/button>`}
+ else if(v==='rename')B.innerHTML=`${TR(`<h3>Cambia nome</h3><p>Gli altri lo vedranno dalla tua prossima modifica.</p>`,`<h3>Change name</h3><p>Others will see it from your next edit.</p>`)}<input id="newName" maxlength="24" autocomplete="nickname" ${TR(`aria-label="Il tuo nome"`,`aria-label="Your name"`)} value="${esc(myName())}"><p id="nameErr" role="alert" hidden>${TR(`No, questo nome esiste già. Scegline un altro.`,`Sorry, that name is taken. Choose another one.`)}</p><button class="btn p" ${TR(`data-go="savename">Salva<`,`data-go="savename">Save<`)}/button><button class="btn s" ${TR(`data-go="me">Indietro<`,`data-go="me">Back<`)}/button>`;
+ else if(v==='paste')B.innerHTML=`${TR(`<h3>Hai un link d'invito?</h3><p>Incolla qui il link che ti ha mandato il tuo amico.</p>`,`<h3>Got an invite link?</h3><p>Paste the link your friend sent you here.</p>`)}<textarea id="invIn" rows="3" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="https://…#v=…"></textarea><button class="btn p" data-go="useinv"${TR(`>Usa l'invito<`,`>Use the invite<`)}/button><button class="btn s" ${TR(`data-x>Chiudi<`,`data-x>Close<`)}/button>`;
+ else if(v==='link')B.innerHTML=`${TR(`<h3>Invito pronto</h3><p>Vale per <b>una persona sola</b>: per un altro amico crea un altro link. Quando avrà usato i suoi primi ${coinT(NEED)} ne ricevi ${REWARD}.</p>`,`<h3>Invite ready</h3><p>It works for <b>one person only</b>: create another link for another friend. Once they have spent their first ${coinT(NEED)}, you get ${REWARD}.</p>`)}<div class="key">${esc(extra)}</div><button class="btn p" data-go="sendinv"${TR(`>Manda a un amico<`,`>Send to a friend<`)}/button><button class="btn s" ${TR(`data-x>Chiudi<`,`data-x>Close<`)}/button>`;
+ else if(v==='me')B.innerHTML=`<h3>${esc(myName())}</h3><p class="small">${TR(`Sei entrato con ${esc(USER.email)}. L'email la vedi solo tu.`,`You are signed in as ${esc(USER.email)}. Only you can see your email.`)}</p>${MB()?TR('<button class="btn s" data-go="rename">Cambia nome</button>',"<button class=\"btn s\" data-go=\"rename\">Change name</button>"):TR('<button class="btn p" data-go="name">Completa la registrazione</button>',"<button class=\"btn p\" data-go=\"name\">Finish signing up</button>")}<button class="btn s" ${TR(`data-go="logout">Esci<`,`data-go="logout">Sign out<`)}/button><button class="btn s" ${TR(`data-x>Chiudi<`,`data-x>Close<`)}/button>`;
  if($('#newName'))nameOk()}
 /* controlla il nome mentre lo scrivi e di nuovo quando confermi */
 function nameOk(){const i=$('#newName'),bad=taken(cleanName(i.value),ME());$('#nameErr').hidden=!bad;i.setAttribute('aria-invalid',bad);return !bad}
@@ -594,50 +612,50 @@ $('#dlgLogin').addEventListener('click',async e=>{
  const g=e.target.closest('[data-go]');if(!g)return;const go=g.dataset.go;
  if(['name','rename','me'].includes(go))return dlg(go);
  if(go==='login')return login(g);
- if(go==='copylink'){const u=PEND?linkOf(PEND.code):location.href;try{await navigator.clipboard.writeText(u);toast('Link copiato')}catch(x){prompt('Copia il link',u)}return}
- if(go==='accept'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}if(!nameOk()){$('#newName').focus();return}
-  g.disabled=true;g.textContent='Entro…';if(await accept(n))$('#dlgLogin').hidden=true;else{g.disabled=false;g.textContent='Entra'}return}
- if(go==='savename'){const n=cleanName($('#newName').value);if(!n){toast('Scrivi un nome');return}if(!nameOk()){$('#newName').focus();return}ls.set('name_'+ME(),n);$('#dlgLogin').hidden=true;renderAll();toast('Nome salvato');return}
- if(go==='useinv'){if(!takeInvite($('#invIn').value)){toast('Questo link non è un invito valido');return}$('#dlgLogin').hidden=true;checkInvite();return}
+ if(go==='copylink'){const u=PEND?linkOf(PEND.code):location.href;try{await navigator.clipboard.writeText(u);toast(TR('Link copiato',"Link copied"))}catch(x){prompt(TR('Copia il link',"Copy the link"),u)}return}
+ if(go==='accept'){const n=cleanName($('#newName').value);if(!n){toast(TR('Scrivi un nome',"Type a name"));return}if(!nameOk()){$('#newName').focus();return}
+  g.disabled=true;g.textContent=TR('Entro…',"Joining…");if(await accept(n))$('#dlgLogin').hidden=true;else{g.disabled=false;g.textContent=TR('Entra',"Join")}return}
+ if(go==='savename'){const n=cleanName($('#newName').value);if(!n){toast(TR('Scrivi un nome',"Type a name"));return}if(!nameOk()){$('#newName').focus();return}ls.set('name_'+ME(),n);$('#dlgLogin').hidden=true;renderAll();toast(TR('Nome salvato',"Name saved"));return}
+ if(go==='useinv'){if(!takeInvite($('#invIn').value)){toast(TR('Questo link non è un invito valido',"This link isn't a valid invite"));return}$('#dlgLogin').hidden=true;checkInvite();return}
  if(go==='sendinv')return sendInvite($('#lgBox .key').textContent);
- if(go==='logout'){$('#dlgLogin').hidden=true;await DB.logout();toast('Sei uscito')}
+ if(go==='logout'){$('#dlgLogin').hidden=true;await DB.logout();toast(TR('Sei uscito',"You are signed out"))}
 });
 if(TEST)$('#testB').hidden=false;
 /* ===== inviti ===== */
 let PEND=null;try{PEND=JSON.parse(ls.get('pend'))}catch(e){}
 let MYINV=[],stopInv=null;
 const setPend=p=>{PEND=p;ls.set('pend',p?JSON.stringify(p):null)};
-const linkOf=c=>location.origin+location.pathname+(TEST?'?test':'')+'#v='+c;
+const linkOf=c=>location.origin+location.pathname+(TEST?'?test'+(EN?'&lang=en':''):EN?'?lang=en':'')+'#v='+c;
 function takeInvite(s){const m=String(s).match(/#v=([\w-]{20})(?![\w-])/);if(!m)return false;setPend({code:m[1]});return true}
 let checking=false;
 async function checkInvite(){if(!PEND||!ready||!authKnown||checking)return;
- if(MB()){setPend(null);renderAll();toast('Sei già dentro: questo invito può usarlo un altro amico');return}
+ if(MB()){setPend(null);renderAll();toast(TR('Sei già dentro: questo invito può usarlo un altro amico',"You're already in: another friend can use this invite"));return}
  checking=true;
  try{const i=await DB.getInvite(PEND.code);
-  if(!i||i.used){setPend(null);toast(i?'Questo invito è già stato usato, ma puoi registrarti lo stesso':'Invito non riconosciuto, ma puoi registrarti lo stesso')}
+  if(!i||i.used){setPend(null);toast(i?TR('Questo invito è già stato usato, ma puoi registrarti lo stesso',"This invite has already been used, but you can still sign up"):TR('Invito non riconosciuto, ma puoi registrarti lo stesso',"Invite not recognised, but you can still sign up"))}
   else{setPend({code:PEND.code,by:i.by});dlg(USER?'name':'invited')}
- }catch(e){toast('Non riesco a controllare l\'invito: riprova tra poco')}
+ }catch(e){toast(TR('Non riesco a controllare l\'invito: riprova tra poco',"Can't check the invite: try again shortly"))}
  finally{checking=false}renderAll()}
 let joining=false;
 async function accept(name){if(!USER||joining)return false;joining=true;const inv=PEND&&PEND.by?PEND:null;
  try{addEv(await(inv?DB.join(name,inv.code,inv.by):DB.join(name,'','')));
-  setPend(null);ls.set('name_'+ME(),name);watchInv();renderAll();toast('Sei dentro! Hai '+coinT(MB()?MB().coins:WELCOME)+' 🍺');return true
- }catch(e){const no=e&&e.code==='permission-denied';if(no&&inv)setPend(null);toast(no?(inv?'Questo invito non è più valido: tocca di nuovo Entra per registrarti senza':'Registrazione non riuscita: ricarica la pagina e riprova'):'Non riesco a collegarmi: riprova tra poco');return false}
+  setPend(null);ls.set('name_'+ME(),name);watchInv();renderAll();toast(TR('Sei dentro! Hai ',"You're in! You have ")+coinT(MB()?MB().coins:WELCOME)+' 🍺');return true
+ }catch(e){const no=e&&e.code==='permission-denied';if(no&&inv)setPend(null);toast(no?(inv?TR('Questo invito non è più valido: tocca di nuovo Entra per registrarti senza',"This invite is no longer valid: tap Join again to sign up without it"):TR('Registrazione non riuscita: ricarica la pagina e riprova',"Sign-up failed: reload the page and try again")):TR('Non riesco a collegarmi: riprova tra poco',"Can't connect: try again shortly"));return false}
  finally{joining=false}}
-async function newInvite(b){if(!MB())return;b.disabled=true;b.textContent='Preparo l\'invito…';
- try{dlg('link',linkOf(await DB.invite()))}catch(e){toast('Non riesco a creare l\'invito: controlla la connessione')}renderWal()}
-async function sendInvite(url){const text='Stiamo creando una birra scritta da tutti, una modifica alla volta 🍺 Registrati e fai la tua mossa! Questo link vale solo per te:';
+async function newInvite(b){if(!MB())return;b.disabled=true;b.textContent=TR('Preparo l\'invito…',"Preparing the invite…");
+ try{dlg('link',linkOf(await DB.invite()))}catch(e){toast(TR('Non riesco a creare l\'invito: controlla la connessione',"Can't create the invite: check your connection"))}renderWal()}
+async function sendInvite(url){const text=TR('Stiamo creando una birra scritta da tutti, una modifica alla volta 🍺 Registrati e fai la tua mossa! Questo link vale solo per te:',"We're creating a beer written by everyone, one edit at a time 🍺 Sign up and make your move! This link is just for you:");
  try{if(navigator.share){await navigator.share({title:'E-BEER',text,url});return}}catch(e){if(e&&e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text+' '+url);toast('Invito copiato')}catch(e){prompt('Copia il link',url)}}
+ try{await navigator.clipboard.writeText(text+' '+url);toast(TR('Invito copiato',"Invite copied"))}catch(e){prompt(TR('Copia il link',"Copy the link"),url)}}
 function renderWal(){const w=$('#wal'),M=MB(),home=VIEW!=='beer';   // inviti solo nella pagina iniziale
  w.hidden=!ready;if(!ready)return;
- if(!M){w.innerHTML=`<div class="top">${COIN}<div><b>Metti mano alla birra</b><span class="s">Registrati con Google: ricevi subito ${coinT(WELCOME)}.</span></div></div><button class="btn p" data-w="${PEND?'open':'reg'}">${PEND?'Apri il tuo invito':'Registrati'}</button>${PEND?'':'<button class="btn s" data-w="paste">Ho un link d\'invito</button>'}`;return}
+ if(!M){w.innerHTML=`<div class="top">${COIN}<div>${TR(`<b>Metti mano alla birra</b><span class="s">Registrati con Google: ricevi subito ${coinT(WELCOME)}.</span>`,`<b>Get your hands on the beer</b><span class="s">Sign up with Google: you get ${coinT(WELCOME)} straight away.</span>`)}</div></div><button class="btn p" data-w="${PEND?'open':'reg'}">${PEND?TR('Apri il tuo invito',"Open your invite"):TR('Registrati',"Sign up")}</button>${PEND?'':TR('<button class="btn s" data-w="paste">Ho un link d\'invito</button>',"<button class=\"btn s\" data-w=\"paste\">I have an invite link</button>")}`;return}
  const fr=[...STATE.mem].filter(([,m])=>m.by===ME()),wait=MYINV.filter(x=>!x.used).sort((a,b)=>a.at-b.at).slice(-5);
- w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">Più grande è la modifica, più tappi costa.</span></div></div>
-  ${home?`<button class="btn p" data-w="new">Invita un amico · +${coinT(REWARD)}</button>
-  <p>Li ricevi quando il tuo amico ha usato i suoi primi ${coinT(NEED)}.</p>`:''}
-  <p>${M.coins<GIFTCAP?`🎁 Ogni giorno 1 tappo in regalo: il prossimo tra ${dur(M.next-Date.now()/1000)}`:`🎁 Quando ne hai meno di ${GIFTCAP}, ogni giorno ricevi 1 tappo in regalo`}</p>`+
-  (home&&(fr.length||wait.length)?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||'Il tuo amico')}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.sp>=NEED?'ha già modificato':`ha usato ${m.sp} tappi su ${NEED}`}</span></div>`).join('')+wait.map(x=>`<div class="li">Invito non ancora usato<button data-w="re" data-p="${x.code}">Rimanda</button></div>`).join('')+'</div>':'')}
+ w.innerHTML=`<div class="top">${COIN}<div><b>${coinT(M.coins)}</b><span class="s">${TR(`Più grande è la modifica, più tappi costa.`,`The bigger the edit, the more caps it costs.`)}</span></div></div>
+  ${home?`<button class="btn p" data-w="new">${TR(`Invita un amico · +`,`Invite a friend · +`)}${coinT(REWARD)}</button>
+  <p>${TR(`Li ricevi quando il tuo amico ha usato i suoi primi ${coinT(NEED)}.`,`You get them once your friend has spent their first ${coinT(NEED)}.`)}</p>`:''}
+  <p>${M.coins<GIFTCAP?TR(`🎁 Ogni giorno 1 tappo in regalo: il prossimo tra ${dur(M.next-Date.now()/1000)}`,`🎁 1 free cap every day: the next one in ${dur(M.next-Date.now()/1000)}`):TR(`🎁 Quando ne hai meno di ${GIFTCAP}, ogni giorno ricevi 1 tappo in regalo`,`🎁 When you have fewer than ${GIFTCAP}, you get 1 free cap every day`)}</p>`+
+  (home&&(fr.length||wait.length)?'<div>'+fr.map(([pk,m])=>`<div class="li">${esc(profName(pk)||TR('Il tuo amico',"Your friend"))}<span>${m.paid?`+${coinT(REWARD)} ✓`:m.sp>=NEED?TR('ha già modificato',"has already edited"):TR(`ha usato ${m.sp} tappi su ${NEED}`,`has spent ${m.sp} of ${NEED} caps`)}</span></div>`).join('')+wait.map(x=>`<div class="li">${TR(`Invito non ancora usato<`,`Invite not used yet<`)}button data-w="re" data-p="${x.code}"${TR(`>Rimanda<`,`>Resend<`)}/button></div>`).join('')+'</div>':'')}
 $('#wal').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
  if(a==='new')newInvite(b);else if(a==='reg')enter();else if(a==='paste')dlg('paste');else if(a==='open')checkInvite();else dlg('link',linkOf(b.dataset.p))};
 
@@ -658,99 +676,110 @@ function drawPint(c,R){
  $('#foam').setAttribute('d',d);
  $('#foam').setAttribute('fill',c.srm>25?'#f1dcc0':c.srm>12?'#fbecd6':'#fff8ec');
 }
-const it=(n,d)=>n.toFixed(d).replace('.',',');
+const it=(n,d)=>n.toFixed(d).replace('.',DEC);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LBL={og:'Densità',ibu:'Amaro',srm:'Colore',abv:'Alcol'};
+const LBL={og:TR('Densità',"Gravity"),ibu:TR('Amaro',"Bitterness"),srm:TR('Colore',"Colour"),abv:TR('Alcol',"Alcohol")};
 function diff(el,v,base,d,suf){if(base==null||Math.abs(v-base)<Math.pow(10,-d)/2){el.textContent='';return}const x=v-base;el.className=x>0?'up':'dn';el.textContent=(x>0?'+':'−')+it(Math.abs(x),d)+suf}
 function show(R,baseC){
  const c=calc(R);drawPint(c,R);const {best,near}=matchStyle(c,R);
  const sEl=$('#style');
  if(best){sEl.textContent=best[0];sEl.classList.remove('none');$('#sdesc').textContent=best[6];$('#hint').textContent=''}
- else{sEl.textContent='Nessuno stile';sEl.classList.add('none');$('#sdesc').textContent='Questa combinazione non rientra in nessuno stile classico.';
-  const n=near.s,why=near.bad.map(([k,d])=>k==='y'?'serve un lievito '+n[5].map(k=>YEAST[k][0]).join(' o '):({og:{low:'più corpo',high:'meno corpo'},ibu:{low:'più amaro',high:'meno amaro'},srm:{low:'più scura',high:'più chiara'},abv:{low:'più alcol',high:'meno alcol'}}[k][d])).slice(0,3);
-  $('#hint').textContent=`Più vicina: ${n[0]} — ${why.join(', ')}`}
+ else{sEl.textContent=TR('Nessuno stile',"No style");sEl.classList.add('none');$('#sdesc').textContent=TR('Questa combinazione non rientra in nessuno stile classico.',"This combination doesn't fit any classic style.");
+  const n=near.s,why=near.bad.map(([k,d])=>k==='y'?TR('serve un lievito ',"needs this yeast: ")+n[5].map(k=>YEAST[k][0]).join(TR(' o '," or ")):({og:{low:TR('più corpo',"more body"),high:TR('meno corpo',"less body")},ibu:{low:TR('più amaro',"more bitterness"),high:TR('meno amaro',"less bitterness")},srm:{low:TR('più scura',"darker"),high:TR('più chiara',"paler")},abv:{low:TR('più alcol',"more alcohol"),high:TR('meno alcol',"less alcohol")}}[k][d])).slice(0,3);
+  $('#hint').textContent=TR(`Più vicina: ${n[0]} — ${why.join(', ')}`,`Closest: ${n[0]} — ${why.join(', ')}`)}
  $('#abv').textContent=it(c.abv,1)+'%';
  $('#ebc').innerHTML=`<span class="sw" style="background:${srmHex(c.srm)}"></span>${Math.round(c.ebc)}`;
  $('#cname').textContent=colorName(c.srm);$('#ibu').textContent=Math.round(c.ibu);
- $('#og').textContent=it(c.og,3);$('#fg').textContent='finale '+it(c.fg,3);
+ $('#og').textContent=it(c.og,3);$('#fg').textContent=TR('finale ',"final ")+it(c.fg,3);
  diff($('#dAbv'),c.abv,baseC&&baseC.abv,1,'%');diff($('#dEbc'),c.ebc,baseC&&baseC.ebc,0,'');diff($('#dIbu'),c.ibu,baseC&&baseC.ibu,0,'');
- $('#miniStyle').textContent=(baseC?'Anteprima: ':'')+(best?best[0]:'Nessuno stile');$('#miniAbv').textContent=it(c.abv,1)+'% · '+Math.round(c.ibu)+' IBU';
+ $('#miniStyle').textContent=(baseC?TR('Anteprima: ',"Preview: "):'')+(best?best[0]:TR('Nessuno stile',"No style"));$('#miniAbv').textContent=it(c.abv,1)+'% · '+Math.round(c.ibu)+' IBU';
  const s=best||near.s,b=$('#bars');b.hidden=false;
  const spans={og:[1.030,1.120],ibu:[0,120],srm:[0,45],abv:[2,13]};
- b.innerHTML=`<small>${best?'Range dello stile '+s[0]:'Confronto con '+s[0]}</small>`+[['og',1],['ibu',2],['srm',3],['abv',4]].map(([k,i])=>{const [lo,hi]=spans[k],p=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));const [a,z]=s[i],v=c[k],out=v<a||v>z;
+ b.innerHTML=`<small>${best?TR('Range dello stile ',"Style range: ")+s[0]:TR('Confronto con ',"Compared with ")+s[0]}</small>`+[['og',1],['ibu',2],['srm',3],['abv',4]].map(([k,i])=>{const [lo,hi]=spans[k],p=v=>Math.max(0,Math.min(100,(v-lo)/(hi-lo)*100));const [a,z]=s[i],v=c[k],out=v<a||v>z;
   const shown=k==='srm'?Math.round(v*1.97)+' EBC':k==='abv'?it(v,1)+'%':k==='og'?it(v,3):Math.round(v);
   return `<div class="bar"><span>${LBL[k]}</span><div class="trk"><div class="rng" style="left:${p(a)}%;width:${p(z)-p(a)}%"></div><div class="dot${out?' out':''}" style="left:${p(v)}%"></div></div><em>${shown}</em></div>`}).join('');
 }
 function renderRecipe(R){
  $('#recipe').innerHTML=R.m.slice().sort((a,b)=>b[1]-a[1]).map(([k,kg])=>`<div class="li">${esc(MALTS[k][0])}<span>${qKg(kg)}</span></div>`).join('')+
   R.h.slice().sort((a,b)=>b[2]-a[2]).map(([k,g,t])=>`<div class="li">${esc(HOPS[k][0])}<span>${qG(g)} · ${t?t+' min':'dry hop'}</span></div>`).join('')+
-  `<div class="li">Lievito ${esc(YEAST[R.y][0])}<span>${qG(yeastG(R.y))} secco</span></div>`;
+  `<div class="li">${TR(`Lievito ${esc(YEAST[R.y][0])}<span>${qG(yeastG(R.y))} secco</span>`,`${esc(YEAST[R.y][0])} yeast<span>${qG(yeastG(R.y))} dry</span>`)}</div>`;
  const X=R.x;$('#proc').innerHTML=PK.filter(k=>X[k][1]>0).map(k=>`<div class="li">${PROC[k][0]}<span>${pTxt(k,X[k])}</span></div>`).join('')+
-  `<div class="li">Zucchero per rifermentare<span>${qG(sugarG(R))}</span></div>`;
- $('#procN').textContent='Lo zucchero è una stima per la rifermentazione in bottiglia: imbottiglia solo a fermentazione finita.'+(X.co2[1]>3?' Oltre 3 volumi servono bottiglie spesse, adatte alla pressione: quelle leggere possono scoppiare.':'');
+  `<div class="li">${TR(`Zucchero per rifermentare`,`Priming sugar`)}<span>${qG(sugarG(R))}</span></div>`;
+ $('#procN').textContent=TR('Lo zucchero è una stima per la rifermentazione in bottiglia: imbottiglia solo a fermentazione finita.',"The sugar is an estimate for bottle conditioning: only bottle once fermentation has finished.")+(X.co2[1]>3?TR(' Oltre 3 volumi servono bottiglie spesse, adatte alla pressione: quelle leggere possono scoppiare.'," Above 3 volumes you need thick, pressure-rated bottles: light ones can explode."):'');
 }
 /* zucchero da cucina: CO₂ da aggiungere oltre a quella rimasta nella birra alla temperatura di fermentazione */
 function sugarG(R){const F=R.x.ferm[0]*1.8+32,res=3.0378-.050062*F+.00026555*F*F;return Math.max(0,Math.round((R.x.co2[1]-res)*3.84*BASE.v))}
 let showAll=false;
-function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
- if(d.toDateString()===now.toDateString())return 'oggi alle '+t;const y=new Date(now-864e5);if(d.toDateString()===y.toDateString())return 'ieri alle '+t;
- return d.toLocaleDateString('it-IT',{day:'numeric',month:'short'})+' alle '+t}
+function when(ts){const d=new Date(ts*1000),now=new Date();const t=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'});
+ if(d.toDateString()===now.toDateString())return TR('oggi alle ',"today at ")+t;const y=new Date(now-864e5);if(d.toDateString()===y.toDateString())return TR('ieri alle ',"yesterday at ")+t;
+ return d.toLocaleDateString(LOC,{day:'numeric',month:'short'})+TR(' alle '," at ")+t}
 function renderHist(){
- const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?'modifica':'modifiche'} · ${STATE.people} ${STATE.people===1?'persona':'persone'}`:'';
+ const H=STATE.hist.slice().reverse();$('#histN').textContent=STATE.hist.length?`${STATE.hist.length} ${STATE.hist.length===1?TR('modifica',"edit"):TR('modifiche',"edits")} · ${STATE.people} ${STATE.people===1?TR('persona',"person"):TR('persone',"people")}`:'';
  const list=showAll?H:H.slice(0,15);
- $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op,h.v))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?' · la tua':''}${h.cost?' · '+coinT(h.cost):''}</div></div>`).join(''):'')+
-  (STATE.beer.by?`<div class="h"><b>Si parte</b> dalla ricetta di ${esc(profName(STATE.beer.by)||STATE.beer.byName)}: ${STATE.beer.R0.m.map(a=>qKg(a[1])+' di '+esc(MALTS[a[0]][0])).concat(STATE.beer.R0.h.map(a=>qG(a[1])+' di '+esc(HOPS[a[0]][0]))).join(', ')}, lievito ${esc(YEAST[STATE.beer.R0.y][0].toLowerCase())}.<div>${when(STATE.beer.at)}</div></div>`:`<div class="h"><b>Si parte</b> da una Pale Ale semplice: ${qKg(4)} di malto Pale Ale, ${qG(25)} di Cascade, lievito americano.</div>`);
+ $('#hist').innerHTML=(list.length?list.map(h=>`<div class="h${h.e.pubkey===ME()?' me':''}"><b>${esc(profName(h.e.pubkey)||h.name)}</b> ${esc(describe(h.op,h.v))} → <b>${esc(h.style)}</b><div>${when(h.e.created_at)}${h.e.pubkey===ME()?TR(' · la tua'," · yours"):''}${h.cost?' · '+coinT(h.cost):''}</div></div>`).join(''):'')+
+  (STATE.beer.by?`<div class="h">${TR(`<b>Si parte</b> dalla ricetta di ${esc(profName(STATE.beer.by)||STATE.beer.byName)}: ${STATE.beer.R0.m.map(a=>qKg(a[1])+' di '+esc(MALTS[a[0]][0])).concat(STATE.beer.R0.h.map(a=>qG(a[1])+' di '+esc(HOPS[a[0]][0]))).join(', ')}, lievito ${esc(YEAST[STATE.beer.R0.y][0].toLowerCase())}.`,`<b>It starts</b> from the recipe by ${esc(profName(STATE.beer.by)||STATE.beer.byName)}: ${STATE.beer.R0.m.map(a=>qKg(a[1])+' of '+esc(MALTS[a[0]][0])).concat(STATE.beer.R0.h.map(a=>qG(a[1])+' of '+esc(HOPS[a[0]][0]))).join(', ')}, ${esc(YEAST[STATE.beer.R0.y][0])} yeast.`)}<div>${when(STATE.beer.at)}</div></div>`:`<div class="h">${TR(`<b>Si parte</b> da una Pale Ale semplice: ${qKg(4)} di malto Pale Ale, ${qG(25)} di Cascade, lievito americano.`,`<b>It starts</b> from a simple Pale Ale: ${qKg(4)} of Pale Ale malt, ${qG(25)} of Cascade, American yeast.`)}</div>`);
  $('#more').hidden=showAll||H.length<=15;
 }
-function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?' e ':'')+(m?m+' min':'')}
+function dur(s){const tm=Math.max(1,Math.ceil(s/60)),h=Math.floor(tm/60),m=tm%60;return (h?h+' h':'')+(h&&m?TR(' e '," "):'')+(m?m+' min':'')}
 const enter=()=>PEND?checkInvite():dlg(USER?'name':'start');
 function renderCta(){
  const b=$('#cta'),n=$('#ctaN'),M=MB(),t=Date.now()/1000;renderWal();
- if(!ready){b.disabled=true;b.textContent='Carico la birra…';n.textContent='';return}
- if(!M){b.disabled=false;b.textContent='Registrati e modifica la ricetta';n.textContent=`È gratis e parti con ${coinT(WELCOME)}`;return}
+ if(!ready){b.disabled=true;b.textContent=TR('Carico la birra…',"Loading the beer…");n.textContent='';return}
+ if(!M){b.disabled=false;b.textContent=TR('Registrati e modifica la ricetta',"Sign up and edit the recipe");n.textContent=TR(`È gratis e parti con ${coinT(WELCOME)}`,`It's free and you start with ${coinT(WELCOME)}`);return}
  const rec=M.times.filter(x=>t-x<COOLDOWN);
- if(rec.length>=MAXDAY){b.disabled=true;b.textContent='Per oggi hai finito le modifiche';n.textContent=`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`}
- else if(M.coins<1){b.disabled=true;b.textContent='Hai finito i tappi';n.textContent=`Il prossimo arriva tra ${dur(M.next-t)}`}
- else{b.disabled=editing;b.textContent='Modifica la ricetta';n.textContent=`Hai ${coinT(M.coins)}: decidi tu quanti usarne`}
+ if(rec.length>=MAXDAY){b.disabled=true;b.textContent=TR('Per oggi hai finito le modifiche',"No more edits for today");n.textContent=TR(`Potrai farne un'altra tra ${dur(Math.min(...rec)+COOLDOWN-t)}`,`You can make another one in ${dur(Math.min(...rec)+COOLDOWN-t)}`)}
+ else if(M.coins<1){b.disabled=true;b.textContent=TR('Hai finito i tappi',"You're out of caps");n.textContent=TR(`Il prossimo arriva tra ${dur(M.next-t)}`,`The next one arrives in ${dur(M.next-t)}`)}
+ else{b.disabled=editing;b.textContent=TR('Modifica la ricetta',"Edit the recipe");n.textContent=TR(`Hai ${coinT(M.coins)}: decidi tu quanti usarne`,`You have ${coinT(M.coins)}: you decide how many to use`)}
 }
 /* quanti sono entrati nella birra: si aggiorna in diretta */
 const pintSvg=hex=>`<svg viewBox="0 0 28 36" aria-hidden="true"><path d="M3 2H25L22.500 33Q22.300 35 20 35H8Q5.700 35 5.500 33Z" fill="${hex}"/><path d="M3 2H25L24.400 9H3.600Z" fill="#fff6e6"/></svg>`;
-const howMany=n=>n+(n===1?' modifica':' modifiche');
+const howMany=n=>n+(n===1?TR(' modifica'," edit"):TR(' modifiche'," edits"));
 function renderCrew(){const n=STATE.people,el=$('#crew');el.hidden=!n;
- el.innerHTML=`<b>${n.toLocaleString('it-IT')}</b> ${n===1?'beerlover ha messo mano':'beerlovers hanno messo mano'} a questa birra`;
- const b=STATE.beer;$('#bname').textContent=b.name;$('#bby').textContent=b.by?`creata da ${profName(b.by)||b.byName}`:''}
+ el.innerHTML=`<b>${n.toLocaleString(LOC)}</b>${TR(` ${n===1?'beerlover ha messo mano':'beerlovers hanno messo mano'} a questa birra`,` ${n===1?'beer lover has':'beer lovers have'} worked on this beer`)}`;
+ const b=STATE.beer;$('#bname').textContent=b.name;$('#bby').textContent=b.by?TR(`creata da ${profName(b.by)||b.byName}`,`created by ${profName(b.by)||b.byName}`):''}
 function renderHome(){const B=[...STATE.beers.values()].sort((a,b)=>b.last-a.last),n=STATE.mem.size;
- $('#homeN').textContent=ready&&n?`${n.toLocaleString('it-IT')} ${n===1?'beerlover':'beerlovers'}`:'';
- $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU</span><span>${howMany(b.hist.length)}</span>${b.by?`<span>di ${esc(profName(b.by)||b.byName)}</span>`:''}</div></button>`}).join('');
- const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=`Crea una nuova birra · ${coinT(NEWBEER)}`;
- b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?'Per crearne una, prima registrati':M.coins<NEWBEER?`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`:'Scegli tu il nome e la ricetta, poi la modificano tutti'}
+ $('#homeN').textContent=ready&&n?`${n.toLocaleString(LOC)} ${n===1?TR('beerlover',"beer lover"):TR('beerlovers',"beer lovers")}`:'';
+ $('#beers').innerHTML=B.map(b=>{const c=calc(b.R);return `<button class="beer" data-b="${esc(b.id)}">${pintSvg(srmHex(c.srm))}<div><b>${esc(b.name)}</b><span class="s">${esc(styleOf(b.R))}</span><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU</span><span>${howMany(b.hist.length)}</span>${b.by?TR(`<span>di ${esc(profName(b.by)||b.byName)}</span>`,`<span>by ${esc(profName(b.by)||b.byName)}</span>`):''}</div></button>`}).join('');
+ const b=$('#newBtn'),t=$('#newBtnN'),M=MB();b.hidden=t.hidden=!ready;b.textContent=TR(`Crea una nuova birra · ${coinT(NEWBEER)}`,`Create a new beer · ${coinT(NEWBEER)}`);
+ b.disabled=!M||M.coins<NEWBEER;t.textContent=!M?TR('Per crearne una, prima registrati',"Sign up first to create one"):M.coins<NEWBEER?TR(`Ne hai ${M.coins}, te ne mancano ${NEWBEER-M.coins}: invita un amico e ne ricevi ${REWARD}`,`You have ${M.coins} and need ${NEWBEER-M.coins} more: invite a friend and get ${REWARD}`):TR('Scegli tu il nome e la ricetta, poi la modificano tutti',"You choose the name and recipe, then everyone edits it")}
 /* ===== pagina classifica ===== */
 let PER='now',FULL=false;const TOP=4;
 const monthOf=p=>{if(p==='all')return '';const [y,m]=dayOf(Date.now()/1000).split('-').map(Number);return p==='now'?`${y}-${String(m).padStart(2,'0')}`:m===1?`${y-1}-12`:`${y}-${String(m-1).padStart(2,'0')}`};
-const monthName=m=>new Date(m+'-15T12:00Z').toLocaleDateString('it-IT',{month:'long',year:'numeric'});
-const nOf=(n,a,b)=>n?`${n} ${n===1?a:b}`:'',pT=n=>n+(n===1?' punto':' punti');
+const monthName=m=>new Date(m+'-15T12:00Z').toLocaleDateString(LOC,{month:'long',year:'numeric'});
+const nOf=(n,a,b)=>n?`${n} ${n===1?a:b}`:'',pT=n=>n+(n===1?TR(' punto'," point"):TR(' punti'," points"));
 function renderRank(){const h=$('#rkHome'),A=ranking(''),tot=new Map(A.map(x=>[x.u,x.tot])),me=ME();
  h.hidden=!ready;
  if(VIEW==='home'){const list=ranking(monthOf('now')),i=list.findIndex(x=>x.u===me);
-  h.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V12h6v9M9 21V5h6v16M15 21v-6h6v6M2 21h20"/></svg><div><b>Classifica</b><span>${i>=0?`Questo mese sei ${i+1}° su ${list.length} con ${pT(list[i].tot)}`:list.length?`In testa questo mese: ${esc(profName(list[0].u))}`:'Il primo posto di questo mese è libero'}</span></div><span aria-hidden="true">›</span>`}
+  h.innerHTML=`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V12h6v9M9 21V5h6v16M15 21v-6h6v6M2 21h20"/></svg><div>${TR(`<b>Classifica</b>`,`<b>Leaderboard</b>`)}<span>${i>=0?TR(`Questo mese sei ${i+1}° su ${list.length} con ${pT(list[i].tot)}`,`This month you are #${i+1} of ${list.length} with ${pT(list[i].tot)}`):list.length?TR(`In testa questo mese: ${esc(profName(list[0].u))}`,`Leading this month: ${esc(profName(list[0].u))}`):TR('Il primo posto di questo mese è libero',"This month's top spot is up for grabs")}</span></div><span aria-hidden="true">›</span>`}
  if(VIEW!=='rank')return;
  document.querySelectorAll('#per button').forEach(b=>{const on=b.dataset.p===PER;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- if(!ready){$('#rank').innerHTML='<p class="note">Carico la classifica…</p>';return}
+ if(!ready){$('#rank').innerHTML=TR('<p class="note">Carico la classifica…</p>',"<p class=\"note\">Loading the leaderboard…</p>");return}
  const mo=monthOf(PER),list=ranking(mo),seen=new Set(list.map(x=>x.u)),
   zero=[...STATE.mem.values()].filter(m=>!seen.has(m.id)&&(!mo||dayOf(m.at).slice(0,7)<=mo)).sort((a,b)=>a.at-b.at).map(m=>({u:m.id,tot:0,c:{}})),all=list.concat(zero),i=all.findIndex(x=>x.u===me),M=MB();
- const row=(x,n)=>`<div class="rk${n<4&&x.tot?' top':''}${x.u===me?' me':''}"><i>${x.tot?n:'–'}</i><div><b>${esc(profName(x.u)||'Anonimo')}</b><span>${levelOf(tot.get(x.u)||0)}</span><span>${[nOf(x.c.op,'modifica','modifiche'),nOf(x.c.cap,'tappo speso','tappi spesi'),nOf(x.c.fr,'amico','amici'),nOf(x.c.day,'giorno attivo','giorni attivi'),nOf(x.c.beer,'birra creata','birre create')].filter(Boolean).join(' · ')}</span></div><em>${x.tot}<small>punti</small></em></div>`;
- let s=`<p class="volN" style="margin:0 2px 10px">${mo?monthName(mo).replace(/^./,c=>c.toUpperCase())+(PER==='now'?', si riparte da zero ogni mese':', classifica finale'):'Tutti i punti dall\'inizio'}</p>`;
- if(!list.length)s+=`<div class="list" style="margin-bottom:10px"><div class="li">${PER==='prev'?'Nessun punto in quel mese.':'Ancora nessuno in classifica: il primo posto è libero.'}</div></div>`;
+ const row=(x,n)=>`<div class="rk${n<4&&x.tot?' top':''}${x.u===me?' me':''}"><i>${x.tot?n:'–'}</i><div><b>${esc(profName(x.u)||'Anonimo')}</b><span>${levelOf(tot.get(x.u)||0)}</span><span>${[nOf(x.c.op,TR('modifica',"edit"),TR('modifiche',"edits")),nOf(x.c.cap,TR('tappo speso',"cap spent"),TR('tappi spesi',"caps spent")),nOf(x.c.fr,TR('amico',"friend"),TR('amici',"friends")),nOf(x.c.day,TR('giorno attivo',"active day"),TR('giorni attivi',"active days")),nOf(x.c.beer,TR('birra creata',"beer created"),TR('birre create',"beers created"))].filter(Boolean).join(' · ')}</span></div><em>${x.tot}${TR(`<small>punti</small>`,`<small>points</small>`)}</em></div>`;
+ let s=`<p class="volN" style="margin:0 2px 10px">${mo?monthName(mo).replace(/^./,c=>c.toUpperCase())+(PER==='now'?TR(', si riparte da zero ogni mese',", resets every month"):TR(', classifica finale',", final standings")):TR('Tutti i punti dall\'inizio',"All points since the start")}</p>`;
+ if(!list.length)s+=`<div class="list" style="margin-bottom:10px"><div class="li">${PER==='prev'?TR('Nessun punto in quel mese.',"No points that month."):TR('Ancora nessuno in classifica: il primo posto è libero.',"Nobody on the leaderboard yet: the top spot is up for grabs.")}</div></div>`;
  if(all.length){const more=all.length>TOP;
-  s+=`<div class="list${more&&!FULL?' tap':''}" id="rkList">${(FULL?all:all.slice(0,TOP)).map((x,n)=>row(x,n+1)).join('')}${!FULL&&i>=TOP?row(all[i],i+1):''}</div>${more?`<button class="btn s" id="rkAll" aria-expanded="${FULL}" aria-controls="rkList" style="margin-top:10px">${FULL?'Mostra solo i primi':`Vedi la classifica completa · ${all.length} utenti`}</button>`:''}`}
+  s+=`<div class="list${more&&!FULL?' tap':''}" id="rkList">${(FULL?all:all.slice(0,TOP)).map((x,n)=>row(x,n+1)).join('')}${!FULL&&i>=TOP?row(all[i],i+1):''}</div>${more?`<button class="btn s" id="rkAll" aria-expanded="${FULL}" aria-controls="rkList" style="margin-top:10px">${FULL?TR('Mostra solo i primi',"Show only the top"):TR(`Vedi la classifica completa · ${all.length} utenti`,`See the full leaderboard · ${all.length} users`)}</button>`:''}`}
  if(M){const t=tot.get(me)||0,nx=LEVELS.find(l=>l[0]>t),lo=LEVELS.filter(l=>t>=l[0]).pop()[0],c=(list.find(x=>x.u===me)||{c:{}}).c;
-  s+=`<h2>Il tuo livello</h2><div class="wal" style="margin-top:0"><div class="top"><div><b>${levelOf(t)}</b><span class="s">${nx?`Ti mancano ${pT(nx[0]-t)} per diventare ${nx[1]}`:'Hai raggiunto il livello più alto'}</span></div></div><div class="lvl"><i style="width:${nx?Math.round((t-lo)/(nx[0]-lo)*100):100}%"></i></div><div>${Object.entries(PT).map(([k,v])=>`<div class="li">${v[0]}<span>${c[k]||0} × ${v[1]} = <b style="color:var(--ink)">${(c[k]||0)*v[1]}</b></span></div>`).join('')}</div></div>`}
- $('#rank').innerHTML=s+`<h2>Come si fanno i punti</h2><div class="list">${Object.values(PT).map(v=>`<div class="li"><div>${v[0]}<span style="display:block;white-space:normal;font-size:13px">${v[2]}</span></div><span style="color:var(--amb2);font-weight:700">+${v[1]}</span></div>`).join('')}</div><p class="volN">I livelli contano i punti di sempre: ${LEVELS.map(l=>`${l[1]} ${l[0]}`).join(', ')}.</p>`}
+  s+=`${TR(`<h2>Il tuo livello</h2>`,`<h2>Your level</h2>`)}<div class="wal" style="margin-top:0"><div class="top"><div><b>${levelOf(t)}</b><span class="s">${nx?TR(`Ti mancano ${pT(nx[0]-t)} per diventare ${nx[1]}`,`${pT(nx[0]-t)} to go to reach ${nx[1]}`):TR('Hai raggiunto il livello più alto',"You have reached the top level")}</span></div></div><div class="lvl"><i style="width:${nx?Math.round((t-lo)/(nx[0]-lo)*100):100}%"></i></div><div>${Object.entries(PT).map(([k,v])=>`<div class="li">${v[0]}<span>${c[k]||0} × ${v[1]} = <b style="color:var(--ink)">${(c[k]||0)*v[1]}</b></span></div>`).join('')}</div></div>`}
+ $('#rank').innerHTML=s+`${TR(`<h2>Come si fanno i punti</h2>`,`<h2>How to earn points</h2>`)}<div class="list">${Object.values(PT).map(v=>`<div class="li"><div>${v[0]}<span style="display:block;white-space:normal;font-size:13px">${v[2]}</span></div><span style="color:var(--amb2);font-weight:700">+${v[1]}</span></div>`).join('')}</div><p class="volN">${TR(`I livelli contano i punti di sempre: `,`Levels count your all-time points: `)}${LEVELS.map(l=>`${l[1]} ${l[0]}`).join(', ')}.</p>`}
 $('#per').onclick=e=>{const b=e.target.closest('[data-p]');if(b){PER=b.dataset.p;renderRank()}};
 $('#rank').onclick=e=>{if(e.target.closest('#rkAll')){FULL=!FULL;renderRank();$('#rkAll').focus({preventScroll:true})}else if(e.target.closest('.tap')){FULL=true;renderRank()}};
 $('#rkHome').onclick=()=>go('#classifica');
 /* ===== menù: chi siamo, mission, regolamento ===== */
-const INFO={
+const INFO=EN?{
+'#chi-siamo':`<h2>About us</h2><img class="byL" src="beerhub-quadrato.png" width="277" height="288" alt="BeerHub logo"><p>We are <b>BeerHub</b>, the Italian craft beer podcast. We've been spreading the word about beer for several years, as true <b>brewers winging it</b>.</p><p>Now we've launched <b>E-BEER</b>: here you don't just listen to beer, you build it together.</p><p>Homebrewers, brewers or simple enthusiasts: if you love beer, there's room here for your idea.</p>`,
+'#mission':`<h2>The E-BEER project</h2><p><b>Beer recipes written by the community, one idea at a time.</b></p><p>Anyone can suggest an edit: malts, hops, mash, carbonation. The recipe is shared and grows with every contribution.</p><p>The goal: to create the community's beer together.</p>`,
+'#regolamento':`<h2>Rules</h2>
+<h3>How to take part</h3><ul><li>Anyone can look at the beers.</li><li>To edit them, just sign up with Google. No invite needed.</li><li>You can invite your friends to earn bottle caps. Each invite link works for one person.</li><li>You can make at most ${MAXDAY} edits a day in total.</li></ul>
+<h3>How you get caps</h3><ul><li><b>Sign-up:</b> ${WELCOME} caps.</li><li><b>Gift:</b> 1 cap a day, as long as you have fewer than ${GIFTCAP}.</li><li><b>Invited friend:</b> ${REWARD} caps once a friend who joined from your link has spent ${NEED}, for up to ${WEEKMAX} rewarded friends a week.</li></ul>
+<h3>What an edit costs</h3><p>The bigger it is, the more caps it costs. Amounts are for 23 litres. With 1 cap you change:</p><ul><li>100 g of base malt</li><li>50 g of caramel malts, biscuit or sugars</li><li>25 g of roasted malts</li><li>5 g of hops</li><li>1 °C or 5 minutes of mash</li><li>10 minutes of boil</li><li>1 °C or 2 days of fermentation</li><li>3 °C or 3 days of maturation</li><li>0.1 volumes of CO₂</li></ul><p style="margin-top:12px">Changing the yeast costs ${C_YEAST} caps. The most you can change at once is 1 kg of malt or 60 g of hops, up or down.</p>
+<h3>Creating a new beer</h3><p>It costs ${NEWBEER} caps. You choose the name and the whole starting recipe, then the beer stays in the archive and everyone edits it.</p>
+<h3>Leaderboard</h3><p>Taking part earns points, and the leaderboard resets every month. Points can't be spent and don't take caps away. You earn them like this:</p><ul>${Object.values(PT).map(v=>`<li><b>${v[0]}:</b> ${v[1]} ${v[1]===1?'point':'points'} ${v[2]}.</li>`).join('')}</ul><p style="margin-top:12px">Friends only count if they really use the app, with the same limit of ${WEEKMAX} a week as for caps.</p>
+<h3>What you can't do</h3><p>Edits that would make the beer undrinkable are blocked: over 12% alcohol, over 110 IBU, more than 1 kg of roasted malts in 23 litres and so on.</p>
+<h3>23 or 1000 litres</h3><p>There is only one recipe, saved at 23 litres. If you choose 1000 litres the amounts scale up in proportion, while style, alcohol, colour and bitterness stay the same.</p>
+<h3>Good to know</h3><ul><li>Caps are game points: they can't be bought or sold, and they are not a cryptocurrency.</li><li>The values are homebrewing estimates, at 72% efficiency. Styles broadly follow the BJCP guidelines.</li></ul>`}:{
 '#chi-siamo':`<h2>Chi siamo</h2><img class="byL" src="beerhub-quadrato.png" width="277" height="288" alt="Logo di BeerHub"><p>Siamo <b>BeerHub</b>, il podcast italiano sulla birra artigianale. Da diversi anni facciamo divulgazione birraia, da veri <b>birrai allo sbaraglio</b>.</p><p>Ora abbiamo lanciato <b>E-BEER</b>: qui la birra non si ascolta soltanto, si costruisce insieme.</p><p>Homebrewer, birrai o semplici appassionati: se ami la birra, qui c'è posto per la tua idea.</p>`,
 '#mission':`<h2>Progetto E-BEER</h2><p><b>Ricette di birra scritte dalla community, un'idea alla volta.</b></p><p>Ognuno può proporre una modifica: malti, luppoli, ammostamento, carbonazione. La ricetta è condivisa e cresce con il contributo di chi partecipa.</p><p>L'obiettivo: creare insieme la birra della community.</p>`,
 '#regolamento':`<h2>Regolamento</h2>
@@ -791,23 +820,23 @@ function draft(){if(!DR){try{const d=JSON.parse(ls.get('draft'));if(d&&d.x&&PK.e
 const opts=(o,s,f)=>Object.entries(o).map(([k,v])=>`<option value="${k}"${k===s?' selected':''}>${f(v)}</option>`).join('');
 const nIn=(a,v,u,st,mn,mx,l)=>`<div class="u"><input type="number" inputmode="decimal" ${a} value="${v}" step="${st}" min="${mn}" max="${mx}" aria-label="${l}"><em>${u}</em></div>`;
 function renderNew(){const D=draft();
- $('#nForm').innerHTML=`<div class="nf"><h2 style="margin-top:4px">La tua nuova birra</h2><label for="nName">Nome della birra</label><input id="nName" maxlength="30" value="${esc(D.name)}" placeholder="Es. Tramonto sullo Ionio"></div>
- <div class="nf"><h2>Malti <small>per 23 litri</small></h2>${D.m.map((a,i)=>`<div class="nr"><select data-n="m.${i}.0" aria-label="Malto">${opts(MALTS,a[0],v=>v[0])}</select>${nIn(`data-n="m.${i}.1"`,a[1],'kg',.05,.05,15,'Chili')}<button data-del="m.${i}" aria-label="Togli">✕</button></div>`).join('')}${D.m.length<10?'<button class="nadd" data-add="m">+ Aggiungi un malto</button>':''}</div>
- <div class="nf"><h2>Luppoli <small>per 23 litri</small></h2>${D.h.map((a,i)=>`<div class="nr hop"><select data-n="h.${i}.0" aria-label="Luppolo">${opts(HOPS,a[0],v=>v[0])}</select><select data-n="h.${i}.2" aria-label="Quando">${TIMES.map(t=>`<option value="${t}"${t===a[2]?' selected':''}>${t?t+"'":'dry'}</option>`).join('')}</select>${nIn(`data-n="h.${i}.1"`,a[1],'g',5,5,400,'Grammi')}<button data-del="h.${i}" aria-label="Togli">✕</button></div>`).join('')}${D.h.length<10?'<button class="nadd" data-add="h">+ Aggiungi un luppolo</button>':''}</div>
- <div class="nf"><h2>Lievito</h2><select data-n="y" aria-label="Lievito">${opts(YEAST,D.y,v=>v[0]+' — '+v[3])}</select></div>
- <div class="nf"><h2>Procedimento <small>0 minuti = passaggio saltato</small></h2>${PK.map(k=>{const q=PROC[k],[a,b]=tRange(k,D.y);return `<div class="nr p"><span>${q[0]}</span>${hasT(k)?nIn(`data-n="x.${k}.0"`,D.x[k][0],'°C',1,a,b,q[0]+', gradi'):'<i></i>'}${nIn(`data-n="x.${k}.1"`,D.x[k][1],q[7]==='giorni'?'gg':q[7],q[6],q[4],q[5],q[0]+', '+q[7])}</div>`}).join('')}</div>`;
+ $('#nForm').innerHTML=`<div class="nf"><h2 style="margin-top:4px">${TR(`La tua nuova birra</h2><label for="nName">Nome della birra</label>`,`Your new beer</h2><label for="nName">Beer name</label>`)}<input id="nName" maxlength="30" value="${esc(D.name)}" ${TR(`placeholder="Es. Tramonto sullo Ionio"`,`placeholder="E.g. Ionian Sunset"`)}></div>
+ <div class="nf">${TR(`<h2>Malti <small>per 23 litri</small></h2>`,`<h2>Malts <small>for 23 litres</small></h2>`)}${D.m.map((a,i)=>`<div class="nr"><select data-n="m.${i}.0" ${TR(`aria-label="Malto"`,`aria-label="Malt"`)}>${opts(MALTS,a[0],v=>v[0])}</select>${nIn(`data-n="m.${i}.1"`,a[1],'kg',.05,.05,15,TR('Chili',"Kilos"))}<button data-del="m.${i}" ${TR(`aria-label="Togli"`,`aria-label="Remove"`)}>✕</button></div>`).join('')}${D.m.length<10?TR('<button class="nadd" data-add="m">+ Aggiungi un malto</button>',"<button class=\"nadd\" data-add=\"m\">+ Add a malt</button>"):''}</div>
+ <div class="nf">${TR(`<h2>Luppoli <small>per 23 litri</small></h2>`,`<h2>Hops <small>for 23 litres</small></h2>`)}${D.h.map((a,i)=>`<div class="nr hop"><select data-n="h.${i}.0" ${TR(`aria-label="Luppolo"`,`aria-label="Hop"`)}>${opts(HOPS,a[0],v=>v[0])}</select><select data-n="h.${i}.2" ${TR(`aria-label="Quando"`,`aria-label="When"`)}>${TIMES.map(t=>`<option value="${t}"${t===a[2]?' selected':''}>${t?t+"'":'dry'}</option>`).join('')}</select>${nIn(`data-n="h.${i}.1"`,a[1],'g',5,5,400,TR('Grammi',"Grams"))}<button data-del="h.${i}" ${TR(`aria-label="Togli"`,`aria-label="Remove"`)}>✕</button></div>`).join('')}${D.h.length<10?TR('<button class="nadd" data-add="h">+ Aggiungi un luppolo</button>',"<button class=\"nadd\" data-add=\"h\">+ Add a hop</button>"):''}</div>
+ <div class="nf">${TR(`<h2>Lievito</h2>`,`<h2>Yeast</h2>`)}<select data-n="y" ${TR(`aria-label="Lievito"`,`aria-label="Yeast"`)}>${opts(YEAST,D.y,v=>v[0]+' — '+v[3])}</select></div>
+ <div class="nf">${TR(`<h2>Procedimento <small>0 minuti = passaggio saltato</small></h2>`,`<h2>Process <small>0 minutes = step skipped</small></h2>`)}${PK.map(k=>{const q=PROC[k],[a,b]=tRange(k,D.y);return `<div class="nr p"><span>${q[0]}</span>${hasT(k)?nIn(`data-n="x.${k}.0"`,D.x[k][0],'°C',1,a,b,q[0]+TR(', gradi',", degrees")):'<i></i>'}${nIn(`data-n="x.${k}.1"`,D.x[k][1],q[7]===TR('giorni',"days")?TR('gg',"d"):q[7],q[6],q[4],q[5],q[0]+', '+q[7])}</div>`}).join('')}</div>`;
  newSum()}
 /* controlla la bozza: ricetta valida oppure il motivo per cui non lo è */
 function checkDraft(){const D=draft(),R={v:BASE.v,m:D.m,h:D.h,y:D.y,x:D.x};
- if(new Set(D.m.map(a=>a[0])).size!==D.m.length)return [R,'C\'è due volte lo stesso malto: uniscili in una riga.'];
- if(new Set(D.h.map(a=>a[0]+a[2])).size!==D.h.length)return [R,'C\'è due volte lo stesso luppolo allo stesso minuto: uniscili.'];
- if(D.m.some(a=>!(a[1]>0)))return [R,'Scrivi i chili di ogni malto.'];
- if(D.h.some(a=>!(a[1]>0)||a[1]%5))return [R,'I grammi di luppolo vanno a passi di 5.'];
- const k=PK.find(k=>!okP(k,D.x[k],D.y));if(k){const q=PROC[k],[a,b]=tRange(k,D.y);return [R,`${q[0]}: ${hasT(k)?`tra ${a} e ${b} °C, `:''}da ${num(q[4],1)} a ${num(q[5],1)} ${q[7]}${q[6]>1?` a passi di ${q[6]}`:''}.`]}
+ if(new Set(D.m.map(a=>a[0])).size!==D.m.length)return [R,TR('C\'è due volte lo stesso malto: uniscili in una riga.',"The same malt appears twice: merge them into one line.")];
+ if(new Set(D.h.map(a=>a[0]+a[2])).size!==D.h.length)return [R,TR('C\'è due volte lo stesso luppolo allo stesso minuto: uniscili.',"The same hop appears twice at the same minute: merge them.")];
+ if(D.m.some(a=>!(a[1]>0)))return [R,TR('Scrivi i chili di ogni malto.',"Enter the kilos for each malt.")];
+ if(D.h.some(a=>!(a[1]>0)||a[1]%5))return [R,TR('I grammi di luppolo vanno a passi di 5.',"Hop grams go in steps of 5.")];
+ const k=PK.find(k=>!okP(k,D.x[k],D.y));if(k){const q=PROC[k],[a,b]=tRange(k,D.y);return [R,TR(`${q[0]}: ${hasT(k)?`tra ${a} e ${b} °C, `:''}da ${num(q[4],1)} a ${num(q[5],1)} ${q[7]}${q[6]>1?` a passi di ${q[6]}`:''}.`,`${q[0]}: ${hasT(k)?`between ${a} and ${b} °C, `:''}from ${num(q[4],1)} to ${num(q[5],1)} ${q[7]}${q[6]>1?` in steps of ${q[6]}`:''}.`)]}
  return [R,guard(R)||'']}
 function newSum(){const [R,err]=checkDraft(),c=calc(R),M=MB(),D=draft(),full=M&&M.times.filter(x=>Date.now()/1000-x<COOLDOWN).length>=MAXDAY;
- const msg=err||(!M?'Per creare una birra, prima registrati.':M.coins<NEWBEER?`Servono ${coinT(NEWBEER)}, tu ne hai ${M.coins}.`:full?'Per oggi hai finito le modifiche: potrai pubblicarla domani. La bozza resta salvata.':!cleanBeer(D.name)?'Dai un nome alla birra.':'');
- $('#nSum').innerHTML=`<div class="t">${pintSvg(srmHex(c.srm||1))}<div><b>${esc(styleOf(R))}</b><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU · ${Math.round(c.ebc)} EBC · ${it(c.og,3)}</span></div></div>${msg?`<div class="warn">${esc(msg)}</div>`:''}<button class="btn p" id="nGo" ${msg||sending?'disabled':''}>${sending?'Pubblico…':`Pubblica la birra · ${coinT(NEWBEER)}`}</button>`}
+ const msg=err||(!M?TR('Per creare una birra, prima registrati.',"Sign up first to create a beer."):M.coins<NEWBEER?TR(`Servono ${coinT(NEWBEER)}, tu ne hai ${M.coins}.`,`It takes ${coinT(NEWBEER)}, you have ${M.coins}.`):full?TR('Per oggi hai finito le modifiche: potrai pubblicarla domani. La bozza resta salvata.',"No more edits for today: you can publish it tomorrow. Your draft is saved."):!cleanBeer(D.name)?TR('Dai un nome alla birra.',"Give the beer a name."):'');
+ $('#nSum').innerHTML=`<div class="t">${pintSvg(srmHex(c.srm||1))}<div><b>${esc(styleOf(R))}</b><span>${it(c.abv,1)}% · ${Math.round(c.ibu)} IBU · ${Math.round(c.ebc)} EBC · ${it(c.og,3)}</span></div></div>${msg?`<div class="warn">${esc(msg)}</div>`:''}<button class="btn p" id="nGo" ${msg||sending?'disabled':''}>${sending?TR('Pubblico…',"Publishing…"):TR(`Pubblica la birra · ${coinT(NEWBEER)}`,`Publish the beer · ${coinT(NEWBEER)}`)}</button>`}
 $('#vNew').addEventListener('input',e=>{const D=draft();
  if(e.target.id==='nName')D.name=e.target.value;
  else if(e.target.dataset.n){const [a,i,j]=e.target.dataset.n.split('.'),raw=e.target.value;
@@ -818,18 +847,18 @@ $('#vNew').addEventListener('click',async e=>{const D=draft(),a=e.target.closest
  if(a){const K=a.dataset.add,o=K==='m'?MALTS:HOPS,u=new Set(D[K].map(x=>x[0])),k=Object.keys(o).find(k=>!u.has(k));D[K].push(K==='m'?[k,.5]:[k,20,10])}
  else if(d){const [K,i]=d.dataset.del.split('.');D[K].splice(+i,1)}
  else if(e.target.id==='nGo'&&!sending){const [R,err]=checkDraft(),name=cleanBeer(D.name);if(err||!name)return;
-  if(!confirm(`Pubblico "${name}" spendendo ${coinT(NEWBEER)}? Poi la ricetta la potranno modificare tutti.`))return;
+  if(!confirm(TR(`Pubblico "${name}" spendendo ${coinT(NEWBEER)}? Poi la ricetta la potranno modificare tutti.`,`Publish "${name}" for ${coinT(NEWBEER)}? After that, everyone can edit the recipe.`)))return;
   sending=true;newSum();
   try{const ev=await DB.create(name,packR(R),myName());addEv(ev);
-   if(STATE.beers.has(ev.id)){DR=null;ls.set('draft',null);sending=false;history.replaceState(null,'','#b='+ev.id);route();toast('La tua birra è in archivio 🍺')}
-   else toast('La birra non è stata accettata: controlla i tappi')}
-  catch(x){toast(x&&x.code==='permission-denied'?'Per oggi hai finito le modifiche':'Non riesco a pubblicarla: controlla la connessione e riprova')}
+   if(STATE.beers.has(ev.id)){DR=null;ls.set('draft',null);sending=false;history.replaceState(null,'','#b='+ev.id);route();toast(TR('La tua birra è in archivio 🍺',"Your beer is in the archive 🍺"))}
+   else toast(TR('La birra non è stata accettata: controlla i tappi',"The beer wasn't accepted: check your caps"))}
+  catch(x){toast(x&&x.code==='permission-denied'?TR('Per oggi hai finito le modifiche',"No more edits for today"):TR('Non riesco a pubblicarla: controlla la connessione e riprova',"Can't publish it: check your connection and try again"))}
   sending=false;if(VIEW==='new')newSum();return}
  else return;
  ls.set('draft',JSON.stringify(D));renderNew()});
 function renderVol(){document.querySelectorAll('.vol button').forEach(b=>{const on=+b.dataset.v===VOL;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
- $('.volT').textContent=`per ${VOL} litri`;
- $('#volN').textContent=VOL===BASE.v?'':'Quantità in proporzione alla ricetta da 23 litri, con resa del 72%. In birrificio resa ed estrazione del luppolo sono spesso più alte: adatta malti e luppoli al tuo impianto.'}
+ $('.volT').textContent=TR(`per ${VOL} litri`,`for ${VOL} litres`);
+ $('#volN').textContent=VOL===BASE.v?'':TR('Quantità in proporzione alla ricetta da 23 litri, con resa del 72%. In birrificio resa ed estrazione del luppolo sono spesso più alte: adatta malti e luppoli al tuo impianto.',"Amounts scaled up from the 23-litre recipe, at 72% efficiency. In a brewery, efficiency and hop extraction are often higher: adapt malts and hops to your system.")}
 document.querySelectorAll('.vol').forEach(el=>el.onclick=e=>{const b=e.target.closest('[data-v]');if(!b||+b.dataset.v===VOL)return;
  VOL=+b.dataset.v;ls.set('vol',VOL);renderVol();renderRecipe(STATE.R);renderHist();if(editing)renderEd()});
 function renderAll(){renderVol();renderCrew();renderHome();renderRank();if(VIEW==='new')newSum();if(!editing)show(STATE.R);renderRecipe(STATE.R);renderHist();renderAcc();renderCta();if(editing)preview()}
@@ -847,30 +876,30 @@ function opNow(){
 }
 function renderEd(){
  document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on',b.dataset.t===ed.t));
- $('#edLim').textContent=ed.t==='malt'?`per ${MALTS[ed.k][0]} 1 tappo ogni ${VOL===BASE.v?100/mRate(ed.k)+' g':qKg(.1/mRate(ed.k))}`:ed.t==='hop'?`per i luppoli 1 tappo ogni ${qG(HOPSTEP)}`:PTAB[ed.t]?`1 tappo ogni ${ed.pk==='co2'?'0,1 volumi':(hasT(ed.pk)?PROC[ed.pk][8]+' °C o ':'')+PROC[ed.pk][9]+' '+PROC[ed.pk][7]}`:`cambiare lievito costa ${coinT(C_YEAST)}`;
- const eq=t=>VOL===BASE.v?'':`<span>${t} su 23 litri</span>`;
+ $('#edLim').textContent=ed.t==='malt'?TR(`per ${MALTS[ed.k][0]} 1 tappo ogni ${VOL===BASE.v?100/mRate(ed.k)+' g':qKg(.1/mRate(ed.k))}`,`for ${MALTS[ed.k][0]}, 1 cap per ${VOL===BASE.v?100/mRate(ed.k)+' g':qKg(.1/mRate(ed.k))}`):ed.t==='hop'?TR(`per i luppoli 1 tappo ogni ${qG(HOPSTEP)}`,`for hops, 1 cap per ${qG(HOPSTEP)}`):PTAB[ed.t]?TR(`1 tappo ogni ${ed.pk==='co2'?'0,1 volumi':(hasT(ed.pk)?PROC[ed.pk][8]+' °C o ':'')+PROC[ed.pk][9]+' '+PROC[ed.pk][7]}`,`1 cap per ${ed.pk==='co2'?'0.1 volumes':(hasT(ed.pk)?PROC[ed.pk][8]+' °C or ':'')+PROC[ed.pk][9]+' '+PROC[ed.pk][7]}`):TR(`cambiare lievito costa ${coinT(C_YEAST)}`,`changing yeast costs ${coinT(C_YEAST)}`);
+ const eq=t=>VOL===BASE.v?'':`<span>${t}${TR(` su 23 litri</span>`,` in 23 litres</span>`)}`;
  let h='';
  if(ed.t==='malt'){const cur=curKg(ed.k),min=-Math.min(cur,BIGKG);
-  h=`<select id="mk" aria-label="Malto">${Object.entries(MALTS).map(([k,m])=>`<option value="${k}"${k===ed.k?' selected':''}>${m[0]}${curKg(k)?' — ora '+qKg(curKg(k)):''}</option>`).join('')}</select>
-  <div class="delta"><button data-dd="-0.05" ${ed.d<=min+1e-9?'disabled':''} aria-label="Meno">−</button><div><b>${ed.d>0?'+':ed.d<0?'−':''}${qKg(Math.abs(ed.d))}</b><span>totale ${qKg(cur+ed.d)}${cur?' (ora '+qKg(cur)+')':''}</span>${eq(num(Math.abs(ed.d),2)+' kg')}</div><button data-dd="0.05" ${ed.d>=BIGKG-1e-9?'disabled':''} aria-label="Più">+</button></div>`}
+  h=`<select id="mk" ${TR(`aria-label="Malto"`,`aria-label="Malt"`)}>${Object.entries(MALTS).map(([k,m])=>`<option value="${k}"${k===ed.k?' selected':''}>${m[0]}${curKg(k)?TR(' — ora '," — now ")+qKg(curKg(k)):''}</option>`).join('')}</select>
+  <div class="delta"><button data-dd="-0.05" ${ed.d<=min+1e-9?'disabled':''} ${TR(`aria-label="Meno"`,`aria-label="Less"`)}>−</button><div><b>${ed.d>0?'+':ed.d<0?'−':''}${qKg(Math.abs(ed.d))}</b>${TR(`<span>totale `,`<span>total `)}${qKg(cur+ed.d)}${cur?TR(' (ora '," (now ")+qKg(cur)+')':''}</span>${eq(num(Math.abs(ed.d),2)+' kg')}</div><button data-dd="0.05" ${ed.d>=BIGKG-1e-9?'disabled':''} ${TR(`aria-label="Più"`,`aria-label="More"`)}>+</button></div>`}
  else if(ed.t==='hop'){const cur=curG(ed.ht,ed.tm),min=-Math.min(cur,BIGG);
-  h=`<select id="hk" aria-label="Luppolo">${Object.entries(HOPS).map(([k,x])=>`<option value="${k}"${k===ed.ht?' selected':''}>${x[0]} (${String(x[1]).replace('.',',')}% alfa)</option>`).join('')}</select>
+  h=`<select id="hk" ${TR(`aria-label="Luppolo"`,`aria-label="Hop"`)}>${Object.entries(HOPS).map(([k,x])=>`<option value="${k}"${k===ed.ht?' selected':''}>${x[0]} (${String(x[1]).replace('.',DEC)}${TR(`% alfa)`,`% alpha)`)}</option>`).join('')}</select>
   <div class="chips" id="tm">${TIMES.map(t=>`<button data-tm="${t}" class="${t===ed.tm?'on':''}">${t?t+' min':'dry hop'}${curG(ed.ht,t)?' · '+qG(curG(ed.ht,t)):''}</button>`).join('')}</div>
-  <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} aria-label="Meno">−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${qG(Math.abs(ed.hd))}</b><span>totale ${qG(cur+ed.hd)}${cur?' (ora '+qG(cur)+')':''}</span>${eq(Math.abs(ed.hd)+' g')}</div><button data-hd="5" ${ed.hd>=BIGG?'disabled':''} aria-label="Più">+</button></div>
-  <p>Più minuti di bollitura = più amaro. A 0 minuti (dry hop) dà solo profumo.</p>`}
+  <div class="delta"><button data-hd="-5" ${ed.hd<=min?'disabled':''} ${TR(`aria-label="Meno"`,`aria-label="Less"`)}>−</button><div><b>${ed.hd>0?'+':ed.hd<0?'−':''}${qG(Math.abs(ed.hd))}</b>${TR(`<span>totale `,`<span>total `)}${qG(cur+ed.hd)}${cur?TR(' (ora '," (now ")+qG(cur)+')':''}</span>${eq(Math.abs(ed.hd)+' g')}</div><button data-hd="5" ${ed.hd>=BIGG?'disabled':''} ${TR(`aria-label="Più"`,`aria-label="More"`)}>+</button></div>
+  <p>${TR(`Più minuti di bollitura = più amaro. A 0 minuti (dry hop) dà solo profumo.`,`More minutes in the boil = more bitterness. At 0 minutes (dry hop) it only adds aroma.`)}</p>`}
  else if(PTAB[ed.t]){const k=ed.pk,q=PROC[k],c=STATE.R.x[k],[a,b]=tRange(k,STATE.R.y),T=c[0]+ed.pt,D=r2(c[1]+ed.pd),off=isRest(k)&&!D;
-  const row=(w,v,now,ch,lo,hi,s)=>`<div class="delta"><button data-${w}="${-s}" ${v<=lo+1e-6?'disabled':''} aria-label="Meno">−</button><div><b>${v}</b><span>${ch?'ora '+now:'come adesso'}</span></div><button data-${w}="${s}" ${v>=hi-1e-6?'disabled':''} aria-label="Più">+</button></div>`.replace(`<b>${v}</b>`,`<b>${num(v,1)} ${w==='pt'?'°C':q[7]==='vol'?'vol CO₂':q[7]}</b>`);
+  const row=(w,v,now,ch,lo,hi,s)=>`<div class="delta"><button data-${w}="${-s}" ${v<=lo+1e-6?'disabled':''} ${TR(`aria-label="Meno"`,`aria-label="Less"`)}>−</button><div><b>${v}</b><span>${ch?TR('ora ',"now ")+now:TR('come adesso',"same as now")}</span></div><button data-${w}="${s}" ${v>=hi-1e-6?'disabled':''} ${TR(`aria-label="Più"`,`aria-label="More"`)}>+</button></div>`.replace(`<b>${v}</b>`,`<b>${num(v,1)} ${w==='pt'?'°C':q[7]==='vol'?'vol CO₂':q[7]}</b>`);
   h=(PTAB[ed.t].length>1?`<div class="chips">${PTAB[ed.t].map(x=>`<button data-pk="${x}" class="${x===k?'on':''}">${PROC[x][0]}${isRest(x)&&!STATE.R.x[x][1]?'':' ·'+(hasT(x)?' '+STATE.R.x[x][0]+'°':' '+STATE.R.x[x][1]+"'")}</button>`).join('')}</div>`:'')+
-  row('pd',D,num(c[1],1),ed.pd,q[4],q[5],q[6])+(hasT(k)&&!off?row('pt',T,c[0]+' °C',ed.pt,a,b,1):'')+`<p>${q[10]}</p>`+(k==='co2'&&D>3?'<p>⚠️ Oltre 3 volumi servono bottiglie spesse, adatte alla pressione.</p>':'')}
- else{h=`<div class="yeast">${Object.entries(YEAST).map(([k,y])=>`<button data-y="${k}" class="${k===ed.y?'on':''}${k===STATE.R.y?' cur':''}" ${k===STATE.R.y?'disabled':''}><b>${y[0]}</b><span>${k===STATE.R.y?'quello attuale':y[3]}</span></button>`).join('')}</div>`}
+  row('pd',D,num(c[1],1),ed.pd,q[4],q[5],q[6])+(hasT(k)&&!off?row('pt',T,c[0]+' °C',ed.pt,a,b,1):'')+`<p>${q[10]}</p>`+(k==='co2'&&D>3?TR('<p>⚠️ Oltre 3 volumi servono bottiglie spesse, adatte alla pressione.</p>',"<p>⚠️ Above 3 volumes you need thick, pressure-rated bottles.</p>"):'')}
+ else{h=`<div class="yeast">${Object.entries(YEAST).map(([k,y])=>`<button data-y="${k}" class="${k===ed.y?'on':''}${k===STATE.R.y?' cur':''}" ${k===STATE.R.y?'disabled':''}><b>${y[0]}</b><span>${k===STATE.R.y?TR('quello attuale',"current one"):y[3]}</span></button>`).join('')}</div>`}
  $('#edBody').innerHTML=h;preview();
 }
 function preview(){
  const op=opNow(),w=$('#warn');let N=null,msg='';
- if(op){N=apply(STATE.R,op);msg=N?guard(N):'Questa modifica non è valida.'}
+ if(op){N=apply(STATE.R,op);msg=N?guard(N):TR('Questa modifica non è valida.',"This edit isn't valid.")}
  const M=MB(),c=op&&M?price(M,op,Date.now()/1000,STATE.R):op?costOf(op,STATE.R):0;
- if(op&&!msg){if(!M)msg='Per modificare la ricetta, prima registrati.';else if(c===null)msg='Per oggi hai finito le modifiche.';else if(c>M.coins)msg=`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica.`}
- $('#price').innerHTML=op&&c!==null?`<span>${c<=3?'Ritocco':c<=8?'Modifica media':'Modifica incisiva'}</span><b>${COIN} ${coinT(c)}</b>`:`<span>I tuoi tappi</span><b>${COIN} ${M?M.coins:0}</b>`;
+ if(op&&!msg){if(!M)msg=TR('Per modificare la ricetta, prima registrati.',"Sign up first to edit the recipe.");else if(c===null)msg=TR('Per oggi hai finito le modifiche.',"No more edits for today.");else if(c>M.coins)msg=TR(`Per questa ${c===1?'serve':'servono'} ${coinT(c)}, tu ne hai ${M.coins}. Riduci la modifica.`,`This one costs ${coinT(c)}, you have ${M.coins}. Make the edit smaller.`)}
+ $('#price').innerHTML=op&&c!==null?`<span>${c<=3?TR('Ritocco',"Small tweak"):c<=8?TR('Modifica media',"Medium edit"):TR('Modifica incisiva',"Major edit")}</span><b>${COIN} ${coinT(c)}</b>`:`${TR(`<span>I tuoi tappi</span>`,`<span>Your caps</span>`)}<b>${COIN} ${M?M.coins:0}</b>`;
  w.hidden=!msg;w.textContent=msg||'';
  $('#confirm').disabled=!op||!N||!!msg;
  $('#hero').classList.toggle('preview',!!(op&&N&&!msg));
@@ -892,13 +921,13 @@ $('#ed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
 $('#confirm').onclick=async()=>{
  const op=opNow();if(!op)return;const N=apply(STATE.R,op);if(!N||guard(N))return;
  const M=MB(),c=M?price(M,op,Date.now()/1000,STATE.R):null;if(c===null||c>M.coins){preview();return}
- const b=$('#confirm');b.disabled=true;b.textContent='Invio…';
+ const b=$('#confirm');b.disabled=true;b.textContent=TR('Invio…',"Sending…");
  try{const ev=await DB.move(CUR===FIRST?op:{...op,b:CUR},myName());addEv(ev);
   const ok=STATE.hist.some(h=>h.e.id===ev.id);closeEd();renderAll();
-  toast(ok?'Fatto! La tua idea ora è nella birra 🍺':'Qualcuno ha cambiato la birra un attimo prima: riprova');
+  toast(ok?TR('Fatto! La tua idea ora è nella birra 🍺',"Done! Your idea is now in the beer 🍺"):TR('Qualcuno ha cambiato la birra un attimo prima: riprova',"Someone changed the beer just before you: try again"));
   if(ok)window.scrollTo({top:0,behavior:'smooth'});
- }catch(e){toast(e&&e.code==='permission-denied'?'Per oggi hai finito le modifiche':'Non riesco a inviarla: controlla la connessione e riprova')}
- b.textContent='Conferma la mia modifica';if(editing)preview();
+ }catch(e){toast(e&&e.code==='permission-denied'?TR('Per oggi hai finito le modifiche',"No more edits for today"):TR('Non riesco a inviarla: controlla la connessione e riprova',"Can't send it: check your connection and try again"))}
+ b.textContent=TR('Conferma la mia modifica',"Confirm my edit");if(editing)preview();
 };
 $('#more').onclick=()=>{showAll=true;renderHist()};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -912,15 +941,15 @@ if(!full)full=Date.now();
 let ready=false;
 function addEv(e){if(e&&e.id&&e.created_at){EVENTS.set(e.id,e);replay();cacheSave()}}
 function hashInvite(){const h=location.hash;if(!/^#[iv]=/.test(h))return;const ok=takeInvite(h);history.replaceState(null,'',location.pathname+location.search);
- if(!ok)toast('Questo invito è di una versione vecchia, ma puoi registrarti lo stesso');else checkInvite()}
+ if(!ok)toast(TR('Questo invito è di una versione vecchia, ma puoi registrarti lo stesso',"This invite is from an old version, but you can still sign up"));else checkInvite()}
 replay();hashInvite();window.addEventListener('hashchange',()=>{moved=true;hashInvite();route()});window.addEventListener('popstate',route);route();
 const live=(on,t)=>{$('#live').classList.toggle('on',on);$('#liveT').textContent=t};
 import('./db.js').then(m=>{DB=m;DB.setRoom(ROOM);DB.onAuth(onAuth);
  DB.listen(since,(l,cached)=>{l.forEach(e=>EVENTS.set(e.id,e));replay();
-  if(!cached){cacheSave();live(true,'Birra in diretta')}
+  if(!cached){cacheSave();live(true,TR('Birra in diretta',"Beer is live"))}
   const first=!ready&&!cached;if(first){ready=true;route()}else renderAll();if(first)afterAuth()},
- ()=>live(false,'Non riesco a collegarmi: ricarica la pagina'));
-}).catch(()=>{live(false,'Senza connessione');window.addEventListener('online',()=>location.reload())});
+ ()=>live(false,TR('Non riesco a collegarmi: ricarica la pagina',"Can't connect: reload the page")));
+}).catch(()=>{live(false,TR('Senza connessione',"Offline"));window.addEventListener('online',()=>location.reload())});
 /* pulizia dei dati della vecchia versione */
 try{Object.keys(localStorage).filter(k=>/^bct?_/.test(k)).forEach(k=>localStorage.removeItem(k))}catch(e){}
 setInterval(()=>{replay();renderCta();renderHome();renderRank()},60000);
